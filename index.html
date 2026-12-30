@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>香港建造業情況：本地勞動市場、建造業就業及工資</title>
+<meta name="description" content="香港建造業情況：本地勞動市場就業情況（總體、按行業、按年齡），以及建造業就業、失業、就業不足及建造業工資；資料來源：政府統計處。">
+<style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mute:#5d6877;--line:#e2e6ec;--accent:#0b5cad;--warn:#fff7e0;--warnline:#f0d98a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC","Noto Sans CJK TC","Noto Sans CJK HK",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent);word-break:break-all}
+header.hero{background:linear-gradient(135deg,#0d2b4a,#1c5d99);color:#fff;padding:34px 20px 30px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.hero .wrap{padding:0}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,4.2vw,38px);line-height:1.25;letter-spacing:.5px}
+.hero p{margin:4px 0;color:#d6e4f3;max-width:900px}
+.hero .meta{font-size:14px;color:#b9cde3}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding-top:6px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+nav.top a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:14.5px;padding:6px 12px;border-radius:999px;word-break:keep-all}
+nav.top a:hover{background:#e9f0f8;color:var(--accent)}
+main{padding:22px 0 50px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 24px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kpi .k{font-size:13.5px;color:var(--mute)}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.3}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;margin:0 0 26px}
+section.sec>h2{margin:0 0 6px;font-size:clamp(21px,3vw,27px);line-height:1.3}
+section.sec h3{margin:26px 0 4px;font-size:19px}
+.lead{color:var(--mute);margin:2px 0 14px}
+.box{background:#eef4fb;border:1px solid #cfe0f2;border-radius:10px;padding:10px 16px;margin:12px 0}
+.box.warn{background:var(--warn);border-color:var(--warnline)}
+.box p{margin:4px 0}
+.box ul{margin:4px 0;padding-left:1.2em}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:8px 0 2px}
+.defs div{background:#fff;border:1px solid #cfe0f2;border-radius:8px;padding:6px 10px;font-size:15px}
+.defs b{display:inline-block;min-width:2.6em;margin-right:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chartbox{margin:18px 0 6px}
+.chartbox>h4{margin:0 0 2px;font-size:17px;line-height:1.4}
+.chartbox>.sub{margin:0 0 6px;font-size:13.5px;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 4px;font-size:14.5px}
+.ctl select{font:inherit;padding:4px 8px;border:1px solid #b9c3d0;border-radius:8px;background:#fff}
+.ctl button{font:inherit;font-size:13.5px;padding:3px 11px;border:1px solid #b9c3d0;border-radius:999px;background:#fff;cursor:pointer}
+.ctl button:hover{background:#eef4fb}
+.legend{display:flex;flex-wrap:wrap;gap:4px 8px;margin:4px 0 6px}
+.legend button{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px 3px 9px;cursor:pointer;color:var(--ink)}
+.legend button .sw{width:22px;height:0;border-top:3px solid;display:inline-block}
+.legend button.off{opacity:.38;text-decoration:line-through}
+.legend button:hover{border-color:#8a97a8}
+.plot{position:relative;width:100%}
+.plot svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.plot text{font-family:inherit;fill:#4b5666;font-size:12.5px}
+.plot .grid{stroke:#e6eaf0;stroke-width:1}
+.plot .axis{stroke:#9aa5b4;stroke-width:1}
+.tip{position:absolute;z-index:5;pointer-events:none;background:rgba(20,28,40,.95);color:#fff;border-radius:9px;padding:8px 11px;font-size:13.5px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);display:none;max-width:min(400px,88vw)}
+.tip .th{font-weight:700;margin-bottom:3px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:3px}
+.tip .tr{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tip .tr i{width:14px;height:0;border-top:3px solid;flex:0 0 auto}
+.tip .tr span.n{flex:1;margin-right:8px}
+.tip .tr b{font-variant-numeric:tabular-nums}
+.foot{font-size:12.5px;color:var(--mute);margin:2px 0 0}
+details.tbl{margin:12px 0 4px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd}
+details.tbl>summary{cursor:pointer;padding:8px 14px;font-size:14.5px;color:var(--accent)}
+.tscroll{overflow:auto;max-height:420px;border-top:1px solid var(--line)}
+table.t{border-collapse:collapse;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.t th,table.t td{border:1px solid var(--line);padding:3px 9px;text-align:right}
+table.t th{background:#eef2f7;position:sticky;top:0;z-index:2}
+table.t td:first-child,table.t th:first-child{text-align:left;position:sticky;left:0;background:#f4f7fb;z-index:1}
+table.t th:first-child{z-index:3}
+table.t.wrapcells{white-space:normal}
+table.t.wrapcells td,table.t.wrapcells th{text-align:left}
+.notes{font-size:14px;color:#3d4756;margin:10px 0 0}
+.notes h5{margin:10px 0 3px;font-size:14.5px;color:var(--ink)}
+.notes ul{margin:0;padding-left:1.2em}
+.notes li{margin:3px 0}
+.src li{margin:2px 0}
+.sec-links{margin-top:6px}
+footer{padding:26px 0 50px;color:var(--mute);font-size:14px}
+.dl{display:inline-block;margin:6px 0;padding:8px 16px;background:var(--accent);color:#fff;border-radius:9px;text-decoration:none;word-break:keep-all}
+.rank-row{display:grid;grid-template-columns:minmax(120px,230px) 1fr;gap:10px;align-items:center;padding:2px 0;font-size:14px}
+.rank-row .bar{height:15px;border-radius:4px;background:#2563eb;min-width:2px}
+.rank-row .val{font-variant-numeric:tabular-nums;color:var(--mute);margin-left:8px;font-size:13px}
+.rank-row .bw{display:flex;align-items:center}
+@media(max-width:640px){
+ .wrap{padding:0 12px}
+ header.hero{padding:24px 12px 22px}
+ section.sec{padding:16px 12px 12px;border-radius:10px}
+ .kpis{grid-template-columns:1fr 1fr;gap:8px}
+ .kpi{padding:9px 11px}
+ .kpi .v{font-size:21px}
+ .kpi .k{font-size:12.5px}
+ .rank-row{grid-template-columns:100px 1fr;font-size:13px}
+ .plot text{font-size:11.5px}
+}
+
+.legend button.off.pick{text-decoration:none;opacity:.55;border-style:dashed}
+.legend button:not(.off){font-weight:500}
+
+.sibling{margin:10px 0 0}
+.sibling a{color:#fff;font-weight:600}
+.preview-flag{display:inline-block;margin-top:10px;padding:3px 10px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:13px;color:#fff}
+
+.lm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;align-items:start}
+.lm-grid.one{grid-template-columns:minmax(0,1fr)}
+.lm-grid .chartbox{min-width:0;max-width:100%;margin:12px 0 4px}
+.lm-grid .chartbox>h4{overflow-wrap:anywhere}
+.lchart,.lchart .plot,.lchart svg{min-width:0;max-width:100%}
+.kpis.lmk{margin:14px 0 6px}
+.lbars{margin-top:6px}
+.rank-row.hl{font-weight:700}
+.rank-row.hl .val{color:#c2410c}
+#labour h3{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:1100px){.lm-grid{grid-template-columns:minmax(0,1fr)}}
+
+.kb-legend{display:flex;flex-wrap:wrap;gap:4px 8px;margin:4px 0 6px}
+.kb-legend button{font:inherit;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#e2e6ec);background:#fff;border-radius:999px;padding:2px 10px;cursor:pointer;color:inherit}
+.kb-legend button i{width:12px;height:11px;border-radius:2px;display:inline-block}
+.kb-legend button.off{opacity:.38;text-decoration:line-through}
+.kb-plot{position:relative;width:100%;min-width:0}
+.kb-plot svg{display:block;width:100%;height:auto}
+.kb-plot text{font-family:inherit;fill:#4b5666;font-size:12px}
+#imported .chartbox>h4{margin:0 0 2px;font-size:16.5px}
+#imported .chartbox>.sub{margin:0 0 6px;font-size:13px;color:#5d6877}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>香港建造業情況</h1>
+<p>本地勞動市場就業情況（2015 年至 2026年8–10月），以及建造業就業、失業、就業不足及建造業工資（2005 年至最新）。</p>
+<p class="meta">資料來源：政府統計處；勞動市場數字取自「香港勞動市場10年分析.xlsx」，整理日期 2026-11-28（香港時間）。每節附來源及數據缺口註釋。</p>
+</div></header>
+<nav class="top"><div class="wrap"><a href="#labour">本地勞動市場</a><a href="#employment">建造業就業失業</a><a href="#wages">工資</a><a href="#imported">建造業輸入勞工</a><a href="#about">說明及缺口</a></div></nav>
+<main><div class="wrap">
+<noscript><div class="box warn"><p>圖表需要啟用 JavaScript 才能顯示；各節仍附有完整原始數字表。</p></div></noscript>
+<div class="kpis"><div class="kpi"><div class="k">建造業失業率</div><div class="v">5.8%</div><div class="s">2026年8–10月(臨時)</div></div><div class="kpi"><div class="k">紮鐵工每日平均工資（公營工程）</div><div class="v">2,329.3 元</div><div class="s">2025 年；平均數</div></div><div class="kpi"><div class="k">建造業全職僱員月薪中位數</div><div class="v">27,500 元</div><div class="s">2025 年</div></div></div>
+<section class="sec" id="labour"><h2>本地勞動市場就業情況</h2>
+<p class="lead">香港整體勞動市場：勞動人口、就業、失業及就業不足，並按主要行業及年齡組別劃分。數字取自「香港勞動市場10年分析.xlsx」（整理日期 2026年11月28日），來源為政府統計處綜合住戶統計調查。</p>
+<div class="box"><p><b>時期：</b>2015–2025 年為全年數字；最後一點為 <b>2026年8–10月，屬三個月移動平均</b>（未經季節性調整），圖上以空心圓點及橫軸「2026*」標示。經季節性調整失業率為 3.8%。</p><p><b>範圍：</b>包括外籍家庭傭工。空白格代表統計處因抽樣誤差較大而不公布，圖上會斷線。</p></div>
+<div class="kpis lmk"><div class="kpi"><div class="k">全港勞動人口</div><div class="v">3,804.2 千人</div><div class="s">2026年8–10月（三個月移動平均）</div></div><div class="kpi"><div class="k">全港就業人數</div><div class="v">3,653.8 千人</div><div class="s">2026年8–10月（三個月移動平均）</div></div><div class="kpi"><div class="k">全港失業人數</div><div class="v">150.5 千人</div><div class="s">2026年8–10月（三個月移動平均）</div></div><div class="kpi"><div class="k">全港失業率</div><div class="v">4%</div><div class="s">2026年8–10月（三個月移動平均）；未經季節性調整</div></div><div class="kpi"><div class="k">全港就業不足率</div><div class="v">2%</div><div class="s">2026年8–10月（三個月移動平均）</div></div></div>
+<h3>1.1 總體勞動市場</h3>
+<div class="lm-grid">
+<div class="chartbox"><h4>勞動人口及就業人數（千人）</h4><div data-lchart="lm_lf"></div></div>
+<div class="chartbox"><h4>失業人數及就業不足人數（千人）</h4><div data-lchart="lm_un"></div></div>
+<div class="chartbox"><h4>失業率及就業不足率（%）</h4><div data-lchart="lm_rate"></div></div>
+<div class="chartbox"><h4>勞動人口參與率（%）</h4><div data-lchart="lm_part"></div></div>
+</div>
+<p class="foot">指向或輕觸圖表可看每期數字；按圖例可顯示／隱藏線條。來源：政府統計處統計表 210-06101。</p>
+<details class="tbl"><summary>查看原始數字表：工作表「1總體勞動市場」</summary><div class="tscroll"><table class="t"><thead><tr><th>指標</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026年8–10月</th></tr></thead><tbody><tr><td>勞動人口（千人）</td><td>3,903.2</td><td>3,920.1</td><td>3,956</td><td>3,996.8</td><td>3,987.8</td><td>3,918.5</td><td>3,870.4</td><td>3,776.3</td><td>3,822.3</td><td>3,807.4</td><td>3,811.3</td><td>3,804.2</td></tr><tr><td>勞動人口參與率（%）</td><td>61.1</td><td>61.1</td><td>61.1</td><td>61.3</td><td>60.7</td><td>59.7</td><td>59.4</td><td>58.2</td><td>57.3</td><td>57</td><td>57</td><td>56.5</td></tr><tr><td>就業人數（千人）</td><td>3,773.8</td><td>3,787.1</td><td>3,832.4</td><td>3,884.6</td><td>3,871.4</td><td>3,690.9</td><td>3,670.2</td><td>3,613.2</td><td>3,709.6</td><td>3,693.6</td><td>3,672</td><td>3,653.8</td></tr><tr><td>失業人數（千人）</td><td>129.4</td><td>133</td><td>123.6</td><td>112.1</td><td>116.3</td><td>227.6</td><td>200.3</td><td>163.1</td><td>112.7</td><td>113.8</td><td>139.2</td><td>150.5</td></tr><tr><td>失業率（%）</td><td>3.3</td><td>3.4</td><td>3.1</td><td>2.8</td><td>2.9</td><td>5.8</td><td>5.2</td><td>4.3</td><td>2.9</td><td>3</td><td>3.7</td><td>4</td></tr><tr><td>就業不足人數（千人）</td><td>53.3</td><td>54.7</td><td>45.7</td><td>43.2</td><td>42</td><td>129.9</td><td>98.9</td><td>88.1</td><td>41.6</td><td>43.9</td><td>55.5</td><td>74.4</td></tr><tr><td>就業不足率（%）</td><td>1.4</td><td>1.4</td><td>1.2</td><td>1.1</td><td>1.1</td><td>3.3</td><td>2.6</td><td>2.3</td><td>1.1</td><td>1.2</td><td>1.5</td><td>2</td></tr></tbody></table></div></details>
+<h3>1.2 按主要行業劃分</h3>
+<p class="lead">主要行業的就業人數、失業率、就業不足率及人數。<b>建造業以橙色粗線顯示</b>。失業人數按「上一份工作」的行業分類，不包括首次求職及重新加入勞動人口的失業人士。</p>
+<div class="lm-grid">
+<div class="chartbox"><h4>按主要行業劃分的就業人數（千人）</h4><div data-lchart="lm_ind_emp"></div></div>
+<div class="chartbox"><h4>按主要行業劃分的失業率（%）</h4><p class="sub">虛線為全港總數。</p><div data-lchart="lm_ind_ur"></div></div>
+<div class="chartbox"><h4>按主要行業劃分的就業不足率（%）</h4><p class="sub">虛線為全港總數。</p><div data-lchart="lm_ind_uer"></div></div>
+<div class="chartbox"><h4>按主要行業劃分的失業人數（有前職）（千人）</h4><div data-lchart="lm_ind_un"></div></div>
+<div class="chartbox"><h4>按主要行業劃分的就業不足人數（千人）</h4><div data-lchart="lm_ind_uen"></div></div>
+<div class="chartbox"><h4>主要行業比較（可選時期及指標）</h4><p class="sub">橙色橫條為建造業；「其他行業」部分時期沒有公布數字，不會顯示。</p><div data-lchart="lm_ind_bar"></div></div>
+</div>
+<p class="foot">來源：政府統計處統計表 210-06305（就業）、210-06405（失業）、210-06503（就業不足）。</p>
+<details class="tbl"><summary>查看原始數字表：工作表「2按行業_主要」</summary><div class="tscroll"><table class="t"><thead><tr><th>行業</th><th>指標</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026年8–10月</th></tr></thead><tbody><tr><td>總數</td><td>就業人數（千人）</td><td>3,773.8</td><td>3,787.1</td><td>3,832.4</td><td>3,884.6</td><td>3,871.4</td><td>3,690.9</td><td>3,670.2</td><td>3,613.2</td><td>3,709.6</td><td>3,693.6</td><td>3,672</td><td>3,653.8</td></tr><tr><td>總數</td><td>失業人數（有前職）（千人）</td><td>129.4</td><td>133</td><td>123.6</td><td>112.1</td><td>116.3</td><td>227.6</td><td>200.3</td><td>163.1</td><td>112.7</td><td>113.8</td><td>139.2</td><td>150.5</td></tr><tr><td>總數</td><td>失業率（%）</td><td>3.3</td><td>3.4</td><td>3.1</td><td>2.8</td><td>2.9</td><td>5.8</td><td>5.2</td><td>4.3</td><td>2.9</td><td>3</td><td>3.7</td><td>4</td></tr><tr><td>總數</td><td>就業不足人數（千人）</td><td>53.3</td><td>54.7</td><td>45.7</td><td>43.2</td><td>42</td><td>129.9</td><td>98.9</td><td>88.1</td><td>41.6</td><td>43.9</td><td>55.5</td><td>74.4</td></tr><tr><td>總數</td><td>就業不足率（%）</td><td>1.4</td><td>1.4</td><td>1.2</td><td>1.1</td><td>1.1</td><td>3.3</td><td>2.6</td><td>2.3</td><td>1.1</td><td>1.2</td><td>1.5</td><td>2</td></tr><tr><td>製造業</td><td>就業人數（千人）</td><td>113.5</td><td>117.8</td><td>111.7</td><td>103.8</td><td>104.7</td><td>104.5</td><td>94.3</td><td>91.9</td><td>89.5</td><td>86.5</td><td>88.3</td><td>83.7</td></tr><tr><td>製造業</td><td>失業人數（有前職）（千人）</td><td>4</td><td>4.3</td><td>3</td><td>3.7</td><td>3.4</td><td>6.9</td><td>6.5</td><td>4.9</td><td>3.5</td><td>2.9</td><td>3.1</td><td>2.9</td></tr><tr><td>製造業</td><td>失業率（%）</td><td>3.4</td><td>3.5</td><td>2.6</td><td>3.4</td><td>3.1</td><td>6.2</td><td>6.5</td><td>5.1</td><td>3.8</td><td>3.2</td><td>3.4</td><td>3.4</td></tr><tr><td>製造業</td><td>就業不足人數（千人）</td><td>1</td><td>0.8</td><td>0.7</td><td>0.5</td><td>0.6</td><td>3.1</td><td>2.5</td><td>2.4</td><td>0.6</td><td>0.8</td><td>0.9</td><td>0.9</td></tr><tr><td>製造業</td><td>就業不足率（%）</td><td>0.9</td><td>0.7</td><td>0.6</td><td>0.5</td><td>0.5</td><td>2.8</td><td>2.4</td><td>2.5</td><td>0.7</td><td>0.9</td><td>1</td><td>1</td></tr><tr><td>建造業</td><td>就業人數（千人）</td><td>316.7</td><td>328.4</td><td>342.8</td><td>352.3</td><td>338.6</td><td>310.7</td><td>325.8</td><td>331.6</td><td>349</td><td>351.6</td><td>338.1</td><td>325.7</td></tr><tr><td>建造業</td><td>失業人數（有前職）（千人）</td><td>13.1</td><td>13.9</td><td>15.8</td><td>17.1</td><td>18.3</td><td>36</td><td>28.8</td><td>23.5</td><td>14.6</td><td>15.5</td><td>23.5</td><td>20</td></tr><tr><td>建造業</td><td>失業率（%）</td><td>4</td><td>4.1</td><td>4.4</td><td>4.6</td><td>5.1</td><td>10.4</td><td>8.1</td><td>6.6</td><td>4</td><td>4.2</td><td>6.5</td><td>5.8</td></tr><tr><td>建造業</td><td>就業不足人數（千人）</td><td>21.1</td><td>21.4</td><td>18.5</td><td>17.7</td><td>17.6</td><td>27.1</td><td>21.8</td><td>19.7</td><td>13.6</td><td>14.6</td><td>17.1</td><td>19.4</td></tr><tr><td>建造業</td><td>就業不足率（%）</td><td>6.4</td><td>6.2</td><td>5.2</td><td>4.8</td><td>4.9</td><td>7.8</td><td>6.1</td><td>5.6</td><td>3.7</td><td>4</td><td>4.7</td><td>5.6</td></tr><tr><td>進出口貿易及批發</td><td>就業人數（千人）</td><td>480.2</td><td>465.4</td><td>450.6</td><td>447.3</td><td>391.3</td><td>331.3</td><td>316.4</td><td>318.9</td><td>312.1</td><td>296.5</td><td>282.6</td><td>283.8</td></tr><tr><td>進出口貿易及批發</td><td>失業人數（有前職）（千人）</td><td>13.1</td><td>13.7</td><td>13.1</td><td>10.6</td><td>9.4</td><td>16.7</td><td>16</td><td>10.9</td><td>9</td><td>9.4</td><td>9.2</td><td>8.5</td></tr><tr><td>進出口貿易及批發</td><td>失業率（%）</td><td>2.7</td><td>2.9</td><td>2.8</td><td>2.3</td><td>2.4</td><td>4.8</td><td>4.8</td><td>3.3</td><td>2.8</td><td>3.1</td><td>3.2</td><td>2.9</td></tr><tr><td>進出口貿易及批發</td><td>就業不足人數（千人）</td><td>1.6</td><td>2</td><td>1.1</td><td>1.2</td><td>0.9</td><td>6.1</td><td>4.2</td><td>3.4</td><td>1.5</td><td>1.5</td><td>1.5</td><td>2.4</td></tr><tr><td>進出口貿易及批發</td><td>就業不足率（%）</td><td>0.3</td><td>0.4</td><td>0.2</td><td>0.3</td><td>0.2</td><td>1.8</td><td>1.3</td><td>1</td><td>0.5</td><td>0.5</td><td>0.5</td><td>0.8</td></tr><tr><td>零售、住宿及膳食服務</td><td>就業人數（千人）</td><td>625.1</td><td>619.5</td><td>638.9</td><td>632.9</td><td>611.6</td><td>520.3</td><td>516.1</td><td>511.2</td><td>537.1</td><td>513.7</td><td>493.6</td><td>483.2</td></tr><tr><td>零售、住宿及膳食服務</td><td>失業人數（有前職）（千人）</td><td>31</td><td>34</td><td>30.3</td><td>25.8</td><td>27.6</td><td>56.1</td><td>44.7</td><td>37.1</td><td>21.8</td><td>22.7</td><td>27.8</td><td>27.5</td></tr><tr><td>零售、住宿及膳食服務</td><td>失業率（%）</td><td>4.7</td><td>5.2</td><td>4.5</td><td>3.9</td><td>4.3</td><td>9.7</td><td>8</td><td>6.8</td><td>3.9</td><td>4.2</td><td>5.3</td><td>5.4</td></tr><tr><td>零售、住宿及膳食服務</td><td>就業不足人數（千人）</td><td>8.9</td><td>8.7</td><td>6.5</td><td>6.9</td><td>6.7</td><td>32</td><td>20.2</td><td>19.7</td><td>6.1</td><td>7.4</td><td>10</td><td>13.6</td></tr><tr><td>零售、住宿及膳食服務</td><td>就業不足率（%）</td><td>1.4</td><td>1.3</td><td>1</td><td>1</td><td>1</td><td>5.6</td><td>3.6</td><td>3.6</td><td>1.1</td><td>1.4</td><td>1.9</td><td>2.7</td></tr><tr><td>運輸、倉庫、郵政及速遞、資訊及通訊</td><td>就業人數（千人）</td><td>454.6</td><td>449.8</td><td>454.6</td><td>453.3</td><td>451.8</td><td>437.6</td><td>430.2</td><td>412.4</td><td>421.6</td><td>421.7</td><td>418.5</td><td>410.2</td></tr><tr><td>運輸、倉庫、郵政及速遞、資訊及通訊</td><td>失業人數（有前職）（千人）</td><td>12.8</td><td>12.9</td><td>13.4</td><td>10.6</td><td>12</td><td>24.8</td><td>25.5</td><td>20.7</td><td>13.4</td><td>12.5</td><td>14.5</td><td>16.3</td></tr><tr><td>運輸、倉庫、郵政及速遞、資訊及通訊</td><td>失業率（%）</td><td>2.7</td><td>2.8</td><td>2.9</td><td>2.3</td><td>2.6</td><td>5.4</td><td>5.6</td><td>4.8</td><td>3.1</td><td>2.9</td><td>3.3</td><td>3.8</td></tr><tr><td>運輸、倉庫、郵政及速遞、資訊及通訊</td><td>就業不足人數（千人）</td><td>7.1</td><td>7.2</td><td>6.6</td><td>5.8</td><td>5.3</td><td>21.3</td><td>16.3</td><td>11.1</td><td>6.3</td><td>5.1</td><td>7.3</td><td>8.7</td></tr><tr><td>運輸、倉庫、郵政及速遞、資訊及通訊</td><td>就業不足率（%）</td><td>1.5</td><td>1.6</td><td>1.4</td><td>1.2</td><td>1.1</td><td>4.6</td><td>3.6</td><td>2.6</td><td>1.4</td><td>1.2</td><td>1.7</td><td>2</td></tr><tr><td>金融、保險、地產、專業及商用服務</td><td>就業人數（千人）</td><td>750.2</td><td>762.2</td><td>780.5</td><td>797.3</td><td>839.8</td><td>852.6</td><td>862.4</td><td>830.3</td><td>849</td><td>849.6</td><td>860</td><td>878.2</td></tr><tr><td>金融、保險、地產、專業及商用服務</td><td>失業人數（有前職）（千人）</td><td>18.2</td><td>21.5</td><td>17.5</td><td>16.9</td><td>18.5</td><td>34</td><td>34.3</td><td>23.1</td><td>21</td><td>22.5</td><td>27.9</td><td>30</td></tr><tr><td>金融、保險、地產、專業及商用服務</td><td>失業率（%）</td><td>2.4</td><td>2.7</td><td>2.2</td><td>2.1</td><td>2.2</td><td>3.8</td><td>3.8</td><td>2.7</td><td>2.4</td><td>2.6</td><td>3.1</td><td>3.3</td></tr><tr><td>金融、保險、地產、專業及商用服務</td><td>就業不足人數（千人）</td><td>4.1</td><td>5.4</td><td>3.8</td><td>4</td><td>3.5</td><td>14.3</td><td>13.4</td><td>9.6</td><td>5.2</td><td>5.5</td><td>6.8</td><td>11.1</td></tr><tr><td>金融、保險、地產、專業及商用服務</td><td>就業不足率（%）</td><td>0.5</td><td>0.7</td><td>0.5</td><td>0.5</td><td>0.4</td><td>1.6</td><td>1.5</td><td>1.1</td><td>0.6</td><td>0.6</td><td>0.8</td><td>1.2</td></tr><tr><td>公共行政、社會及個人服務</td><td>就業人數（千人）</td><td>1,008.5</td><td>1,018.1</td><td>1,032.1</td><td>1,074.2</td><td>1,108</td><td>1,110.6</td><td>1,102.2</td><td>1,091.2</td><td>1,127.7</td><td>1,149.5</td><td>1,164.9</td><td>1,165.2</td></tr><tr><td>公共行政、社會及個人服務</td><td>失業人數（有前職）（千人）</td><td>17.2</td><td>16.2</td><td>14.8</td><td>12.9</td><td>13.2</td><td>32.4</td><td>27.4</td><td>28.4</td><td>16.8</td><td>15.3</td><td>17.4</td><td>23.7</td></tr><tr><td>公共行政、社會及個人服務</td><td>失業率（%）</td><td>1.7</td><td>1.6</td><td>1.4</td><td>1.2</td><td>1.2</td><td>2.8</td><td>2.4</td><td>2.5</td><td>1.5</td><td>1.3</td><td>1.5</td><td>2</td></tr><tr><td>公共行政、社會及個人服務</td><td>就業不足人數（千人）</td><td>9.1</td><td>9</td><td>8.3</td><td>7</td><td>7.2</td><td>25.6</td><td>20.5</td><td>22</td><td>8.1</td><td>8.9</td><td>11.7</td><td>18</td></tr><tr><td>公共行政、社會及個人服務</td><td>就業不足率（%）</td><td>0.9</td><td>0.9</td><td>0.8</td><td>0.6</td><td>0.6</td><td>2.2</td><td>1.8</td><td>2</td><td>0.7</td><td>0.8</td><td>1</td><td>1.5</td></tr><tr><td>其他行業</td><td>就業人數（千人）</td><td>25.1</td><td>26</td><td>21.2</td><td>23.6</td><td>25.7</td><td>23.3</td><td>22.9</td><td>25.6</td><td>23.6</td><td>24.6</td><td>26.1</td><td>23.9</td></tr><tr><td>其他行業</td><td>失業人數（有前職）（千人）</td><td>0.6</td><td>0.3</td><td>0.4</td><td>0.3</td><td>0.4</td><td>1.1</td><td>0.5</td><td>1.1</td><td>0.7</td><td>0.4</td><td>0.6</td><td></td></tr><tr><td>其他行業</td><td>失業率（%）</td><td>2.4</td><td>1.3</td><td>1.7</td><td>1.1</td><td>1.7</td><td>4.4</td><td>2.1</td><td>4.1</td><td>2.7</td><td>1.5</td><td>2.1</td><td></td></tr><tr><td>其他行業</td><td>就業不足人數（千人）</td><td>0.5</td><td></td><td></td><td></td><td></td><td>0.4</td><td></td><td></td><td>0.3</td><td></td><td>0.3</td><td></td></tr><tr><td>其他行業</td><td>就業不足率（%）</td><td>1.8</td><td></td><td></td><td></td><td></td><td>1.7</td><td></td><td></td><td>1.1</td><td></td><td>1</td><td></td></tr></tbody></table></div></details>
+<h3>1.3 建造業及其細分行業</h3>
+<p class="lead">建造業，以及「地基及上蓋工程」、「樓宇裝修、修葺及保養」兩個細分行業，2015 年起。</p>
+<div class="lm-grid">
+<div class="chartbox"><h4>建造業及細分行業就業人數（千人）</h4><div data-lchart="lm_sub_emp"></div></div>
+<div class="chartbox"><h4>建造業及細分行業失業率（%）</h4><div data-lchart="lm_sub_ur"></div></div>
+<div class="chartbox"><h4>建造業及細分行業就業不足率（%）</h4><div data-lchart="lm_sub_uer"></div></div>
+</div>
+<p class="foot">來源：工作表「3按細分行業」，同上述統計處統計表。</p>
+<details class="tbl"><summary>查看原始數字表：工作表「3按細分行業」（建造業及其細分行業）</summary><div class="tscroll"><table class="t"><thead><tr><th>行業</th><th>指標</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026年8–10月</th></tr></thead><tbody><tr><td>總數</td><td>就業人數（千人）</td><td>3,773.8</td><td>3,787.1</td><td>3,832.4</td><td>3,884.6</td><td>3,871.4</td><td>3,690.9</td><td>3,670.2</td><td>3,613.2</td><td>3,709.6</td><td>3,693.6</td><td>3,672</td><td>3,653.8</td></tr><tr><td>總數</td><td>失業人數（有前職）（千人）</td><td>129.4</td><td>133</td><td>123.6</td><td>112.1</td><td>116.3</td><td>227.6</td><td>200.3</td><td>163.1</td><td>112.7</td><td>113.8</td><td>139.2</td><td>150.5</td></tr><tr><td>總數</td><td>失業率（%）</td><td>3.3</td><td>3.4</td><td>3.1</td><td>2.8</td><td>2.9</td><td>5.8</td><td>5.2</td><td>4.3</td><td>2.9</td><td>3</td><td>3.7</td><td>4</td></tr><tr><td>總數</td><td>就業不足人數（千人）</td><td>53.3</td><td>54.7</td><td>45.7</td><td>43.2</td><td>42</td><td>129.9</td><td>98.9</td><td>88.1</td><td>41.6</td><td>43.9</td><td>55.5</td><td>74.4</td></tr><tr><td>總數</td><td>就業不足率（%）</td><td>1.4</td><td>1.4</td><td>1.2</td><td>1.1</td><td>1.1</td><td>3.3</td><td>2.6</td><td>2.3</td><td>1.1</td><td>1.2</td><td>1.5</td><td>2</td></tr><tr><td>建造業</td><td>就業人數（千人）</td><td>316.7</td><td>328.4</td><td>342.8</td><td>352.3</td><td>338.6</td><td>310.7</td><td>325.8</td><td>331.6</td><td>349</td><td>351.6</td><td>338.1</td><td>325.7</td></tr><tr><td>建造業</td><td>失業人數（有前職）（千人）</td><td>13.1</td><td>13.9</td><td>15.8</td><td>17.1</td><td>18.3</td><td>36</td><td>28.8</td><td>23.5</td><td>14.6</td><td>15.5</td><td>23.5</td><td>20</td></tr><tr><td>建造業</td><td>失業率（%）</td><td>4</td><td>4.1</td><td>4.4</td><td>4.6</td><td>5.1</td><td>10.4</td><td>8.1</td><td>6.6</td><td>4</td><td>4.2</td><td>6.5</td><td>5.8</td></tr><tr><td>建造業</td><td>就業不足人數（千人）</td><td>21.1</td><td>21.4</td><td>18.5</td><td>17.7</td><td>17.6</td><td>27.1</td><td>21.8</td><td>19.7</td><td>13.6</td><td>14.6</td><td>17.1</td><td>19.4</td></tr><tr><td>建造業</td><td>就業不足率（%）</td><td>6.4</td><td>6.2</td><td>5.2</td><td>4.8</td><td>4.9</td><td>7.8</td><td>6.1</td><td>5.6</td><td>3.7</td><td>4</td><td>4.7</td><td>5.6</td></tr><tr><td>地基及上蓋工程</td><td>就業人數（千人）</td><td>244.3</td><td>255.1</td><td>263.4</td><td>269.9</td><td>264.5</td><td>239.8</td><td>255</td><td>260</td><td>271.5</td><td>278.8</td><td>269.6</td><td>265.5</td></tr><tr><td>地基及上蓋工程</td><td>失業人數（有前職）（千人）</td><td>8.9</td><td>9.5</td><td>10.9</td><td>12.7</td><td>13.5</td><td>24.1</td><td>19.7</td><td>14.8</td><td>9.9</td><td>11.1</td><td>17.8</td><td>14.9</td></tr><tr><td>地基及上蓋工程</td><td>失業率（%）</td><td>3.5</td><td>3.6</td><td>4</td><td>4.5</td><td>4.9</td><td>9.1</td><td>7.2</td><td>5.4</td><td>3.5</td><td>3.8</td><td>6.2</td><td>5.3</td></tr><tr><td>地基及上蓋工程</td><td>就業不足人數（千人）</td><td>14.3</td><td>14.3</td><td>12.2</td><td>11.2</td><td>12.1</td><td>15.1</td><td>12.9</td><td>11.7</td><td>8.9</td><td>9.1</td><td>12</td><td>13.3</td></tr><tr><td>地基及上蓋工程</td><td>就業不足率（%）</td><td>5.6</td><td>5.4</td><td>4.5</td><td>4</td><td>4.4</td><td>5.7</td><td>4.7</td><td>4.3</td><td>3.2</td><td>3.1</td><td>4.2</td><td>4.7</td></tr><tr><td>樓宇裝修、修葺及保養</td><td>就業人數（千人）</td><td>72.4</td><td>73.3</td><td>79.4</td><td>82.4</td><td>74.1</td><td>70.9</td><td>70.9</td><td>71.6</td><td>77.5</td><td>72.8</td><td>68.5</td><td>60.2</td></tr><tr><td>樓宇裝修、修葺及保養</td><td>失業人數（有前職）（千人）</td><td>4.2</td><td>4.4</td><td>4.9</td><td>4.4</td><td>4.7</td><td>11.9</td><td>9.1</td><td>8.7</td><td>4.7</td><td>4.4</td><td>5.7</td><td>5.2</td></tr><tr><td>樓宇裝修、修葺及保養</td><td>失業率（%）</td><td>5.5</td><td>5.7</td><td>5.8</td><td>5.1</td><td>6</td><td>14.3</td><td>11.4</td><td>10.8</td><td>5.7</td><td>5.7</td><td>7.7</td><td>7.9</td></tr><tr><td>樓宇裝修、修葺及保養</td><td>就業不足人數（千人）</td><td>6.8</td><td>7.1</td><td>6.3</td><td>6.5</td><td>5.4</td><td>12</td><td>8.9</td><td>8</td><td>4.7</td><td>5.4</td><td>5.1</td><td>6.1</td></tr><tr><td>樓宇裝修、修葺及保養</td><td>就業不足率（%）</td><td>8.9</td><td>9.1</td><td>7.4</td><td>7.5</td><td>6.9</td><td>14.6</td><td>11.1</td><td>10</td><td>5.7</td><td>7.1</td><td>6.9</td><td>9.4</td></tr></tbody></table></div></details>
+<h3>1.4 按年齡組別劃分</h3>
+<p class="lead">各年齡組別的勞動人口、勞動人口參與率及失業率。15–24歲及 ≥60歲是合計組別，預設隱藏，可按圖例顯示。就業不足只按較粗的年齡組別公布（15–19、20–29……≥60）。</p>
+<div class="ctl"><button type="button" data-lage="default">預設年齡組別</button><button type="button" data-lage="all">連合計組別全部顯示</button></div>
+<div class="lm-grid">
+<div class="chartbox"><h4>按年齡組別劃分的勞動人口（千人）</h4><div data-lchart="lm_age_lf"></div></div>
+<div class="chartbox"><h4>按年齡組別劃分的勞動人口參與率（%）</h4><div data-lchart="lm_age_pr"></div></div>
+<div class="chartbox"><h4>按年齡組別劃分的失業率（%）</h4><div data-lchart="lm_age_ur"></div></div>
+<div class="chartbox"><h4>按年齡組別劃分的就業不足率（%）</h4><div data-lchart="lm_age_uer"></div></div>
+</div>
+<p class="foot">來源：政府統計處統計表 210-06201（勞動人口）、210-06401（失業）、210-06501（就業不足）。</p>
+<details class="tbl"><summary>查看原始數字表：工作表「4按年齡」</summary><div class="tscroll"><table class="t"><thead><tr><th>年齡組別</th><th>指標</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026年8–10月</th></tr></thead><tbody><tr><td>總數</td><td>勞動人口（千人）</td><td>3,903.2</td><td>3,920.1</td><td>3,956</td><td>3,996.8</td><td>3,987.8</td><td>3,918.5</td><td>3,870.4</td><td>3,776.3</td><td>3,822.3</td><td>3,807.4</td><td>3,811.3</td><td>3,804.2</td></tr><tr><td>總數</td><td>勞動人口參與率（%）</td><td>61.1</td><td>61.1</td><td>61.1</td><td>61.3</td><td>60.7</td><td>59.7</td><td>59.4</td><td>58.2</td><td>57.3</td><td>57</td><td>57</td><td>56.5</td></tr><tr><td>總數</td><td>失業人數（千人）</td><td>129.4</td><td>133</td><td>123.6</td><td>112.1</td><td>116.3</td><td>227.6</td><td>200.3</td><td>163.1</td><td>112.7</td><td>113.8</td><td>139.2</td><td>150.5</td></tr><tr><td>總數</td><td>失業率（%）</td><td>3.3</td><td>3.4</td><td>3.1</td><td>2.8</td><td>2.9</td><td>5.8</td><td>5.2</td><td>4.3</td><td>2.9</td><td>3</td><td>3.7</td><td>4</td></tr><tr><td>總數</td><td>就業不足人數（千人）</td><td>53.3</td><td>54.7</td><td>45.7</td><td>43.2</td><td>42</td><td>129.9</td><td>98.9</td><td>88.1</td><td>41.6</td><td>43.9</td><td>55.5</td><td>74.4</td></tr><tr><td>總數</td><td>就業不足率（%）</td><td>1.4</td><td>1.4</td><td>1.2</td><td>1.1</td><td>1.1</td><td>3.3</td><td>2.6</td><td>2.3</td><td>1.1</td><td>1.2</td><td>1.5</td><td>2</td></tr><tr><td>15-19歲</td><td>勞動人口（千人）</td><td>44.2</td><td>42.8</td><td>33.4</td><td>32.7</td><td>32.2</td><td>19.6</td><td>19</td><td>19.6</td><td>21.7</td><td>20</td><td>18.4</td><td>18.5</td></tr><tr><td>15-19歲</td><td>勞動人口參與率（%）</td><td>12.3</td><td>12.6</td><td>10.7</td><td>11.1</td><td>11.5</td><td>7.3</td><td>7.2</td><td>7.3</td><td>7.5</td><td>7</td><td>6.7</td><td>6.3</td></tr><tr><td>15-19歲</td><td>失業人數（千人）</td><td>6.3</td><td>5.9</td><td>3.7</td><td>3.4</td><td>3.2</td><td>3.7</td><td>2.9</td><td>3.1</td><td>2.1</td><td>2.1</td><td>2.1</td><td>2.5</td></tr><tr><td>15-19歲</td><td>失業率（%）</td><td>14.3</td><td>13.8</td><td>11.1</td><td>10.3</td><td>10.1</td><td>19</td><td>15.6</td><td>15.7</td><td>9.6</td><td>10.5</td><td>11.3</td><td>13.7</td></tr><tr><td>15-19歲</td><td>就業不足人數（千人）</td><td>1.3</td><td>1</td><td>0.6</td><td>0.3</td><td>0.3</td><td>1</td><td>0.7</td><td>0.5</td><td>0.4</td><td>0.4</td><td>0.4</td><td>0.7</td></tr><tr><td>15-19歲</td><td>就業不足率（%）</td><td>2.8</td><td>2.3</td><td>1.8</td><td>1</td><td>0.9</td><td>5.2</td><td>3.6</td><td>2.4</td><td>1.6</td><td>1.9</td><td>2.2</td><td>3.9</td></tr><tr><td>20-24歲</td><td>勞動人口（千人）</td><td>281</td><td>275.7</td><td>264.4</td><td>254</td><td>237.6</td><td>208.6</td><td>186</td><td>162.2</td><td>164.2</td><td>155.1</td><td>145.3</td><td>132.3</td></tr><tr><td>20-24歲</td><td>勞動人口參與率（%）</td><td>62.8</td><td>62.2</td><td>60.5</td><td>60.3</td><td>59.9</td><td>57.2</td><td>57.4</td><td>53.8</td><td>51.8</td><td>50.5</td><td>48.6</td><td>46.6</td></tr><tr><td>20-24歲</td><td>失業人數（千人）</td><td>27.8</td><td>25.2</td><td>21.8</td><td>21.7</td><td>19.8</td><td>31.8</td><td>23.3</td><td>17</td><td>14.5</td><td>14.4</td><td>16.3</td><td>18.3</td></tr><tr><td>20-24歲</td><td>失業率（%）</td><td>9.9</td><td>9.1</td><td>8.2</td><td>8.6</td><td>8.3</td><td>15.2</td><td>12.5</td><td>10.5</td><td>8.8</td><td>9.3</td><td>11.2</td><td>13.8</td></tr><tr><td>15-24歲</td><td>勞動人口（千人）</td><td>325.3</td><td>318.5</td><td>297.8</td><td>286.7</td><td>269.7</td><td>228.2</td><td>205</td><td>181.9</td><td>185.9</td><td>175.1</td><td>163.7</td><td>150.8</td></tr><tr><td>15-24歲</td><td>勞動人口參與率（%）</td><td>40.2</td><td>40.7</td><td>39.8</td><td>40</td><td>39.8</td><td>36</td><td>34.9</td><td>31.9</td><td>30.6</td><td>29.5</td><td>28.4</td><td>26.1</td></tr><tr><td>15-24歲</td><td>失業人數（千人）</td><td>34.1</td><td>31.1</td><td>25.5</td><td>25.1</td><td>23</td><td>35.5</td><td>26.3</td><td>20.1</td><td>16.6</td><td>16.6</td><td>18.3</td><td>20.9</td></tr><tr><td>15-24歲</td><td>失業率（%）</td><td>10.5</td><td>9.8</td><td>8.6</td><td>8.7</td><td>8.5</td><td>15.6</td><td>12.8</td><td>11</td><td>8.9</td><td>9.5</td><td>11.2</td><td>13.8</td></tr><tr><td>25-29歲</td><td>勞動人口（千人）</td><td>456.7</td><td>453.7</td><td>449.6</td><td>444.8</td><td>435.9</td><td>425.8</td><td>409.5</td><td>381.3</td><td>372.1</td><td>350.3</td><td>337.4</td><td>322.1</td></tr><tr><td>25-29歲</td><td>勞動人口參與率（%）</td><td>89.2</td><td>89.2</td><td>89.3</td><td>89.6</td><td>89.2</td><td>89</td><td>89.8</td><td>87.9</td><td>86.5</td><td>85.8</td><td>86.4</td><td>86</td></tr><tr><td>25-29歲</td><td>失業人數（千人）</td><td>15.6</td><td>18.1</td><td>18.8</td><td>16.5</td><td>16.3</td><td>30.5</td><td>25.2</td><td>21.9</td><td>16.7</td><td>15.9</td><td>17.5</td><td>21.1</td></tr><tr><td>25-29歲</td><td>失業率（%）</td><td>3.4</td><td>4</td><td>4.2</td><td>3.7</td><td>3.7</td><td>7.2</td><td>6.1</td><td>5.7</td><td>4.5</td><td>4.5</td><td>5.2</td><td>6.5</td></tr><tr><td>30-34歲</td><td>勞動人口（千人）</td><td>503.7</td><td>498.7</td><td>496.3</td><td>489.2</td><td>481.7</td><td>474.7</td><td>459.3</td><td>444</td><td>441.8</td><td>444</td><td>441.7</td><td>434.8</td></tr><tr><td>30-34歲</td><td>勞動人口參與率（%）</td><td>87.3</td><td>86.7</td><td>87.6</td><td>88</td><td>86.9</td><td>87.2</td><td>87.5</td><td>87</td><td>86.6</td><td>87.7</td><td>88.3</td><td>88.4</td></tr><tr><td>30-34歲</td><td>失業人數（千人）</td><td>10.6</td><td>11.9</td><td>11.4</td><td>10.3</td><td>12.4</td><td>21.8</td><td>20</td><td>15.6</td><td>11.3</td><td>10.9</td><td>13.6</td><td>14.6</td></tr><tr><td>30-34歲</td><td>失業率（%）</td><td>2.1</td><td>2.4</td><td>2.3</td><td>2.1</td><td>2.6</td><td>4.6</td><td>4.3</td><td>3.5</td><td>2.6</td><td>2.5</td><td>3.1</td><td>3.4</td></tr><tr><td>35-39歲</td><td>勞動人口（千人）</td><td>468.3</td><td>477.7</td><td>493.5</td><td>507.6</td><td>516.7</td><td>507</td><td>493.7</td><td>467.1</td><td>476.9</td><td>479</td><td>484.8</td><td>482</td></tr><tr><td>35-39歲</td><td>勞動人口參與率（%）</td><td>84.1</td><td>84</td><td>84.7</td><td>84.7</td><td>85.1</td><td>84.2</td><td>84.4</td><td>83.6</td><td>84.8</td><td>85.3</td><td>86.4</td><td>86.4</td></tr><tr><td>35-39歲</td><td>失業人數（千人）</td><td>9.7</td><td>10.5</td><td>10.2</td><td>8.9</td><td>8.7</td><td>19.8</td><td>17.7</td><td>14.5</td><td>9.5</td><td>9.8</td><td>12.8</td><td>15.2</td></tr><tr><td>35-39歲</td><td>失業率（%）</td><td>2.1</td><td>2.2</td><td>2.1</td><td>1.8</td><td>1.7</td><td>3.9</td><td>3.6</td><td>3.1</td><td>2</td><td>2.1</td><td>2.6</td><td>3.1</td></tr><tr><td>40-44歲</td><td>勞動人口（千人）</td><td>478.5</td><td>469.5</td><td>477.1</td><td>476.5</td><td>473.9</td><td>476.2</td><td>484.2</td><td>480.4</td><td>496.7</td><td>498.9</td><td>511.3</td><td>514.6</td></tr><tr><td>40-44歲</td><td>勞動人口參與率（%）</td><td>83</td><td>82.8</td><td>83.6</td><td>83.9</td><td>83.1</td><td>82.5</td><td>82.9</td><td>82.5</td><td>83.1</td><td>83.2</td><td>84.7</td><td>84.9</td></tr><tr><td>40-44歲</td><td>失業人數（千人）</td><td>13</td><td>11.8</td><td>10.8</td><td>9.5</td><td>9.8</td><td>19.3</td><td>19.4</td><td>14.5</td><td>10.9</td><td>11.6</td><td>12.9</td><td>12.6</td></tr><tr><td>40-44歲</td><td>失業率（%）</td><td>2.7</td><td>2.5</td><td>2.3</td><td>2</td><td>2.1</td><td>4.1</td><td>4</td><td>3</td><td>2.2</td><td>2.3</td><td>2.5</td><td>2.5</td></tr><tr><td>45-49歲</td><td>勞動人口（千人）</td><td>468</td><td>463.2</td><td>469.2</td><td>476.2</td><td>478</td><td>477.3</td><td>471.9</td><td>457.9</td><td>459.2</td><td>458.8</td><td>470.4</td><td>488.4</td></tr><tr><td>45-49歲</td><td>勞動人口參與率（%）</td><td>82.4</td><td>82.1</td><td>81.9</td><td>81.8</td><td>80.9</td><td>81.1</td><td>81.3</td><td>81.2</td><td>81.4</td><td>82.2</td><td>82.8</td><td>83.3</td></tr><tr><td>45-49歲</td><td>失業人數（千人）</td><td>13.4</td><td>14.5</td><td>12.7</td><td>11.5</td><td>11.6</td><td>25.2</td><td>21.9</td><td>18.2</td><td>11.5</td><td>11.4</td><td>13.8</td><td>16.4</td></tr><tr><td>45-49歲</td><td>失業率（%）</td><td>2.9</td><td>3.1</td><td>2.7</td><td>2.4</td><td>2.4</td><td>5.3</td><td>4.6</td><td>4</td><td>2.5</td><td>2.5</td><td>2.9</td><td>3.4</td></tr><tr><td>50-54歲</td><td>勞動人口（千人）</td><td>504.5</td><td>499.8</td><td>484.8</td><td>472.4</td><td>457.6</td><td>446.4</td><td>446.5</td><td>451.7</td><td>453.9</td><td>456.7</td><td>459.5</td><td>461.7</td></tr><tr><td>50-54歲</td><td>勞動人口參與率（%）</td><td>77.3</td><td>78.1</td><td>77.9</td><td>79</td><td>78</td><td>77.9</td><td>78.1</td><td>78.7</td><td>77.7</td><td>77.8</td><td>78.9</td><td>79.2</td></tr><tr><td>50-54歲</td><td>失業人數（千人）</td><td>14.2</td><td>15.4</td><td>12.7</td><td>12.1</td><td>12.4</td><td>27</td><td>22.8</td><td>19.2</td><td>12.8</td><td>13.4</td><td>16.7</td><td>15.9</td></tr><tr><td>50-54歲</td><td>失業率（%）</td><td>2.8</td><td>3.1</td><td>2.6</td><td>2.6</td><td>2.7</td><td>6</td><td>5.1</td><td>4.3</td><td>2.8</td><td>2.9</td><td>3.6</td><td>3.5</td></tr><tr><td>55-59歲</td><td>勞動人口（千人）</td><td>399.7</td><td>409</td><td>423.8</td><td>437</td><td>440.5</td><td>436.1</td><td>433.5</td><td>412.5</td><td>406.2</td><td>400</td><td>396.8</td><td>403.4</td></tr><tr><td>55-59歲</td><td>勞動人口參與率（%）</td><td>65.8</td><td>66</td><td>67.5</td><td>67.9</td><td>67.9</td><td>68</td><td>69.1</td><td>68.6</td><td>69.1</td><td>70.1</td><td>70.4</td><td>71.2</td></tr><tr><td>55-59歲</td><td>失業人數（千人）</td><td>11.3</td><td>12.4</td><td>13.4</td><td>10.2</td><td>11.9</td><td>25.7</td><td>25.7</td><td>19.5</td><td>11.5</td><td>11.3</td><td>17.1</td><td>16.6</td></tr><tr><td>55-59歲</td><td>失業率（%）</td><td>2.8</td><td>3</td><td>3.2</td><td>2.3</td><td>2.7</td><td>5.9</td><td>5.9</td><td>4.7</td><td>2.8</td><td>2.8</td><td>4.3</td><td>4.1</td></tr><tr><td>60-64歲</td><td>勞動人口（千人）</td><td>199.3</td><td>220.8</td><td>237.7</td><td>263</td><td>275.1</td><td>284.8</td><td>292.8</td><td>303.8</td><td>314.8</td><td>317.4</td><td>313.5</td><td>307.7</td></tr><tr><td>60-64歲</td><td>勞動人口參與率（%）</td><td>42.3</td><td>44.9</td><td>45.5</td><td>47.2</td><td>47.3</td><td>47.4</td><td>48</td><td>48.7</td><td>49</td><td>49.5</td><td>49.9</td><td>50</td></tr><tr><td>60-64歲</td><td>失業人數（千人）</td><td>5.8</td><td>5.2</td><td>5.8</td><td>5.8</td><td>7.8</td><td>17</td><td>15.7</td><td>14.4</td><td>8.3</td><td>8</td><td>10.8</td><td>11.5</td></tr><tr><td>60-64歲</td><td>失業率（%）</td><td>2.9</td><td>2.4</td><td>2.5</td><td>2.2</td><td>2.8</td><td>6</td><td>5.4</td><td>4.7</td><td>2.6</td><td>2.5</td><td>3.4</td><td>3.7</td></tr><tr><td>≥60歲</td><td>勞動人口（千人）</td><td>298.5</td><td>330.1</td><td>363.9</td><td>406.4</td><td>433.7</td><td>446.7</td><td>466.8</td><td>499.5</td><td>529.5</td><td>544.6</td><td>545.6</td><td>546.4</td></tr><tr><td>≥60歲</td><td>勞動人口參與率（%）</td><td>19.6</td><td>20.7</td><td>21.7</td><td>23</td><td>23.5</td><td>23.2</td><td>23.3</td><td>23.9</td><td>23.8</td><td>23.7</td><td>23.3</td><td>22.9</td></tr><tr><td>≥60歲</td><td>失業人數（千人）</td><td>7.5</td><td>7.3</td><td>8.2</td><td>7.9</td><td>10.1</td><td>22.8</td><td>21.5</td><td>19.6</td><td>11.9</td><td>12.9</td><td>16.5</td><td>17.1</td></tr><tr><td>≥60歲</td><td>失業率（%）</td><td>2.5</td><td>2.2</td><td>2.3</td><td>1.9</td><td>2.3</td><td>5.1</td><td>4.6</td><td>3.9</td><td>2.2</td><td>2.4</td><td>3</td><td>3.1</td></tr><tr><td>≥60歲</td><td>就業不足人數（千人）</td><td>4.9</td><td>5.1</td><td>5</td><td>5.2</td><td>5.1</td><td>17.3</td><td>13</td><td>13.7</td><td>6.3</td><td>6.9</td><td>9.4</td><td>14</td></tr><tr><td>≥60歲</td><td>就業不足率（%）</td><td>1.6</td><td>1.5</td><td>1.4</td><td>1.3</td><td>1.2</td><td>3.9</td><td>2.8</td><td>2.7</td><td>1.2</td><td>1.3</td><td>1.7</td><td>2.6</td></tr><tr><td>≥65歲</td><td>勞動人口（千人）</td><td>99.2</td><td>109.2</td><td>126.2</td><td>143.4</td><td>158.6</td><td>161.9</td><td>174</td><td>195.7</td><td>214.7</td><td>227.2</td><td>232.1</td><td>238.6</td></tr><tr><td>≥65歲</td><td>勞動人口參與率（%）</td><td>9.4</td><td>9.9</td><td>10.9</td><td>11.9</td><td>12.5</td><td>12.3</td><td>12.5</td><td>13.3</td><td>13.6</td><td>13.7</td><td>13.5</td><td>13.5</td></tr><tr><td>≥65歲</td><td>失業人數（千人）</td><td>1.8</td><td>2.1</td><td>2.4</td><td>2.1</td><td>2.4</td><td>5.8</td><td>5.8</td><td>5.2</td><td>3.6</td><td>4.9</td><td>5.7</td><td>5.7</td></tr><tr><td>≥65歲</td><td>失業率（%）</td><td>1.8</td><td>1.9</td><td>1.9</td><td>1.4</td><td>1.5</td><td>3.6</td><td>3.3</td><td>2.7</td><td>1.7</td><td>2.2</td><td>2.4</td><td>2.4</td></tr><tr><td>20-29歲</td><td>就業不足人數（千人）</td><td>9.1</td><td>10.9</td><td>10.2</td><td>9.5</td><td>8.1</td><td>22.6</td><td>16.3</td><td>12.6</td><td>6.6</td><td>6.8</td><td>8</td><td>12.6</td></tr><tr><td>20-29歲</td><td>就業不足率（%）</td><td>1.2</td><td>1.5</td><td>1.4</td><td>1.4</td><td>1.2</td><td>3.6</td><td>2.7</td><td>2.3</td><td>1.2</td><td>1.3</td><td>1.7</td><td>2.8</td></tr><tr><td>30-39歲</td><td>就業不足人數（千人）</td><td>7.8</td><td>8</td><td>7.1</td><td>7.1</td><td>5.9</td><td>25.2</td><td>18.9</td><td>16.5</td><td>6.8</td><td>7.7</td><td>9.7</td><td>14.1</td></tr><tr><td>30-39歲</td><td>就業不足率（%）</td><td>0.8</td><td>0.8</td><td>0.7</td><td>0.7</td><td>0.6</td><td>2.6</td><td>2</td><td>1.8</td><td>0.7</td><td>0.8</td><td>1.1</td><td>1.5</td></tr><tr><td>40-49歲</td><td>就業不足人數（千人）</td><td>11.8</td><td>11.8</td><td>9.7</td><td>8.3</td><td>9.5</td><td>29.1</td><td>21.2</td><td>19</td><td>9.9</td><td>9.3</td><td>12</td><td>13.1</td></tr><tr><td>40-49歲</td><td>就業不足率（%）</td><td>1.2</td><td>1.3</td><td>1</td><td>0.9</td><td>1</td><td>3.1</td><td>2.2</td><td>2</td><td>1</td><td>1</td><td>1.2</td><td>1.3</td></tr><tr><td>50-59歲</td><td>就業不足人數（千人）</td><td>18.5</td><td>17.9</td><td>13.1</td><td>12.8</td><td>13.1</td><td>34.6</td><td>28.8</td><td>25.9</td><td>11.7</td><td>12.8</td><td>16</td><td>19.8</td></tr><tr><td>50-59歲</td><td>就業不足率（%）</td><td>2</td><td>2</td><td>1.4</td><td>1.4</td><td>1.5</td><td>3.9</td><td>3.3</td><td>3</td><td>1.4</td><td>1.5</td><td>1.9</td><td>2.3</td></tr></tbody></table></div></details>
+<h3>1.5 按行業劃分的每月就業收入中位數</h3>
+<p class="lead">綜合住戶統計調查的就業人士每月就業收入中位數（港元），包括全職及兼職，不是 AEHS 的工資中位數。此表最後一點為 <b>2026年7–9月</b>。</p>
+<div class="lm-grid one">
+<div class="chartbox"><h4>按行業劃分的每月就業收入中位數（港元）</h4><p class="sub">建造業以橙色粗線顯示；虛線為全港總數。</p><div data-lchart="lm_income"></div></div>
+</div>
+<p class="foot">來源：政府統計處統計表 210-06316。</p>
+<details class="tbl"><summary>查看原始數字表：工作表「6行業收入中位數」</summary><div class="tscroll"><table class="t"><thead><tr><th>行業</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026年7–9月</th></tr></thead><tbody><tr><td>總數</td><td>14,500</td><td>15,000</td><td>15,500</td><td>16,600</td><td>17,100</td><td>17,800</td><td>18,000</td><td>19,000</td><td>20,000</td><td>20,000</td><td>20,400</td><td>21,000</td></tr><tr><td>製造業</td><td>15,000</td><td>15,000</td><td>15,600</td><td>17,000</td><td>18,000</td><td>18,000</td><td>18,000</td><td>19,000</td><td>19,800</td><td>20,000</td><td>21,500</td><td>19,900</td></tr><tr><td>建造業</td><td>15,000</td><td>17,000</td><td>18,000</td><td>19,000</td><td>19,300</td><td>20,000</td><td>20,000</td><td>20,000</td><td>21,000</td><td>22,000</td><td>23,000</td><td>23,400</td></tr><tr><td>進出口貿易及批發</td><td>17,000</td><td>18,200</td><td>20,000</td><td>20,000</td><td>20,000</td><td>20,000</td><td>20,000</td><td>21,000</td><td>23,000</td><td>24,000</td><td>24,700</td><td>25,000</td></tr><tr><td>零售、住宿及膳食服務</td><td>11,400</td><td>12,000</td><td>13,000</td><td>13,500</td><td>14,000</td><td>13,500</td><td>14,200</td><td>15,000</td><td>15,800</td><td>16,000</td><td>16,500</td><td>17,000</td></tr><tr><td>運輸、倉庫、郵政及速遞、資訊及通訊</td><td>15,000</td><td>16,000</td><td>17,000</td><td>18,000</td><td>18,500</td><td>18,000</td><td>19,000</td><td>20,000</td><td>20,000</td><td>21,000</td><td>22,000</td><td>23,000</td></tr><tr><td>金融、保險、地產、專業及商用服務</td><td>17,000</td><td>18,000</td><td>19,500</td><td>20,000</td><td>20,000</td><td>20,000</td><td>20,500</td><td>21,000</td><td>23,500</td><td>25,000</td><td>25,000</td><td>25,000</td></tr><tr><td>公共行政、社會及個人服務</td><td>12,000</td><td>12,000</td><td>13,000</td><td>14,000</td><td>14,700</td><td>15,000</td><td>15,500</td><td>16,000</td><td>17,300</td><td>18,000</td><td>18,000</td><td>18,000</td></tr><tr><td>金融及保險</td><td>25,000</td><td>26,300</td><td>30,000</td><td>30,000</td><td>30,000</td><td>30,000</td><td>31,000</td><td>35,000</td><td>35,000</td><td>38,100</td><td>40,000</td><td>40,000</td></tr><tr><td>地產、專業及商用服務</td><td>14,000</td><td>15,000</td><td>15,200</td><td>16,000</td><td>17,000</td><td>18,000</td><td>18,000</td><td>18,000</td><td>20,000</td><td>20,000</td><td>20,800</td><td>21,000</td></tr><tr><td>零售</td><td>11,800</td><td>12,000</td><td>13,000</td><td>13,600</td><td>14,000</td><td>13,500</td><td>14,000</td><td>15,000</td><td>15,000</td><td>15,200</td><td>16,000</td><td>16,000</td></tr><tr><td>住宿及膳食服務</td><td>11,000</td><td>12,000</td><td>13,000</td><td>13,400</td><td>14,000</td><td>13,500</td><td>14,500</td><td>15,000</td><td>16,000</td><td>16,700</td><td>17,100</td><td>17,700</td></tr><tr><td>其他行業</td><td>18,000</td><td>18,000</td><td>20,000</td><td>20,500</td><td>21,000</td><td>22,000</td><td>23,000</td><td>22,000</td><td>22,000</td><td>24,000</td><td>25,000</td><td>27,000</td></tr></tbody></table></div></details>
+</section>
+<section class="sec" id="employment"><h2>2 建造業就業、失業及就業不足</h2><p class="lead">政府統計處綜合住戶統計調查（按年平均）：建造業整體，及「地基及上蓋工程」、「樓房裝飾、修葺及保養」兩個細分行業；失業率及就業不足率另附全港（所有行業）作比較。</p><div class="box warn"><p><b>數據口徑：</b>統計處沒有按個別工種（如紮鐵、木工）編製失業率或就業不足率，最接近的是上述兩個細分行業。2005–2007 年屬舊版行業分類（1.1 版），與 2008 年後不完全可比；2005–2007 年建造業就業不足及細分行業數字未有公布（圖上斷線）。最後一點為 2026 年 8–10 月三個月移動平均（臨時）。</p></div><div class="chartbox"><h4>建造業就業人數（千人）</h4><p class="sub">整體及兩個細分行業。</p><div data-chart="emp"></div></div><div class="chartbox"><h4>失業率（%）</h4><p class="sub">建造業整體、兩個細分行業及全港。細分行業由 2008 年起。</p><div data-chart="unemp"></div></div><div class="chartbox"><h4>就業不足率（%）</h4><p class="sub">建造業整體、兩個細分行業及全港。</p><div data-chart="underemp"></div></div><div class="chartbox"><h4>建造業失業及就業不足人數（千人）</h4><p class="sub">統計處沒有公布細分行業的失業人數，故只列整體失業人數。</p><div data-chart="persons"></div></div><p class="foot">圖上空心圓點／淡色柱＝臨時或部分期間數字（詳見指向時的提示）。　橫軸 2005–2007 之數字屬舊版行業分類。</p><details class="tbl"><summary>查看原始數字表：表3A 建造業就業失業</summary><div class="tscroll"><table class="t"><thead><tr><th>年份</th><th>建造業就業人數(千)</th><th>地基及上蓋工程 就業(千)</th><th>樓房裝飾、修葺及保養 就業(千)</th><th>建造業失業人數(千)</th><th>建造業失業率%</th><th>地基及上蓋 失業率%</th><th>裝修維修 失業率%</th><th>建造業就業不足人數(千)</th><th>建造業就業不足率%</th><th>地基及上蓋 就業不足人數(千)</th><th>地基及上蓋 就業不足率%</th><th>裝修維修 就業不足人數(千)</th><th>裝修維修 就業不足率%</th><th>全港失業率%</th><th>全港就業不足率%</th></tr></thead><tbody><tr><td>2005*</td><td>263.7</td><td>—</td><td>—</td><td>39.2</td><td>13</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>5.6</td><td>2.7</td></tr><tr><td>2006*</td><td>269.2</td><td>—</td><td>—</td><td>33.8</td><td>11.1</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4.8</td><td>2.4</td></tr><tr><td>2007*</td><td>274.7</td><td>—</td><td>—</td><td>25</td><td>8.4</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>4</td><td>2.2</td></tr><tr><td>2008</td><td>265.3</td><td>202.4</td><td>63</td><td>19.1</td><td>6.7</td><td>5.8</td><td>9.4</td><td>30.1</td><td>10.6</td><td>20</td><td>9.3</td><td>10.1</td><td>14.5</td><td>3.5</td><td>1.9</td></tr><tr><td>2009</td><td>262.4</td><td>201.5</td><td>60.9</td><td>29.2</td><td>10</td><td>8.9</td><td>13.4</td><td>35.1</td><td>12</td><td>23.3</td><td>10.5</td><td>11.7</td><td>16.7</td><td>5.3</td><td>2.3</td></tr><tr><td>2010</td><td>264.9</td><td>198.4</td><td>66.5</td><td>19.6</td><td>6.9</td><td>6.4</td><td>8.3</td><td>27</td><td>9.5</td><td>17.8</td><td>8.4</td><td>9.2</td><td>12.7</td><td>4.3</td><td>2</td></tr><tr><td>2011</td><td>277</td><td>206.4</td><td>70.7</td><td>16.3</td><td>5.6</td><td>5.2</td><td>6.6</td><td>22.4</td><td>7.6</td><td>13.8</td><td>6.3</td><td>8.6</td><td>11.4</td><td>3.4</td><td>1.7</td></tr><tr><td>2012</td><td>290.1</td><td>222.3</td><td>67.8</td><td>14.8</td><td>4.9</td><td>4</td><td>7.5</td><td>24</td><td>7.9</td><td>15.7</td><td>6.8</td><td>8.4</td><td>11.4</td><td>3.3</td><td>1.5</td></tr><tr><td>2013</td><td>309</td><td>236.4</td><td>72.7</td><td>16.4</td><td>5.1</td><td>4.5</td><td>6.9</td><td>25.4</td><td>7.8</td><td>16.2</td><td>6.5</td><td>9.2</td><td>11.8</td><td>3.4</td><td>1.5</td></tr><tr><td>2014</td><td>309.7</td><td>239.1</td><td>70.6</td><td>16.2</td><td>5</td><td>4.1</td><td>7.9</td><td>22.6</td><td>6.9</td><td>14.2</td><td>5.7</td><td>8.3</td><td>10.9</td><td>3.3</td><td>1.5</td></tr><tr><td>2015</td><td>316.7</td><td>244.3</td><td>72.4</td><td>13.1</td><td>4</td><td>3.5</td><td>5.5</td><td>21.1</td><td>6.4</td><td>14.3</td><td>5.6</td><td>6.8</td><td>8.9</td><td>3.3</td><td>1.4</td></tr><tr><td>2016</td><td>328.4</td><td>255.1</td><td>73.3</td><td>13.9</td><td>4.1</td><td>3.6</td><td>5.7</td><td>21.4</td><td>6.2</td><td>14.3</td><td>5.4</td><td>7.1</td><td>9.1</td><td>3.4</td><td>1.4</td></tr><tr><td>2017</td><td>342.8</td><td>263.4</td><td>79.4</td><td>15.8</td><td>4.4</td><td>4</td><td>5.8</td><td>18.5</td><td>5.2</td><td>12.2</td><td>4.5</td><td>6.3</td><td>7.4</td><td>3.1</td><td>1.2</td></tr><tr><td>2018</td><td>352.3</td><td>269.9</td><td>82.4</td><td>17.1</td><td>4.6</td><td>4.5</td><td>5.1</td><td>17.7</td><td>4.8</td><td>11.2</td><td>4</td><td>6.5</td><td>7.5</td><td>2.8</td><td>1.1</td></tr><tr><td>2019</td><td>338.6</td><td>264.5</td><td>74.1</td><td>18.3</td><td>5.1</td><td>4.9</td><td>6</td><td>17.6</td><td>4.9</td><td>12.1</td><td>4.4</td><td>5.4</td><td>6.9</td><td>2.9</td><td>1.1</td></tr><tr><td>2020</td><td>310.7</td><td>239.8</td><td>70.9</td><td>36</td><td>10.4</td><td>9.1</td><td>14.3</td><td>27.1</td><td>7.8</td><td>15.1</td><td>5.7</td><td>12</td><td>14.6</td><td>5.8</td><td>3.3</td></tr><tr><td>2021</td><td>325.8</td><td>255</td><td>70.9</td><td>28.8</td><td>8.1</td><td>7.2</td><td>11.4</td><td>21.8</td><td>6.1</td><td>12.9</td><td>4.7</td><td>8.9</td><td>11.1</td><td>5.2</td><td>2.6</td></tr><tr><td>2022</td><td>331.6</td><td>260</td><td>71.6</td><td>23.5</td><td>6.6</td><td>5.4</td><td>10.8</td><td>19.7</td><td>5.6</td><td>11.7</td><td>4.3</td><td>8</td><td>10</td><td>4.3</td><td>2.3</td></tr><tr><td>2023</td><td>349</td><td>271.5</td><td>77.5</td><td>14.6</td><td>4</td><td>3.5</td><td>5.7</td><td>13.6</td><td>3.7</td><td>8.9</td><td>3.2</td><td>4.7</td><td>5.7</td><td>2.9</td><td>1.1</td></tr><tr><td>2024</td><td>351.6</td><td>278.8</td><td>72.8</td><td>15.5</td><td>4.2</td><td>3.8</td><td>5.7</td><td>14.6</td><td>4</td><td>9.1</td><td>3.1</td><td>5.4</td><td>7.1</td><td>3</td><td>1.2</td></tr><tr><td>2025</td><td>338.1</td><td>269.6</td><td>68.5</td><td>23.5</td><td>6.5</td><td>6.2</td><td>7.7</td><td>17.1</td><td>4.7</td><td>12</td><td>4.2</td><td>5.1</td><td>6.9</td><td>3.7</td><td>1.5</td></tr><tr><td>2026年8–10月(臨時)</td><td>325.7</td><td>265.5</td><td>60.2</td><td>20</td><td>5.8</td><td>5.3</td><td>7.9</td><td>19.4</td><td>5.6</td><td>13.3</td><td>4.7</td><td>6.1</td><td>9.4</td><td>4</td><td>2</td></tr></tbody></table></div></details><div class="notes"><h5>資料來源</h5><ul class="src"><li><b>表3A</b> 建造業就業人數、失業及就業不足（綜合住戶統計調查，按年平均）：政府統計處 表210-06305、210-06405、210-06503 <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=210-06305" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=210-06305</a> ; <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=210-06405" target="_blank" rel="noopener">?id=210-06405</a> ; <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=210-06503" target="_blank" rel="noopener">?id=210-06503</a> ；2005–07：<a href="https://www.censtatd.gov.hk/en/data/stat_report/product/B1010002/att/B10100022008MM12B0500.pdf" target="_blank" rel="noopener">https://www.censtatd.gov.hk/en/data/stat_report/product/B1010002/att/B10100022008MM12B0500.pdf</a> ; <a href="https://www.censtatd.gov.hk/en/data/stat_report/product/B1010003/att/B10100032009AN09B0700.pdf" target="_blank" rel="noopener">https://www.censtatd.gov.hk/en/data/stat_report/product/B1010003/att/B10100032009AN09B0700.pdf</a></li></ul><h5>註釋（取自 Excel 工作表）</h5><ul><li>註：2008年起按「香港標準行業分類2.0版」（表210-06305/06405/06503）。</li><li>註：*2005–2007年按舊版「行業分類1.1版」，取自《香港統計月刊》2008年12月表2.1、2.2及《香港統計年刊2009》表2.6，與2008年後數字不完全可比。</li><li>註：2005–2007年建造業就業不足人數/率及細分行業數字：統計處刊物未有公布（數據缺口）。</li><li>註：失業人數/率按「以前從事的行業」分類；就業不足按「主要工作所屬行業」分類。</li><li>註：統計處並無按個別工種（如紮鐵、木工）編製失業率或就業不足率（見立法會2025-07-02答覆）。最接近的細分為「地基及上蓋工程」與「樓房裝飾、修葺及保養」兩個行業組別。</li><li>註：2026年最新為2026年8–10月三個月移動平均（臨時）。</li></ul><h5>數據缺口及口徑提示（取自 Excel「說明及來源」）</h5><ul><li>• 按工種的失業率／就業不足率：統計處及建造業議會均無編製（立法會2025-07-02答覆確認統計處無此分類）。只能提供：(i) 統計處「地基及上蓋工程」與「樓房裝飾、修葺及保養」兩個細分行業（2008年起）；(ii) 建造業議會按工種註冊人數（2007年起，註冊≠就業）。</li><li>• 建造業就業不足（人數及率）2005–2007：舊版行業分類下未能在統計處刊物找到，留空。2005–2007就業及失業數字屬舊分類（HSIC 1.1），與2008年後不完全可比。</li></ul></div></section>
+<section class="sec" id="wages"><h2>3 建造業工資</h2><p class="lead">政府統計處建造工人「每日平均工資」按工種（公營建築工程），及建造業僱員月薪中位數（按行業，不分工種）。</p><div class="box warn"><p><b>請留意兩項口徑：</b></p><ul><li><b>日薪是「平均數」，不是中位數。</b>官方沒有按工種公布工資中位數。</li><li>日薪只涵蓋公營建築工程（由主要承建商填報），統計處註明主要用於計算公營工程工資成本變動，<b>不代表建造業整體工資</b>；私營工程不包括在內。</li></ul></div><h3>8.1 按工種每日平均工資（舊數列，33 個工種，2005–2026）</h3><p class="lead">年度數字為 Excel 按統計處月度數字自行計算的 12 個月簡單平均（2026 年為 1–8 月平均）。預設顯示 6 個工種，可按圖例自行揀。</p><div class="chartbox"><h4>每日平均工資（元），按工種（公營建築工程；平均數）</h4><div data-chart="w6a"></div></div><h4 style="margin:22px 0 4px">各工種日薪排行</h4><div class="ctl-slot" data-chart="w6a_rank"></div><p class="foot">圖上空心圓點／淡色柱＝臨時或部分期間數字（詳見指向時的提示）。</p><details class="tbl"><summary>查看原始數字表：表6A 工種日薪（公營工程）</summary><div class="tscroll"><table class="t"><thead><tr><th>工種（中文）</th><th>工種（英文）</th><th>2005</th><th>2006</th><th>2007</th><th>2008</th><th>2009</th><th>2010</th><th>2011</th><th>2012</th><th>2013</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026年1–8月平均</th><th>2026年8月</th></tr></thead><tbody><tr><td>普通工人及雜工</td><td>General workers and labourers</td><td>567.2</td><td>565.9</td><td>570.5</td><td>567.1</td><td>572.3</td><td>584.9</td><td>607.1</td><td>635.8</td><td>716.3</td><td>793.3</td><td>898.7</td><td>957.1</td><td>1,037.6</td><td>1,002.6</td><td>979.1</td><td>997.2</td><td>1,014.5</td><td>1,028.3</td><td>1,062.2</td><td>1144</td><td>1,200.6</td><td>1,214.8</td><td>1224</td></tr><tr><td>混凝土工</td><td>Concretor</td><td>941.6</td><td>923.2</td><td>933.1</td><td>929.1</td><td>935.3</td><td>935.1</td><td>980.5</td><td>1,132.7</td><td>1,390.4</td><td>1712</td><td>1,893.3</td><td>1,932.5</td><td>1,930.4</td><td>1,924.7</td><td>1,978.7</td><td>1,911.7</td><td>1,748.5</td><td>1,753.7</td><td>1,755.4</td><td>1,891.2</td><td>1961</td><td>1,936.8</td><td>1,963.4</td></tr><tr><td>砌磚工</td><td>Bricklayer</td><td>841.4</td><td>836.9</td><td>818</td><td>820.9</td><td>847.8</td><td>889.9</td><td>852.2</td><td>901.4</td><td>943.5</td><td>1,019.9</td><td>1,261.7</td><td>1,202.4</td><td>1373</td><td>1,355.9</td><td>1,219.5</td><td>1,311.9</td><td>1,313.3</td><td>1,353.9</td><td>1,354.6</td><td>1262</td><td>1,238.7</td><td>1,202.2</td><td>1,198.6</td></tr><tr><td>地渠工</td><td>Drainlayer</td><td>874</td><td>860.4</td><td>821.2</td><td>822.7</td><td>871.3</td><td>864.6</td><td>924.9</td><td>1,022.9</td><td>1,156.7</td><td>1268</td><td>1,468.7</td><td>1,595.7</td><td>1,625.7</td><td>1,650.6</td><td>1,690.4</td><td>1,703.8</td><td>1,761.3</td><td>1,698.6</td><td>1,654.1</td><td>1,714.6</td><td>1,773.6</td><td>1743</td><td>1,724.7</td></tr><tr><td>砌石工</td><td>Mason</td><td>862</td><td>885.4</td><td>867.6</td><td>773.8</td><td>848</td><td>801.6</td><td>867.4</td><td>1,098.5</td><td>1151</td><td>1,165.1</td><td>1,133.8</td><td>1,135.8</td><td>1,224.7</td><td>1,205.5</td><td>1307</td><td>1,206.7</td><td>1,125.7</td><td>1,191.7</td><td>1,288.8</td><td>1184</td><td>1,172.3</td><td>1,067.2</td><td>1050</td></tr><tr><td>鋼筋屈紮工（紮鐵）</td><td>Bar bender and fixer</td><td>1,156.9</td><td>1,143.3</td><td>1,111.3</td><td>1,065.6</td><td>1,101.1</td><td>1,128.9</td><td>1,223.2</td><td>1,315.4</td><td>1,528.2</td><td>1,728.9</td><td>1,882.9</td><td>2,053.3</td><td>2126</td><td>2,168.3</td><td>2,297.4</td><td>2,260.7</td><td>2,213.8</td><td>2,222.3</td><td>2,222.8</td><td>2,313.2</td><td>2,329.3</td><td>2329</td><td>2,353.4</td></tr><tr><td>金屬工</td><td>Metal worker</td><td>832.6</td><td>808.1</td><td>813.4</td><td>773.4</td><td>807.3</td><td>814.3</td><td>825.9</td><td>870.9</td><td>947.8</td><td>1,020.9</td><td>1,134.6</td><td>1,159.6</td><td>1,213.2</td><td>1,275.1</td><td>1,250.9</td><td>1,315.3</td><td>1,346.2</td><td>1,371.7</td><td>1,369.4</td><td>1,426.5</td><td>1,496.1</td><td>1481</td><td>1,497.6</td></tr><tr><td>普通焊接工</td><td>General welder</td><td>788.3</td><td>784.4</td><td>795.9</td><td>788.2</td><td>797.4</td><td>829.8</td><td>873.4</td><td>958.4</td><td>1,123.2</td><td>1,285.8</td><td>1,331.9</td><td>1,347.5</td><td>1,411.6</td><td>1,395.3</td><td>1373</td><td>1,386.6</td><td>1,414.1</td><td>1,451.9</td><td>1,492.5</td><td>1,571.6</td><td>1,607.5</td><td>1,610.7</td><td>1,614.9</td></tr><tr><td>木模板工（釘模）</td><td>Carpenter (formwork)</td><td>1,062.8</td><td>1,055.6</td><td>983.5</td><td>979.5</td><td>1,000.1</td><td>994.2</td><td>1,054.5</td><td>1,183.2</td><td>1,457.2</td><td>1,718.7</td><td>1,883.6</td><td>2,025.7</td><td>1,961.6</td><td>1,896.8</td><td>1,997.7</td><td>1,852.9</td><td>1,804.2</td><td>1,874.6</td><td>1,866.4</td><td>1901</td><td>1,979.9</td><td>1,945.5</td><td>1956</td></tr><tr><td>細木工</td><td>Joiner</td><td>1,018.6</td><td>932.1</td><td>925.4</td><td>861.2</td><td>848.9</td><td>901.5</td><td>882.9</td><td>912.4</td><td>930.7</td><td>986.4</td><td>1,126.3</td><td>1,203.8</td><td>1,242.2</td><td>1,288.3</td><td>1,290.5</td><td>1,312.5</td><td>1,321.2</td><td>1,337.6</td><td>1,317.9</td><td>1,343.7</td><td>1,369.7</td><td>1,360.2</td><td>1,370.1</td></tr><tr><td>水喉工</td><td>Plumber</td><td>894.3</td><td>829</td><td>806.7</td><td>784.1</td><td>842.4</td><td>874</td><td>874.5</td><td>918.9</td><td>948.1</td><td>1024</td><td>1,200.9</td><td>1,297.6</td><td>1,417.5</td><td>1,425.8</td><td>1398</td><td>1,462.5</td><td>1,505.9</td><td>1,447.9</td><td>1,443.6</td><td>1,488.5</td><td>1,566.6</td><td>1,527.7</td><td>1,531.9</td></tr><tr><td>建造機械技工</td><td>Construction plant mechanic</td><td>803</td><td>803.5</td><td>773.7</td><td>723.5</td><td>741.6</td><td>764.7</td><td>828.1</td><td>909.2</td><td>1065</td><td>1137</td><td>1,158.2</td><td>1,237.2</td><td>1289</td><td>1,302.3</td><td>1,216.9</td><td>1,231.6</td><td>1,182.4</td><td>1,211.4</td><td>1,249.9</td><td>1,309.4</td><td>1,322.3</td><td>1,381.6</td><td>1,402.7</td></tr><tr><td>批盪工</td><td>Plasterer</td><td>886.2</td><td>873.1</td><td>855</td><td>816.4</td><td>836.8</td><td>881.1</td><td>907.9</td><td>977.7</td><td>1054</td><td>1,129.2</td><td>1,338.7</td><td>1,377.3</td><td>1393</td><td>1,338.4</td><td>1,327.4</td><td>1418</td><td>1,402.6</td><td>1,425.1</td><td>1,400.5</td><td>1,423.7</td><td>1,455.9</td><td>1,405.4</td><td>1,380.2</td></tr><tr><td>玻璃工</td><td>Glazier</td><td>856.2</td><td>765.6</td><td>800.1</td><td>775.6</td><td>779.1</td><td>845.9</td><td>904.9</td><td>876.5</td><td>1,044.4</td><td>1,113.6</td><td>1,289.3</td><td>1,344.1</td><td>1,500.5</td><td>1,393.2</td><td>1,358.5</td><td>1,361.7</td><td>1428</td><td>1,447.9</td><td>1,414.1</td><td>1,400.7</td><td>1,498.1</td><td>1,473.5</td><td>1,501.7</td></tr><tr><td>髹漆及裝飾工</td><td>Painter and decorator</td><td>830.1</td><td>771.1</td><td>745.9</td><td>730.1</td><td>767.1</td><td>813.4</td><td>781.2</td><td>824.9</td><td>871.9</td><td>908.1</td><td>1,063.5</td><td>1,153.2</td><td>1,252.8</td><td>1,217.5</td><td>1,201.5</td><td>1,261.7</td><td>1,318.1</td><td>1,264.5</td><td>1,271.1</td><td>1,361.8</td><td>1,414.5</td><td>1,345.3</td><td>1,319.2</td></tr><tr><td>機械設備操作工（負荷物移動機械）</td><td>Plant &amp; equipment operator (load shifting)</td><td>768.9</td><td>767.3</td><td>758.5</td><td>754.1</td><td>740.2</td><td>742.6</td><td>771.3</td><td>820.3</td><td>912.2</td><td>981.8</td><td>1,093.8</td><td>1,171.1</td><td>1,207.3</td><td>1,241.8</td><td>1221</td><td>1222</td><td>1,237.6</td><td>1,282.9</td><td>1303</td><td>1,371.9</td><td>1,409.2</td><td>1,424.5</td><td>1,441.2</td></tr><tr><td>重型車輛駕駛員</td><td>Truck driver</td><td>591.1</td><td>613.4</td><td>599.3</td><td>589.8</td><td>588.9</td><td>600.9</td><td>634.8</td><td>685.1</td><td>743.1</td><td>760.8</td><td>799.7</td><td>838.5</td><td>894.9</td><td>902.1</td><td>888</td><td>910.8</td><td>922.9</td><td>957.2</td><td>941.9</td><td>970.5</td><td>998.7</td><td>990.7</td><td>982.5</td></tr><tr><td>鑽破工</td><td>Rock-breaking driller</td><td>838.3</td><td>790.5</td><td>768.6</td><td>786.3</td><td>781</td><td>784.5</td><td>828.7</td><td>935.7</td><td>1,096.5</td><td>1,504.7</td><td>1,468.8</td><td>1,396.6</td><td>1579</td><td>1,739.3</td><td>1669</td><td>1,697.4</td><td>1,705.8</td><td>1,754.4</td><td>1,907.3</td><td>1,867.6</td><td>1,950.7</td><td>1,822.5</td><td>1,648.2</td></tr><tr><td>竹棚工</td><td>Bamboo scaffolder</td><td>1,058.2</td><td>1,088.1</td><td>1,098.5</td><td>1,012.8</td><td>1,030.3</td><td>1,076.6</td><td>1,097.7</td><td>1,163.5</td><td>1,307.2</td><td>1,503.5</td><td>1,697.9</td><td>1,795.4</td><td>1,826.4</td><td>1,864.8</td><td>1,824.4</td><td>1,812.6</td><td>1,787.1</td><td>1,743.1</td><td>1,616.6</td><td>1,647.5</td><td>1,698.1</td><td>1,559.2</td><td>1,570.1</td></tr><tr><td>結構鋼架工</td><td>Structural steel erector</td><td>893.6</td><td>864.2</td><td>856</td><td>890.7</td><td>900.2</td><td>1,010.4</td><td>1,009.1</td><td>1,155.2</td><td>1,440.9</td><td>1,479.9</td><td>1,358.6</td><td>1,294.9</td><td>1,480.1</td><td>1,541.1</td><td>1,507.6</td><td>1,503.1</td><td>1,347.6</td><td>1,056.9</td><td>1,450.7</td><td>1,466.6</td><td>1,439.6</td><td>1,387.5</td><td>1300</td></tr><tr><td>潛水員</td><td>Diver</td><td>1,682.5</td><td>1,572.2</td><td>1,706.2</td><td>1,607.9</td><td>1,706.8</td><td>1,720.7</td><td>1,760.3</td><td>1,823.2</td><td>2,039.5</td><td>2,241.2</td><td>2,329.5</td><td>2199</td><td>2,212.6</td><td>2,343.3</td><td>2,408.4</td><td>2,447.9</td><td>2,368.7</td><td>2,387.7</td><td>2,565.1</td><td>2,832.2</td><td>2,778.3</td><td>2,795.5</td><td>2,748.4</td></tr><tr><td>平水工</td><td>Leveller</td><td>708</td><td>717.2</td><td>718.9</td><td>694.1</td><td>709.3</td><td>737.1</td><td>799.1</td><td>889.7</td><td>1,080.6</td><td>1,241.7</td><td>1,383.9</td><td>1,388.2</td><td>1,372.7</td><td>1,334.9</td><td>1,336.2</td><td>1,341.1</td><td>1,346.2</td><td>1,355.3</td><td>1,345.7</td><td>1,373.7</td><td>1,451.8</td><td>1,466.1</td><td>1,481.7</td></tr><tr><td>雲石工</td><td>Marble worker</td><td>943.5</td><td>843.9</td><td>894.6</td><td>761.2</td><td>875.1</td><td>908</td><td>890.8</td><td>779</td><td>1,056.8</td><td>1,098.6</td><td>1220</td><td>1,248.2</td><td>1,550.5</td><td>1,272.3</td><td>1,173.1</td><td>1215</td><td>1,256.2</td><td>1,312.2</td><td>1,339.2</td><td>1,342.7</td><td>1,330.6</td><td>1,344.6</td><td>1,354.4</td></tr><tr><td>結構鋼材焊接工</td><td>Structural steel welder</td><td>907.1</td><td>947.6</td><td>949.1</td><td>900.4</td><td>853.1</td><td>915.7</td><td>950.4</td><td>1,047.1</td><td>1,405.1</td><td>1,441.8</td><td>1,490.1</td><td>1,490.1</td><td>1,450.9</td><td>1,452.4</td><td>1,456.1</td><td>1,510.2</td><td>1,511.1</td><td>1,500.3</td><td>1,574.5</td><td>1609</td><td>1,606.3</td><td>1,694.8</td><td>1,648.1</td></tr><tr><td>索具工（叻㗎）／金屬模板裝嵌工</td><td>Rigger/ metal formwork erector</td><td>737.6</td><td>771.7</td><td>812.8</td><td>787.5</td><td>805.4</td><td>823.9</td><td>908.5</td><td>951.5</td><td>1,274.7</td><td>1488</td><td>1,560.9</td><td>1,650.6</td><td>1,666.3</td><td>1,645.7</td><td>1578</td><td>1,603.1</td><td>1,449.7</td><td>1,407.1</td><td>1,445.6</td><td>1,504.4</td><td>1,511.8</td><td>1,481.2</td><td>1,498.8</td></tr><tr><td>瀝青工（道路建造）</td><td>Asphalter (road construction)</td><td>756.1</td><td>743.3</td><td>746.5</td><td>692.4</td><td>686.8</td><td>690.3</td><td>707.5</td><td>745.1</td><td>762.9</td><td>829.3</td><td>901.8</td><td>898.2</td><td>969.4</td><td>1,013.5</td><td>1,020.4</td><td>1,077.7</td><td>1,097.3</td><td>1,062.8</td><td>1,166.7</td><td>1,231.9</td><td>1,231.6</td><td>1,235.4</td><td>1,271.7</td></tr><tr><td>電氣裝配工（含電工）</td><td>Electrical fitter (incl. electrician)</td><td>737.1</td><td>726.1</td><td>715.8</td><td>675.6</td><td>696.6</td><td>699.6</td><td>714</td><td>747.3</td><td>814.4</td><td>881.9</td><td>988.4</td><td>1,078.2</td><td>1,193.4</td><td>1,236.6</td><td>1,207.2</td><td>1,247.4</td><td>1,234.9</td><td>1,255.3</td><td>1,309.5</td><td>1,333.6</td><td>1,402.4</td><td>1,423.7</td><td>1,467.4</td></tr><tr><td>機械打磨裝配工</td><td>Mechanical fitter</td><td>696.5</td><td>641.4</td><td>678.7</td><td>685</td><td>662</td><td>625.1</td><td>616.3</td><td>658.1</td><td>748.6</td><td>778</td><td>805.8</td><td>853</td><td>916.3</td><td>958.5</td><td>970.7</td><td>1063</td><td>1058</td><td>1,052.9</td><td>1082</td><td>1,147.4</td><td>1187</td><td>1,153.4</td><td>1,149.3</td></tr><tr><td>空調製冷設備技工</td><td>Refrigeration/ air-conditioning/ ventilation mechanic</td><td>643.3</td><td>602.1</td><td>628.1</td><td>557.3</td><td>562.7</td><td>637.6</td><td>671.8</td><td>647.6</td><td>676.2</td><td>700</td><td>810.5</td><td>842.9</td><td>1,001.1</td><td>1,001.5</td><td>996.6</td><td>1,037.9</td><td>1,153.2</td><td>1,158.7</td><td>1,206.6</td><td>1,228.2</td><td>1,253.9</td><td>1,240.1</td><td>1,288.7</td></tr><tr><td>消防設備技工</td><td>Fire services mechanic</td><td>748.2</td><td>754.5</td><td>757.3</td><td>682</td><td>730.2</td><td>747.3</td><td>724.4</td><td>712.6</td><td>826.3</td><td>923.7</td><td>1,148.1</td><td>996.8</td><td>1,200.3</td><td>1,220.9</td><td>1,235.6</td><td>1273</td><td>1,240.3</td><td>1,250.5</td><td>1308</td><td>1318</td><td>1,312.9</td><td>1,309.9</td><td>1319</td></tr><tr><td>升降機及自動梯技工</td><td>Lift and escalator mechanic</td><td>809.8</td><td>831.9</td><td>720.2</td><td>645.8</td><td>747.9</td><td>705.3</td><td>655.4</td><td>595.3</td><td>652.9</td><td>692.9</td><td>743.8</td><td>755.1</td><td>825.3</td><td>883.4</td><td>963.6</td><td>1,007.6</td><td>984.5</td><td>1,017.8</td><td>1,000.4</td><td>1015</td><td>1,056.1</td><td>1,056.2</td><td>1,063.8</td></tr><tr><td>屋宇設備保養技工</td><td>Building services maintenance mechanic</td><td>811.6</td><td>758.9</td><td>574.7</td><td>694.9</td><td>760.6</td><td>685.9</td><td>659.6</td><td>689.4</td><td>766.6</td><td>704.8</td><td>729.4</td><td>767.4</td><td>869</td><td>891.4</td><td>888.5</td><td>933.5</td><td>1,013.8</td><td>1,116.3</td><td>1,104.4</td><td>1,106.3</td><td>1,098.6</td><td>1,098.1</td><td>1,105.4</td></tr><tr><td>強電流電纜接駁工</td><td>Cable jointer (power)</td><td>654.8</td><td>637.7</td><td>609.2</td><td>489.4</td><td>686.7</td><td>622.3</td><td>833.3</td><td>1,069.7</td><td>1,294.5</td><td>1,059.2</td><td>1,025.8</td><td>1,007.8</td><td>1,143.9</td><td>1,119.4</td><td>1,393.1</td><td>1,330.8</td><td>1,202.3</td><td>1,327.2</td><td>1,226.6</td><td>1,413.2</td><td>1,430.4</td><td>1,666.3</td><td>1,631.9</td></tr></tbody></table></div></details><div class="notes"><h5>資料來源</h5><ul class="src"><li><b>表6A</b> 建造工人每日平均工資（元，按工種；公營建築工程，主要承建商填報；年度＝12個月月度數字的簡單平均）：統計處 表220-20001A <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001A" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001A</a> ；API <a href="https://www.censtatd.gov.hk/api/get.php?id=220-20001A&amp;lang=en&amp;full_series=1" target="_blank" rel="noopener">https://www.censtatd.gov.hk/api/get.php?id=220-20001A&amp;lang=en&amp;full_series=1</a></li></ul><h5>註釋（取自 Excel 工作表）</h5><ul><li>註：性質：平均數（average），不是中位數。官方並沒有按工種公布工資中位數。</li><li>註：範圍：只涵蓋建築署、土木工程拓展署、渠務署、機電工程署、環保署、路政署、房屋署及水務署範圍的公營建築工程，由主要承建商填報；統計處註明主要用於計算公營工程工資成本變動，並不代表建造業整體工資。私營工程不包括在內。</li><li>註：年度數字為本表按統計處月度數字自行計算（12個月簡單平均，2026年為1–8月）；每個工種每年均有12個月數字。</li><li>註：部分工種人手需求少，月度數字波動可能較大（統計處註）。若某月某工種沒有最新數字，統計處以該工種最近一個有數字月份代替。</li><li>註：此為 GF527 (Rev. 1/2003) 舊數列（2003年10月起），2026年8月仍持續公布；2021年起另有新數列（表6B）。</li><li>註：日薪為工作一天的工資，並非月薪；未計津貼／加班的詳細拆分，亦不等同工會議定日薪（表6D）。</li></ul><h5>數據缺口及口徑提示（取自 Excel「說明及來源」）</h5><ul><li>• 工種收入：官方沒有按工種的收入中位數。最接近的是統計處公營建築工程「每日平均工資」（平均數，33工種，只涵蓋公營工程）及按行業的月薪中位數（建造業整體，不分工種）。</li></ul></div><h3>8.2 2021 年版新增／細分工種日薪（2021 年 4 月起）</h3><p class="lead">按發展局指定工種分類，與 8.1 的舊數列分類不同，不宜直接接駁比較；2021 年只有 4–12 月，2026 年為 1–8 月。</p><div class="chartbox"><h4>每日平均工資（元），2021 年版新增／細分工種（公營建築工程；平均數）</h4><div data-chart="w6b"></div></div><details class="tbl"><summary>查看原始數字表：表6B 工種日薪（2021年版新增工種）</summary><div class="tscroll"><table class="t"><thead><tr><th>工種（中文）</th><th>工種（英文）</th><th>2021(4–12月)</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026(1–8月)</th></tr></thead><tbody><tr><td>窗框工</td><td>Aluminum window installer</td><td>1,323.7</td><td>1,223.4</td><td>1,307.4</td><td>1,395.1</td><td>1419</td><td>1,312.9</td></tr><tr><td>幕牆及玻璃工</td><td>Curtain wall and glass installer</td><td>1,400.4</td><td>1,379.1</td><td>1,371.9</td><td>1425</td><td>1,468.1</td><td>1,460.9</td></tr><tr><td>拆卸工</td><td>Demolition worker</td><td>1,215.1</td><td>1,291.1</td><td>1,318.2</td><td>1,269.4</td><td>1458</td><td>1,463.3</td></tr><tr><td>設備及系統技工</td><td>Equipment and system mechanic</td><td>1,112.5</td><td>1,087.2</td><td>1,174.5</td><td>1,195.8</td><td>1,191.5</td><td>1,182.4</td></tr><tr><td>假天花工</td><td>False ceiling installer</td><td>1,360.2</td><td>1,268.6</td><td>1210</td><td>1,326.5</td><td>1,400.5</td><td>1,418.6</td></tr><tr><td>鋪地板工</td><td>Flooring worker</td><td>1,046.3</td><td>1,188.1</td><td>1404</td><td>1,525.5</td><td>1,299.7</td><td>1,183.3</td></tr><tr><td>氣體裝置技工</td><td>Gas installer</td><td>1,003.4</td><td>952</td><td>996.4</td><td>1,111.7</td><td>1,283.6</td><td>1,205.2</td></tr><tr><td>海面建造機械操作工</td><td>Marine construction plant operator</td><td>1,300.6</td><td>1,300.3</td><td>1,336.2</td><td>1,509.4</td><td>1,491.1</td><td>1410</td></tr><tr><td>地磚鋪砌工</td><td>Paving block layer</td><td>1,213.5</td><td>1,200.9</td><td>1,136.8</td><td>1,199.7</td><td>1,203.7</td><td>1,211.5</td></tr><tr><td>打樁工</td><td>Piling worker</td><td>1,411.6</td><td>1,454.5</td><td>1503</td><td>1,572.2</td><td>1560</td><td>1,604.1</td></tr><tr><td>機械設備操作工（普通）</td><td>Plant &amp; equipment operator (general)</td><td>1,223.9</td><td>1,261.9</td><td>1,281.8</td><td>1,347.3</td><td>1,385.9</td><td>1,406.8</td></tr><tr><td>機械設備操作工（重型）</td><td>Plant &amp; equipment operator (heavy)</td><td>1,452.6</td><td>1,494.7</td><td>1,551.7</td><td>1,612.5</td><td>1,646.4</td><td>1,672.4</td></tr><tr><td>棚架工</td><td>Scaffolder</td><td>1,335.8</td><td>1,352.5</td><td>1,396.5</td><td>1,459.2</td><td>1,496.6</td><td>1,455.9</td></tr><tr><td>鋪瓦工</td><td>Tiler</td><td>1,379.1</td><td>1314</td><td>1,313.7</td><td>1,358.7</td><td>1,370.5</td><td>1,385.3</td></tr><tr><td>防水工</td><td>Waterproofing worker</td><td>1046</td><td>1,116.5</td><td>1,185.6</td><td>1,223.1</td><td>1,334.8</td><td>1,308.4</td></tr></tbody></table></div></details><div class="notes"><h5>資料來源</h5><ul class="src"><li><b>表6B</b> 建造工人每日平均工資（2021年版數列新增／細分工種；元；月度數字簡單平均）：統計處 表220-20001 <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001</a> ；API <a href="https://www.censtatd.gov.hk/api/get.php?id=220-20001&amp;lang=en&amp;full_series=1" target="_blank" rel="noopener">https://www.censtatd.gov.hk/api/get.php?id=220-20001&amp;lang=en&amp;full_series=1</a></li></ul><h5>註釋（取自 Excel 工作表）</h5><ul><li>註：性質：平均數，不是中位數；只涵蓋公營建築工程（發展局指定工程範圍及工種）。</li><li>註：2021年版數列由2021年4月起，按發展局指定的工種分類，新增例如鋪瓦工（泥水）、棚架工、防水工、打樁工等；與舊數列（表6A）分類不同，不宜直接接駁比較。</li><li>註：年度平均為本表自行計算。2021年只有4–12月。</li></ul></div><h3>8.3 建造業僱員月薪中位數（按年薪酬及工時統計調查）</h3><p class="lead">這一項是<b>中位數</b>，但只按行業（建造業整體，含管理、專業、文職及工人），不分工種。全職僱員＝每週通常工作 5 日或以上，且每個工作天 6 小時或以上，及每週 30 小時或以上。</p><div class="chartbox"><h4>建造業僱員月薪中位數（元／月）及全港各行業比較</h4><p class="sub">建造業全部僱員第 25／75 百分位以點線顯示；2009、2010 年沒有百分位數字。</p><div data-chart="w6c"></div></div><details class="tbl"><summary>查看原始數字表：表6C 建造業月薪中位數</summary><div class="tscroll"><table class="t"><thead><tr><th>年份</th><th>建造業 全部僱員 中位數</th><th>建造業 全部僱員 第25百分位</th><th>建造業 全部僱員 第75百分位</th><th>建造業 全職僱員 中位數</th><th>全港各行業 全部僱員 中位數</th><th>全港各行業 全職僱員 中位數</th></tr></thead><tbody><tr><td>2009（第2季）</td><td>13,000</td><td></td><td></td><td>13,000</td><td>11,500</td><td>12,000</td></tr><tr><td>2010（第2季）</td><td>13,700</td><td></td><td></td><td>13,900</td><td>11,800</td><td>12,200</td></tr><tr><td>2011</td><td>15,200</td><td>11,700</td><td>20,000</td><td>15,600</td><td>12,800</td><td>13,200</td></tr><tr><td>2012</td><td>16,100</td><td>12,100</td><td>21,000</td><td>16,300</td><td>13,400</td><td>14,000</td></tr><tr><td>2013</td><td>17,600</td><td>13,800</td><td>22,300</td><td>17,900</td><td>14,100</td><td>14,900</td></tr><tr><td>2014</td><td>18,300</td><td>14,500</td><td>23,300</td><td>18,600</td><td>14,800</td><td>15,400</td></tr><tr><td>2015</td><td>20,000</td><td>15,700</td><td>24,700</td><td>20,600</td><td>15,500</td><td>16,200</td></tr><tr><td>2016</td><td>21,200</td><td>16,700</td><td>26,000</td><td>21,700</td><td>16,200</td><td>16,900</td></tr><tr><td>2017</td><td>22,100</td><td>17,300</td><td>27,000</td><td>22,400</td><td>16,800</td><td>17,600</td></tr><tr><td>2018</td><td>22,800</td><td>18,000</td><td>28,400</td><td>22,900</td><td>17,500</td><td>18,300</td></tr><tr><td>2019</td><td>23,500</td><td>18,500</td><td>29,500</td><td>24,100</td><td>18,200</td><td>19,000</td></tr><tr><td>2020</td><td>23,000</td><td>18,400</td><td>29,800</td><td>24,300</td><td>18,400</td><td>19,300</td></tr><tr><td>2021</td><td>23,200</td><td>18,600</td><td>30,100</td><td>24,400</td><td>18,700</td><td>19,500</td></tr><tr><td>2022</td><td>23,900</td><td>19,100</td><td>30,800</td><td>25,000</td><td>19,100</td><td>20,000</td></tr><tr><td>2023</td><td>24,600</td><td>19,700</td><td>32,000</td><td>25,500</td><td>19,800</td><td>20,700</td></tr><tr><td>2024</td><td>25,700</td><td>20,500</td><td>33,200</td><td>26,900</td><td>20,500</td><td>21,400</td></tr><tr><td>2025</td><td>26,300</td><td>21,000</td><td>34,400</td><td>27,500</td><td>21,200</td><td>22,200</td></tr></tbody></table></div></details><div class="notes"><h5>資料來源</h5><ul class="src"><li><b>表6C</b> 按年薪酬及工時統計調查：建造業僱員月薪中位數（元；非按工種）：統計處 表220-23015 <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=220-23015" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=220-23015</a> ；表220-23014 <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=220-23014" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=220-23014</a> ；《按年薪酬及工時統計調查報告》2025 <a href="https://www.censtatd.gov.hk/wbr/B1050014/B10500142025AN25/att/en/B10500142025AN25.pdf" target="_blank" rel="noopener">https://www.censtatd.gov.hk/wbr/B1050014/B10500142025AN25/att/en/B10500142025AN25.pdf</a></li></ul><h5>註釋（取自 Excel 工作表）</h5><ul><li>註：性質：中位數（median）。但只按行業（建造業，含管理、專業、文職及工人）分析，沒有按建造業工種分析；統計處亦沒有公布建造業內各工種的月薪中位數。</li><li>註：按職業組別（表220-23014）只有全港各行業的大類，例如「工藝及有關人員、機台及機器操作員和裝配員」，不是建造業，亦不分工種；2025年全職僱員中位數25,700元（全部僱員25,000元）。</li><li>註：2009、2010年數字指當年第2季，其他年份為5至6月；2009、2010年沒有百分位數字。全職僱員＝每週通常工作5日或以上，且每個工作天6小時或以上，及每週30小時或以上。</li><li>註：不包括政府僱員；月薪包括基本薪金、津貼、佣金等（以統計處定義為準）。</li></ul></div><h3>8.4 工會議定日薪（非官方，只供參考）</h3><p class="lead">香港建造業總工會議定的工種日薪，來源為傳媒報道，只有兩個年度；不是官方統計，亦不是平均數或中位數，與上面統計處的公營工程平均日薪定義不同，不宜直接比較。</p><div class="tscroll" style="max-height:none"><table class="t"><thead><tr><th>工種</th><th>2024–25年度</th><th>2025–26年度（11月1日起）</th></tr></thead><tbody><tr><td>扎鐵</td><td>2930</td><td>2930</td></tr><tr><td>混凝土</td><td>2730</td><td>2730</td></tr><tr><td>模板</td><td>2700</td><td>2700</td></tr><tr><td>搭棚</td><td>2150</td><td>2150</td></tr><tr><td>坭水</td><td>1900</td><td>1900</td></tr><tr><td>喉管</td><td>1650</td><td>1650</td></tr><tr><td>金屬棚架</td><td>1650</td><td>1650</td></tr><tr><td>平水及測量</td><td>1620</td><td>1620</td></tr><tr><td>油漆</td><td>1600</td><td>1600</td></tr><tr><td>木匠</td><td>1600</td><td>1600</td></tr><tr><td>雕刻木工</td><td>1600</td><td>1600</td></tr><tr><td>挖掘機</td><td>1550</td><td>1600</td></tr><tr><td>雲石</td><td>1500</td><td>1500</td></tr><tr><td>金屬工</td><td>1500</td><td>1500</td></tr><tr><td>天花間隔</td><td>1500</td><td>1500</td></tr><tr><td>鋁質工</td><td>1500</td><td>1500</td></tr></tbody></table></div><div class="notes"><h5>資料來源</h5><ul class="src"><li><b>表6D</b> 香港建造業總工會議定工種日薪（元；非官方，參考用）：香港財經時報 <a href="https://www.businesstimes.com.hk/articles/279632/" target="_blank" rel="noopener">https://www.businesstimes.com.hk/articles/279632/</a></li></ul><h5>註釋（取自 Excel 工作表）</h5><ul><li>註：性質：工會就會員工種議定的日薪（非官方統計，亦不是平均或中位數），只有兩個年度；來源為傳媒報道（香港財經時報 2025-10-23）。工會議定日薪明顯高於公營工程承建商填報的平均日薪（例如扎鐵2,930元對比統計處2025年平均2,329元），兩者定義不同，不宜直接比較。</li></ul></div></section>
+
+<section class="sec" id="imported">
+<h2>4 建造業輸入勞工</h2>
+<p class="lead">建造業輸入勞工計劃的獲批配額、有效配額及已抵港人數，取自《香港外勞及AI對各行業就業影響_補充統計》（2026年12月30日整理）。本節只作建造業人手背景，不代表輸入勞工對本地建造業就業的影響。</p>
+<div class="box warn"><p><b>口徑：</b>獲批配額、有效配額、已抵港人數及在港工作人數是不同單位，不能互相代替。建造業計劃配額以滾動方式分配，獲批配額不等於當時有效配額。累計已抵港人數包括已完成工程或離港者，不是現時在港人數。空白＝該期列表沒有列出該工種，不代表零。</p></div>
+<div class="kpis">
+<div class="kpi"><div class="k">建造業計劃2025年全年獲批配額</div><div class="v">3,769</div><div class="s">2025年全年；2023年 6,349，2024年 3,614</div></div>
+<div class="kpi"><div class="k">累計已抵港輸入勞工</div><div class="v">10,391 人</div><div class="s">截至2026年2月28日；包括已離港者</div></div>
+<div class="kpi"><div class="k">有效配額下已抵港工作</div><div class="v">3,576 人</div><div class="s">截至2026年3月，按工種合計</div></div>
+<div class="kpi"><div class="k">有效配額總數</div><div class="v">6,793 個</div><div class="s">截至2026年9月底，連同補充勞工計劃先前批准的185個</div></div>
+</div>
+<div class="lm-grid">
+  <div class="chartbox" id="k_annual"></div>
+  <div class="chartbox" id="k_sector"></div>
+</div>
+<div class="lm-grid one">
+  <div class="chartbox" id="k_trades"></div>
+</div>
+<h3>4.1 建造業就業、失業及長期失業（補充統計更新）</h3>
+<p class="lead">補充統計把建造業就業、失業及就業不足更新至2026年9–11月，並新增按上一份工作行業劃分的長期失業（失業6個月或以上）。上面第1、2節保留原本的時期，這裏另外列出。</p>
+<div class="lm-grid">
+  <div class="chartbox" id="k_ind_new"><h4>建造業就業、失業及就業不足（2026年9–11月）</h4><p class="sub">三個月移動平均。失業率按上一份工作的行業劃分。</p><div class="tscroll" style="max-height:none;border:1px solid #e2e6ec;border-radius:10px"><table class="t" id="k_ind_tbl"></table></div><p class="foot">工作表「行業就業失業_2026年9至11月」。第1、2節的最後一點仍是2026年8–10月。</p></div>
+  <div class="chartbox" id="k_ltu"></div>
+</div>
+</section>
+<section class="sec" id="about"><h2>說明、數據缺口及下載</h2><p class="lead">建造業各節數字取自下載的 Excel 工作簿，沒有改動；圖表只是把工作簿內的表格畫出來。工作簿另有建造工程總值、樓宇及公營房屋落成量、地盤工人及建造業議會註冊工人按工種等工作表（表1A–1D、3B–3D），不在本頁版面內，請見 Excel。</p><p><a class="dl" href="hk_construction_stats.xlsx" download>下載 Excel：香港建造業20年統計.xlsx</a> <a class="dl" href="%E9%A6%99%E6%B8%AF%E5%8B%9E%E5%8B%95%E5%B8%82%E5%A0%B410%E5%B9%B4%E5%88%86%E6%9E%90.xlsx" download>下載 Excel：香港勞動市場10年分析.xlsx</a>
+<a class="dl" href="%E9%A6%99%E6%B8%AF%E5%A4%96%E5%8B%9E%E5%8F%8AAI%E5%B0%8D%E5%90%84%E8%A1%8C%E6%A5%AD%E5%B0%B1%E6%A5%AD%E5%BD%B1%E9%9F%BF_%E8%A3%9C%E5%85%85%E7%B5%B1%E8%A8%88.xlsx" download>下載 Excel：香港外勞及AI對各行業就業影響_補充統計.xlsx</a></p>
+<h3>本地勞動市場：來源及註釋</h3><div class="notes"><ul><li>工作表「說明及來源」：整理日期 2026年11月28日；時期 2015–2025年全年數字，最新為2026年8–10月（三個月移動平均）。</li><li>工作表「1總體勞動市場」：2026年8–10月為三個月移動平均（未經季節性調整），經季節性調整失業率為3.8%；包括外籍家庭傭工。</li><li>工作表「2按行業_主要」：失業人數按「上一份工作」的行業分類，不包括首次求職及重新加入勞動人口的失業人士；空白表示統計處因抽樣誤差較大而不公布。</li><li>工作表「3按細分行業」：年度估計少於1,000人、季度估計少於3,000人的數字，抽樣誤差較大，須小心詮釋。</li><li>工作表「4按年齡」：就業不足只按較粗的年齡組別公布（15–19、20–29……≥60）。</li><li>工作表「6行業收入中位數」：綜合住戶統計調查數字，包括所有就業人士（全職及兼職）；不是 AEHS 的工資中位數；最新一期為2026年7–9月。</li></ul></div><h3>數據缺口及口徑提示</h3><div class="notes"><ul><li>• 按工種的失業率／就業不足率：統計處及建造業議會均無編製（立法會2025-07-02答覆確認統計處無此分類）。只能提供：(i) 統計處「地基及上蓋工程」與「樓房裝飾、修葺及保養」兩個細分行業（2008年起）；(ii) 建造業議會按工種註冊人數（2007年起，註冊≠就業）。</li><li>• 建造業就業不足（人數及率）2005–2007：舊版行業分類下未能在統計處刊物找到，留空。2005–2007就業及失業數字屬舊分類（HSIC 1.1），與2008年後不完全可比。</li><li>• 屋宇署落成數據開放資料只由2011年6月起，2005–2011年缺。</li><li>• 公營房屋：2005/06–2019/20 為房委會＋房協；2020/21–2025/26 只有房委會數字，口徑不同。</li><li>• 工種收入：官方沒有按工種的收入中位數。最接近的是統計處公營建築工程「每日平均工資」（平均數，33工種，只涵蓋公營工程）及按行業的月薪中位數（建造業整體，不分工種）。</li><li>• 地盤工人數字（215-17001）由2011年起。</li><li>• CIC 2015年重組工種，部分工種前後不可比；2006年未有年底報告。</li><li>• 「公共工程及私人工程落成量」以統計處「建造工程總值（公營/私營地盤）」代表工程量；實物落成量另見屋宇署、房委會及差估署。</li></ul></div><h3>工作表與來源一覽</h3><div class="notes"><ul class="src"><li><b>1A_建造工程總值</b>：主要承建商完成的建造工程總值：公營 vs 私營地盤（名義及實質）｜政府統計處｜<a href="https://www.censtatd.gov.hk/tc/web_table.html?id=615-66011" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=615-66011</a> ; <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=615-66012" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=615-66012</a></li><li><b>1B_私人樓宇落成(屋宇署)</b>：佔用許可證新建樓宇：可用樓面面積、住宅單位｜屋宇署｜<a href="https://static.data.gov.hk/bd/opendata/monthlydigests/Md17.csv" target="_blank" rel="noopener">https://static.data.gov.hk/bd/opendata/monthlydigests/Md17.csv</a></li><li><b>1C_公營房屋落成</b>：公營房屋實質建屋量（公屋、資助出售）｜房屋局／房委會｜<a href="https://www.hb.gov.hk/tc/archives/index_id_32.html" target="_blank" rel="noopener">https://www.hb.gov.hk/tc/archives/index_id_32.html</a> ; <a href="https://www.housingauthority.gov.hk/tc/about-us/publications-and-statistics/actual-public-rental-housing-production/" target="_blank" rel="noopener">https://www.housingauthority.gov.hk/tc/about-us/publications-and-statistics/actual-public-rental-housing-production/</a></li><li><b>6A_工種日薪(公營工程)</b>：按工種每日平均工資（平均數；公營工程；33工種；2005–2025）｜政府統計處｜<a href="https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001A" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001A</a></li><li><b>6B_工種日薪(2021年版新增工種)</b>：2021年版數列新增／細分工種日薪｜政府統計處｜<a href="https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=220-20001</a></li><li><b>6C_建造業月薪中位數(AEHS)</b>：建造業僱員月薪中位數（按行業，非按工種）｜政府統計處｜<a href="https://www.censtatd.gov.hk/tc/web_table.html?id=220-23015" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=220-23015</a></li><li><b>6D_工會議定日薪(非官方)</b>：工會議定工種日薪（非官方）｜香港建造業總工會（傳媒報道）｜<a href="https://www.businesstimes.com.hk/articles/279632/" target="_blank" rel="noopener">https://www.businesstimes.com.hk/articles/279632/</a></li><li><b>3A_建造業就業失業</b>：建造業就業人數、失業率、就業不足率及人數（總體＋地基上蓋／裝修維修）｜政府統計處｜<a href="https://www.censtatd.gov.hk/tc/web_table.html?id=210-06305" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=210-06305</a> ; <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=210-06405" target="_blank" rel="noopener">?id=210-06405</a> ; <a href="https://www.censtatd.gov.hk/tc/web_table.html?id=210-06503" target="_blank" rel="noopener">?id=210-06503</a></li><li><b>3B_地盤工人</b>：地盤體力勞動工人（公營/私營、樓宇/土木）｜政府統計處｜<a href="https://www.censtatd.gov.hk/tc/web_table.html?id=215-17001" target="_blank" rel="noopener">https://www.censtatd.gov.hk/tc/web_table.html?id=215-17001</a></li><li><b>3C_CIC註冊工人按工種</b>：註冊建造業工人按工種（2007–2025）｜建造業議會｜<a href="https://www.cic.hk/tc/research-and-data/statistics-of-registered-construction-workers" target="_blank" rel="noopener">https://www.cic.hk/tc/research-and-data/statistics-of-registered-construction-workers</a></li><li><b>3D_CIC 2025工種全表</b>：2025年12月各工種註冊人數全表｜建造業議會｜<a href="https://www.cic.hk/content/dam/cic/news-centre/research-and-data/dashboard/en/application/dec2025-9-e.pdf" target="_blank" rel="noopener">https://www.cic.hk/content/dam/cic/news-centre/research-and-data/dashboard/en/application/dec2025-9-e.pdf</a></li></ul></div><h3>建造業輸入勞工：來源及註釋</h3><div class="notes"><ul>
+<li>第4節取自《香港外勞及AI對各行業就業影響_補充統計》（2026年12月30日整理），來源為立法會、發展局及政府統計處文件。</li>
+<li>建造業計劃每年獲批配額：2023年6,349、2024年3,614、2025年全年3,769。</li>
+<li>截至2026年2月28日：申請配額25,433、獲批配額13,732、累計已抵港10,391人。</li>
+<li>經補充勞工計劃／優化計劃在建造業在港工作的輸入勞工，截至2026年5月為998人；這不包括建造業輸入勞工計劃，兩者不可相加。</li>
+<li>本頁不連接到物業市場頁或外勞及AI研究頁。</li>
+</ul></div>
+</section>
+</div></main>
+<footer><div class="wrap">整理自政府公開數據（見各節來源）；僅供參考，並非投資或專業意見。數字以原發布機構為準。</div></footer>
+<script>window.__DATA__={"2A":{"h":["年份","A類","B類","C類","D類","E類","所有類別"],"r":[[2005,84.9,91.3,106.6,119.1,131.3,92],[2006,86.6,91.6,108,121,137.6,92.7],[2007,98.5,100.5,119.6,138,161.5,103.5],[2008,117.6,116.1,138.5,157.2,183.6,120.5],[2009,120.3,117.2,135.1,153.4,177.1,121.3],[2010,152.5,144.4,166.2,187.5,215,150.9],[2011,187.3,173.8,193.8,213.3,241.7,182.1],[2012,217.6,195.7,208.4,226,260.9,206.2],[2013,260.3,230.1,233.5,244.9,267.4,242.4],[2014,278.7,243.2,238.2,247.8,264.7,256.9],[2015,326.7,282.8,265.4,269.4,283.4,296.8],[2016,314.8,272.9,258.8,264.5,275.1,286.1],[2017,368.3,318.4,296.9,293.1,306.1,333.9],[2018,416.6,359.3,333,320.1,325.2,377.3],[2019,425.6,363.6,336.6,329.5,310,383],[2020,423.2,364.3,328.2,317.3,309.5,381.2],[2021,436.2,378.2,344,331.5,319.2,392.7],[2022,407.5,357.4,329.8,314.6,301.4,369.7],[2023,366.7,327.8,310,299.3,297.6,337.4],[2024,318.8,291.5,282.4,274,270.2,298.7],[2025,309.7,282.9,273.9,265.7,260.3,290.1],["2026年10月(臨時)",339.2,309.9,306.6,292.8,286,319]]},"2B":{"h":["年份","A類","B類","C類","D類","E類","所有類別"],"r":[[2005,83.3,84.9,90.4,94.7,97.8,86.5],[2006,90.1,89.1,93.9,100.5,106.4,91.6],[2007,100.5,98.1,103.5,115.3,121.8,101.8],[2008,113.2,111.7,119.2,133.4,141.1,115.7],[2009,102,97.8,98.1,105.7,114.2,100.4],[2010,120.7,118,117.1,124.1,130.9,119.7],[2011,137.1,132,128,135.9,145.6,134],[2012,149.6,140.5,132,137.9,148.1,142.6],[2013,163.6,153.8,141,142,143.8,154.5],[2014,171.8,158.9,143.3,142.3,141.9,159.5],[2015,187.4,172.7,154,150.5,145.7,172.8],[2016,184.8,165.8,148.4,146.3,141.9,168.2],[2017,201.2,181.7,159.4,153.5,143.9,182.6],[2018,213.4,192.4,166.7,159.2,148.7,193],[2019,215.3,193.3,167.1,159.4,148.3,194.4],[2020,198.2,181.1,155.4,148.5,136.2,180.3],[2021,196.7,180.9,156.1,148.1,136.5,179.8],[2022,195.7,177,153,147.7,137.1,178.3],[2023,201.2,179.1,153.5,147.9,136.3,181.1],[2024,210.8,189.3,161.2,151.1,138.9,190.5],[2025,216,195.5,165.4,153.6,139.3,196.7],["2026年10月(臨時)",230.2,212.3,184.2,171.8,154.2,213.2]]},"2C":{"h":["年份","A類 港島","A類 九龍","A類 新界","B類 港島","B類 九龍","B類 新界","C類 港島","C類 九龍","C類 新界","D類 港島","D類 九龍","D類 新界","E類 港島","E類 九龍","E類 新界"],"r":[[2005,39158,29896,30529,49266,38868,32684,66634,56516,41584,82482,73046,49987,115358,96641,57151],[2006,42849,30068,28929,52213,38090,31185,69332,57104,41549,85781,75419,48590,120308,99282,56098],[2007,52292,36806,32514,61548,47791,34220,83239,76450,44721,105574,95658,57145,150718,129577,70215],[2008,63997,42952,37705,72563,53543,38255,96537,83318,48727,123335,102660,58875,172166,137295,74113],[2009,61832,44190,39215,71459,55338,39468,95288,85613,49189,120617,101356,57554,164169,145137,69225],[2010,75892,55661,48206,86553,69728,47127,113073,107486,59190,147970,133704,66379,207171,165494,74706],[2011,93497,67594,58093,101779,81941,56305,135355,123511,68022,167939,154327,73228,234951,214806,80178],[2012,108326,79928,67828,112158,92997,65319,142070,128259,75416,177673,158106,76953,259380,185727,87598],[2013,123304,94808,83132,126642,103401,75449,159480,138823,85640,184830,157700,79818,255215,194285,78664],[2014,128912,104403,91436,129629,108820,81476,153720,138586,89607,183962,160259,85479,249984,235620,73677],[2015,146515,117955,107763,147969,120994,94297,171848,148980,101364,198709,166958,96962,238707,206485,88734],[2016,137558,112486,102680,140103,115792,91942,162731,149335,97811,197622,167980,94692,238737,231700,82547],[2017,158293,130558,121633,160860,131061,106554,186054,163325,112805,215818,179974,103235,251606,273418,91785],[2018,180411,149890,138412,176330,147161,120067,210583,177561,128256,232023,194996,116406,286369,270109,103209],[2019,183457,157317,144665,183330,153582,125490,213796,188291,132512,247352,204379,121902,281395,245958,95646],[2020,187016,163262,149776,182458,160379,132070,211410,187737,129358,235949,196482,120542,273586,253027,101667],[2021,189596,165828,152765,184591,161225,136451,214633,188801,137408,246482,210657,126010,286286,228699,115907],[2022,173084,152260,143498,173777,152257,130830,202838,171881,134988,229316,187999,119067,250055,217737,108214],[2023,154081,134643,130015,159637,142388,121824,192755,161681,130707,214961,187330,121622,265142,201804,108807],[2024,133798,116031,111902,141278,126432,108743,166516,159806,118114,206138,177259,110692,248796,198794,96197],[2025,130498,115503,110164,134490,123646,104814,163294,157237,114006,191289,172234,108610,224496,193102,93260]]},"2D":{"h":["年份","A類 港島","A類 九龍","A類 新界","B類 港島","B類 九龍","B類 新界","C類 港島","C類 九龍","C類 新界","D類 港島","D類 九龍","D類 新界","E類 港島","E類 九龍","E類 新界"],"r":[[2005,188,140,106,184,145,101,243,193,122,263,205,161,318,201,176],[2006,216,154,113,207,155,107,258,198,124,298,220,171,355,197,189],[2007,246,170,127,237,170,118,289,220,144,335,240,195,396,228,225],[2008,278,198,146,271,202,139,336,264,170,397,291,238,473,273,261],[2009,236,181,137,226,174,126,272,230,142,304,236,182,362,244,209],[2010,285,204,166,275,217,152,327,278,174,358,287,223,409,269,233],[2011,331,241,184,314,240,168,359,288,190,399,299,242,469,294,253],[2012,325,237,193,304,232,175,346,281,190,391,269,249,465,293,287],[2013,377,293,240,347,278,205,383,306,225,419,310,244,477,341,256],[2014,397,311,253,358,300,218,391,321,227,412,322,250,466,329,247],[2015,435,345,272,392,324,238,421,355,249,438,349,256,466,342,256],[2016,415,329,266,372,302,226,395,329,233,422,326,247,433,349,235],[2017,452,354,296,403,327,251,433,356,259,444,349,256,454,368,240],[2018,488,391,314,428,353,267,455,376,270,452,381,269,474,370,252],[2019,507,391,316,432,350,266,450,371,271,458,363,268,468,382,244],[2020,445,370,299,394,330,254,409,347,256,417,340,254,423,351,230],[2021,446,377,307,392,331,260,408,350,263,418,349,259,422,381,241],[2022,445,376,307,382,323,255,400,340,257,413,331,253,427,340,227],[2023,456,398,313,380,337,257,413,349,256,424,353,249,435,378,224],[2024,481,429,329,396,363,271,426,369,269,436,358,253,445,381,221],[2025,497,441,345,411,371,281,435,387,279,439,373,245,458,395,219]]},"2E":{"h":["年份","一手 合約數目","一手 總值(百萬元)","一手 平均每宗成交額(百萬元)*","二手 合約數目","二手 總值(百萬元)","二手 平均每宗成交額(百萬元)*","一手佔宗數%*"],"r":[[2005,15994,93208,5.83,87368,219623,2.51,15.5],[2006,13986,57725,4.13,68486,174303,2.55,17],[2007,20123,122470,6.09,103452,311561,3.01,16.3],[2008,11046,77331,7,84885,266494,3.14,11.5],[2009,16161,119222,7.38,98931,306616,3.1,14],[2010,13646,129703,9.5,122132,430983,3.53,10.1],[2011,10880,130885,12.03,73582,311638,4.24,12.9],[2012,12968,130968,10.1,68365,321308,4.7,15.9],[2013,11046,95872,8.68,39630,203070,5.12,21.8],[2014,16857,176157,10.45,46950,257260,5.48,26.4],[2015,16826,161028,9.57,39156,255493,6.53,30.1],[2016,16793,186589,11.11,37908,241452,6.37,30.7],[2017,18645,240512,12.9,42946,315838,7.35,30.3],[2018,15633,219505,14.04,41614,339788,8.17,27.3],[2019,21108,227603,10.78,38689,321190,8.3,35.3],[2020,15317,169774,11.08,44563,378459,8.49,25.6],[2021,17650,230888,13.08,56647,503017,8.88,23.8],[2022,10315,109722,10.64,34735,297999,8.58,22.9],[2023,10752,127628,11.87,32250,261623,8.11,25],[2024,16912,193075,11.42,36187,261280,7.22,31.8],[2025,20540,220826,10.75,42292,299005,7.07,32.7],["2026年1–9月",15789,195985,12.41,38263,295793,7.73,29.2]]},"2G":{"h":["年份","平均售價 港島(元/m²)","平均售價 九龍","平均售價 新界","平均月租 港島(元/m²)","平均月租 九龍","平均月租 新界"],"r":[[2005,70579.6,58993.4,42387,239.2,176.8,133.2],[2006,74096.6,59992.6,41270.2,266.8,184.8,140.8],[2007,90674.2,77256.4,47763,300.6,205.6,161.8],[2008,105719.6,83953.6,51535,351,245.6,190.8],[2009,102673,86326.8,50930.2,280,213,159.2],[2010,126131.8,106414.6,59121.6,330.8,251,189.6],[2011,146704.2,128435.8,67165.2,374.4,272.4,207.4],[2012,159921.4,129003.4,74622.8,366.2,262.4,218.8],[2013,169894.2,137803.4,80540.6,400.6,305.6,234],[2014,169241.4,149537.6,84335,404.8,316.6,239],[2015,180749.6,152274.4,97824,430.4,343,254.2],[2016,175350.2,155458.6,93934.4,407.4,327,241.4],[2017,194526.2,175667.2,107202.4,437.2,350.8,260.4],[2018,217143.2,187943.4,121270,459.4,374.2,274.4],[2019,221866,189905.4,124043,463,371.4,273],[2020,218083.8,192177.4,126682.6,417.6,347.6,258.6],[2021,224317.6,191042,133708.2,417.2,357.6,266],[2022,205814,176426.8,127319.4,413.4,342,259.8],[2023,197315.2,165569.2,122595,421.6,363,259.8],[2024,179305.2,155664.4,109129.6,436.8,380,268.6],[2025,168813.4,152344.4,106170.8,448,393.4,273.8]]},"3A":{"h":["年份","建造業就業人數(千)","地基及上蓋工程 就業(千)","樓房裝飾、修葺及保養 就業(千)","建造業失業人數(千)","建造業失業率%","地基及上蓋 失業率%","裝修維修 失業率%","建造業就業不足人數(千)","建造業就業不足率%","地基及上蓋 就業不足人數(千)","地基及上蓋 就業不足率%","裝修維修 就業不足人數(千)","裝修維修 就業不足率%","全港失業率%","全港就業不足率%"],"r":[["2005*",263.7,"—","—",39.2,13,"—","—","—","—","—","—","—","—",5.6,2.7],["2006*",269.2,"—","—",33.8,11.1,"—","—","—","—","—","—","—","—",4.8,2.4],["2007*",274.7,"—","—",25,8.4,"—","—","—","—","—","—","—","—",4,2.2],[2008,265.3,202.4,63,19.1,6.7,5.8,9.4,30.1,10.6,20,9.3,10.1,14.5,3.5,1.9],[2009,262.4,201.5,60.9,29.2,10,8.9,13.4,35.1,12,23.3,10.5,11.7,16.7,5.3,2.3],[2010,264.9,198.4,66.5,19.6,6.9,6.4,8.3,27,9.5,17.8,8.4,9.2,12.7,4.3,2],[2011,277,206.4,70.7,16.3,5.6,5.2,6.6,22.4,7.6,13.8,6.3,8.6,11.4,3.4,1.7],[2012,290.1,222.3,67.8,14.8,4.9,4,7.5,24,7.9,15.7,6.8,8.4,11.4,3.3,1.5],[2013,309,236.4,72.7,16.4,5.1,4.5,6.9,25.4,7.8,16.2,6.5,9.2,11.8,3.4,1.5],[2014,309.7,239.1,70.6,16.2,5,4.1,7.9,22.6,6.9,14.2,5.7,8.3,10.9,3.3,1.5],[2015,316.7,244.3,72.4,13.1,4,3.5,5.5,21.1,6.4,14.3,5.6,6.8,8.9,3.3,1.4],[2016,328.4,255.1,73.3,13.9,4.1,3.6,5.7,21.4,6.2,14.3,5.4,7.1,9.1,3.4,1.4],[2017,342.8,263.4,79.4,15.8,4.4,4,5.8,18.5,5.2,12.2,4.5,6.3,7.4,3.1,1.2],[2018,352.3,269.9,82.4,17.1,4.6,4.5,5.1,17.7,4.8,11.2,4,6.5,7.5,2.8,1.1],[2019,338.6,264.5,74.1,18.3,5.1,4.9,6,17.6,4.9,12.1,4.4,5.4,6.9,2.9,1.1],[2020,310.7,239.8,70.9,36,10.4,9.1,14.3,27.1,7.8,15.1,5.7,12,14.6,5.8,3.3],[2021,325.8,255,70.9,28.8,8.1,7.2,11.4,21.8,6.1,12.9,4.7,8.9,11.1,5.2,2.6],[2022,331.6,260,71.6,23.5,6.6,5.4,10.8,19.7,5.6,11.7,4.3,8,10,4.3,2.3],[2023,349,271.5,77.5,14.6,4,3.5,5.7,13.6,3.7,8.9,3.2,4.7,5.7,2.9,1.1],[2024,351.6,278.8,72.8,15.5,4.2,3.8,5.7,14.6,4,9.1,3.1,5.4,7.1,3,1.2],[2025,338.1,269.6,68.5,23.5,6.5,6.2,7.7,17.1,4.7,12,4.2,5.1,6.9,3.7,1.5],["2026年8–10月(臨時)",325.7,265.5,60.2,20,5.8,5.3,7.9,19.4,5.6,13.3,4.7,6.1,9.4,4,2]]},"5A":{"h":["年份","租金 甲級","租金 乙級","租金 丙級","租金 所有級別","售價 甲級","售價 乙級","售價 丙級","售價 所有級別","核心區租金 上環/中區","核心區租金 灣仔/銅鑼灣","核心區租金 尖沙咀","核心區售價(上環中區、灣仔銅鑼灣、尖沙咀)"],"r":[[2005,100.1,94.1,88.7,96.4,149.7,134.7,104.1,133,104.3,88.7,105.9,159.9],[2006,125.2,113,99.5,117.4,153.6,143.3,119.5,139.3,139.9,121.6,127.4,167.1],[2007,140.1,128.9,112.1,131.9,177.8,169.7,147,165.5,175.1,132.9,133.2,186.3],[2008,165.8,151.6,127.4,155.5,211.3,198.7,177.7,199,232.1,168.3,148.3,229.4],[2009,141.5,134.7,117.2,135.7,183.1,184.1,171,179.8,187.6,146.8,124.4,197.2],[2010,150.4,150.2,133.1,147.6,239.1,231.4,217.6,230.4,197.3,151.5,132.6,259.4],[2011,177,166.6,147.7,169.9,301.2,304.9,286.7,297.9,250.6,180.4,155.4,328.2],[2012,196.9,183.8,163.5,188.3,321.6,349.5,337.4,334.7,272.5,202.9,172.3,340],[2013,211.5,200.7,182.2,204.1,378.9,434.4,430.7,409.8,267.8,215.5,187.4,380.1],[2014,219,212.1,195.8,213.7,374.3,448.7,444.2,423,270.6,218.6,195.7,365.2],[2015,230.9,226,210.9,226.7,401.1,485.2,474,448.9,282.4,228.4,208.5,391.4],[2016,237.9,231,213.6,232.3,400.1,457.2,444.7,426.9,296.4,238.5,210.5,409.5],[2017,248.8,237.6,221.7,241.8,450.6,524.9,507.4,487.1,317.9,252.7,216,473.2],[2018,261.1,246.6,228.5,252.2,539.1,580.5,557,554.7,339.9,263.9,227.5,548.6],[2019,270.1,256,236.3,261.4,524.8,580.3,558.2,543,358.9,275.1,231.6,495.7],[2020,249.9,236.7,219.5,241.7,440.5,532.9,514.3,468.8,313.7,250.3,211,413.8],[2021,237,233.1,220.3,233.4,457.5,549.4,518.2,502.5,285.6,227.5,196.2,421.6],[2022,232.1,231.6,218.5,230,463.5,519,505.6,495.7,278.1,215.7,194.7,422.7],[2023,227.6,231.2,221.5,227.7,438.1,485.3,466.4,468.7,262.9,210,190.5,439.3],[2024,219.6,224.1,213.2,219.9,354.1,394,385.8,373.7,244.1,204.2,184.9,305.2],[2025,210,216.5,207.3,211.5,295,320.4,324,309.2,232.3,193.1,178,246.3]]},"5B":{"h":["年份","甲級 上環","甲級 中區","甲級 灣仔/銅鑼灣","甲級 北角/鰂魚涌","甲級 尖沙咀","甲級 油麻地/旺角","甲級 九龍灣/觀塘","乙級 上環","乙級 中區","乙級 灣仔/銅鑼灣","乙級 北角/鰂魚涌","乙級 尖沙咀","乙級 油麻地/旺角","乙級 九龍灣/觀塘","丙級 上環","丙級 中區","丙級 灣仔/銅鑼灣","丙級 北角/鰂魚涌","丙級 尖沙咀","丙級 油麻地/旺角","丙級 九龍灣/觀塘"],"r":[[2005,267,414,279,192,279,296,"—",160,288,198,150,238,224,"—",146,234,202,186,240,191,"—"],[2006,418,557,373,244,338,364,"—",197,359,249,177,275,253,"—",162,279,233,203,262,204,"—"],[2007,510,719,448,291,360,370,"—",238,436,304,206,293,264,"—",193,318,262,236,298,221,"—"],[2008,680,945,526,338,401,417,"—",286,545,367,249,320,297,"—",223,380,309,269,338,245,"—"],[2009,533,743,464,310,333,387,"—",238,478,321,238,282,275,"—",203,346,275,239,297,226,"—"],[2010,609,772,484,322,367,477,"—",273,521,353,251,322,309,"—",234,408,329,282,327,252,"—"],[2011,695,996,571,382,431,542,"—",311,611,394,283,344,328,"—",268,438,364,308,359,286,"—"],[2012,833,1057,661,407,460,546,"—",352,643,427,314,382,384,"—",303,503,397,345,396,312,"—"],[2013,811,1012,709,462,505,589,329,382,681,465,345,414,412,315,344,526,428,377,419,354,265],[2014,750,1013,689,475,530,661,345,437,686,492,378,434,434,347,367,556,450,405,449,374,296],[2015,892,1033,717,469,538,693,370,476,741,522,381,461,463,358,415,592,477,421,475,408,268],[2016,976,1114,746,506,552,703,372,476,747,528,380,475,471,382,415,616,479,427,474,409,289],[2017,958,1196,784,515,566,656,375,518,785,543,405,478,487,365,437,610,494,436,476,427,191],[2018,1145,1266,803,540,589,831,394,570,838,559,432,492,484,347,435,643,509,459,491,447,191],[2019,1039,1361,867,560,605,867,397,560,895,575,440,504,507,360,459,651,521,468,490,461,181],[2020,917,1201,774,560,556,762,366,532,820,528,408,466,462,329,416,601,486,442,460,429,168],[2021,887,1075,703,547,523,683,350,521,776,514,404,464,454,311,416,583,494,443,469,434,188],[2022,885,1033,654,525,520,634,355,494,781,501,412,458,468,315,400,587,488,434,466,445,160],[2023,731,976,630,503,507,654,331,491,741,500,382,461,475,328,413,572,489,442,472,439,102],[2024,739,887,601,510,507,611,323,478,744,490,368,451,479,308,398,566,469,440,463,444,119],[2025,684,858,579,428,484,666,310,445,702,483,340,449,454,300,394,529,450,436,450,425,108]]},"5C":{"h":["年份","甲級 上環","甲級 中區","甲級 灣仔/銅鑼灣","甲級 北角/鰂魚涌","甲級 尖沙咀","甲級 油麻地/旺角","甲級 九龍灣/觀塘","乙級 上環","乙級 中區","乙級 灣仔/銅鑼灣","乙級 北角/鰂魚涌","乙級 尖沙咀","乙級 油麻地/旺角","乙級 九龍灣/觀塘","丙級 上環","丙級 中區","丙級 灣仔/銅鑼灣","丙級 北角/鰂魚涌","丙級 尖沙咀","丙級 油麻地/旺角","丙級 九龍灣/觀塘"],"r":[[2005,114066,121796,79442,55889,94799,154561,"—",34415,82121,61222,36350,64172,48572,"—",29887,50671,43862,33841,39336,30891,"—"],[2006,80219,130825,94952,61070,99357,143376,"—",41554,89656,64391,41529,66856,46440,"—",35379,59484,48552,39378,42490,34996,"—"],[2007,90488,163053,104864,69618,110987,169070,"—",54826,106906,78991,47803,80100,54785,"—",49146,80003,62845,48005,52789,42968,"—"],[2008,124877,218474,125607,88727,129382,156686,"—",76333,120872,99743,57994,94711,62872,"—",58760,92260,74798,62586,61989,50047,"—"],[2009,133016,171788,105223,85700,109696,"—","—",58749,129067,94208,56776,83325,61714,"—",59916,90975,76907,59954,65272,52672,"—"],[2010,149053,221386,145639,95278,134132,193697,"—",83786,175740,114859,66001,101804,69297,"—",74719,116558,96983,74030,79404,69320,"—"],[2011,163877,299642,180338,115148,161264,"—","—",104904,209256,146048,82105,122215,90824,"—",94560,173019,116263,97528,95904,91194,"—"],[2012,171034,330708,196326,153619,164271,"—","—",116778,220314,166174,96218,132209,114970,"—",117984,209802,143172,120107,121150,115243,"—"],[2013,189940,356517,203598,154809,180841,"—",128348,144557,284008,198180,120525,159501,140064,"—",144054,191149,161154,141897,144234,139871,"—"],[2014,171027,353514,264596,163290,194712,"—",123051,150484,242180,203551,130263,174196,144847,151153,144425,203810,167733,144823,154445,147914,"—"],[2015,162989,354300,292141,"—",196338,"—",141364,179341,306904,211178,132400,183862,148677,132890,162955,249848,184743,153436,155350,157972,"—"],[2016,221386,401674,262387,"—",195282,"—",135339,171000,253163,215050,123836,166129,141069,"—",152156,199522,184737,158194,143648,149229,"—"],[2017,200155,468426,264440,236771,216390,"—",157011,190522,263078,249421,154921,189220,155729,142948,175739,254595,201589,181866,159117,166169,"—"],[2018,390369,569342,288969,358169,233290,"—",176673,200283,456122,308503,167018,204889,186449,154321,197790,261817,214822,198338,169453,175245,"—"],[2019,460859,550558,225527,263675,224480,"—",159387,200034,288409,277860,169079,207586,175910,158020,190000,261850,220266,196229,177176,186797,"—"],[2020,"—",413857,293046,247059,181540,"—",144331,182298,276385,222818,149933,189723,169079,162454,174069,259722,207741,182740,153809,163951,"—"],[2021,559780,557614,318174,"—",180149,"—",155562,208422,312416,252433,177570,185793,208487,169488,182970,274110,208901,189553,167628,176751,"—"],[2022,233958,410515,236037,"—",187641,"—",129791,178570,236526,256046,142361,188111,178032,139749,173013,239927,201934,195030,155929,163322,"—"],[2023,367340,457977,193829,202804,201655,"—",134323,161646,280671,250836,115372,167355,154382,101131,148137,222303,173673,188359,153451,151477,"—"],[2024,264511,295100,207015,"—",170369,"—",135419,120563,140000,174846,117360,137604,128970,96009,118376,163216,150769,149492,129471,129600,"—"],[2025,193597,239459,158993,"—",126256,"—",114548,138745,161628,138685,94937,117493,112419,66796,107235,157391,130018,109936,108021,114764,"—"]]},"5D":{"h":["年份","租金指數(1999=100)","售價指數(1999=100)","平均月租 港島(元/m²)","平均月租 九龍(元/m²)","平均月租 新界(元/m²)","平均售價 港島(元/m²)","平均售價 九龍(元/m²)","平均售價 新界(元/m²)"],"r":[[2005,82.6,125,73,89,58,10890,14057,7033],[2006,91,158.5,83,97,64,14236,17405,8446],[2007,100.5,199.5,93,109,69,19025,22126,10151],[2008,109.3,235.9,109,118,75,23364,27326,12609],[2009,99.4,216.3,97,104,70,24335,24831,12614],[2010,108.9,284.4,106,114,75,31296,31995,16121],[2011,118.6,385,115,124,82,40071,41820,22672],[2012,131.9,489.8,128,135,90,51695,55419,30539],[2013,147.3,655.4,141,153,102,68193,69571,43250],[2014,160.1,668,155,164,113,71931,70363,42071],[2015,174.4,723.9,169,179,124,80632,75916,47552],[2016,181.4,692.7,175,181,128,74398,70929,46381],[2017,190.7,778.1,185,189,134,84816,80598,51802],[2018,202.3,888.1,194,204,146,91918,90705,60351],[2019,209.7,887.9,205,210,154,100040,90819,64946],[2020,200.5,826.1,192,208,151,80151,86377,60296],[2021,208.8,879,198,215,156,96454,89312,63598],[2022,211.9,880.3,202,222,161,89570,89133,63765],[2023,218.6,842.3,203,223,167,77076,83485,58834],[2024,215.6,718,200,222,167,71667,75213,51238],[2025,209.3,620,186,221,161,56961,62569,45695]]},"5E":{"h":["年份","租金指數(1999=100)","售價指數(1999=100)","平均月租 港島(元/m²)","平均月租 九龍(元/m²)","平均月租 新界(元/m²)","平均售價 港島(元/m²)","平均售價 九龍(元/m²)","平均售價 新界(元/m²)"],"r":[[2005,100.5,149.3,939,974,764,183927,224785,139664],[2006,104.3,153.5,1001,999,778,164077,182475,112215],[2007,111.8,172.5,1060,1023,814,239540,211487,142025],[2008,116.2,192.2,1189,1106,892,234851,238032,143937],[2009,110.9,193.1,1079,1073,855,294149,250032,153702],[2010,122.9,257.2,1239,1172,942,301514,291401,194559],[2011,134.3,327.4,1296,1243,1038,410697,354557,253835],[2012,151.3,420.5,1465,1443,1161,496519,448250,310223],[2013,165.5,506.8,1549,1482,1176,522310,432934,356174],[2014,173.1,521.2,1628,1534,1250,447041,420271,386792],[2015,182.5,559.2,1612,1519,1284,560318,403499,368610],[2016,178.6,526.9,1499,1338,1300,469391,411195,401118],[2017,182.5,558.4,1518,1396,1325,527179,376050,402002],[2018,187,591.4,1533,1429,1351,495012,440349,397593],[2019,187.2,549.7,1533,1395,1352,504665,389288,378839],[2020,169.9,518.9,1209,1129,1167,433503,384677,386267],[2021,172,543.4,1265,1116,1219,553566,407106,415010],[2022,167,523,1196,1104,1169,471929,372134,370711],[2023,170.9,488.3,1272,1169,1198,521316,371659,338110],[2024,165.2,422.9,1159,1086,1130,318080,315922,308791],[2025,156.4,359.3,1124,1075,1086,284214,270029,231126]]},"6A":{"h":["工種（中文）","工種（英文）","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026年1–8月平均","2026年8月"],"r":[["普通工人及雜工","General workers and labourers",567.2,565.9,570.5,567.1,572.3,584.9,607.1,635.8,716.3,793.3,898.7,957.1,1037.6,1002.6,979.1,997.2,1014.5,1028.3,1062.2,1144,1200.6,1214.8,1224],["混凝土工","Concretor",941.6,923.2,933.1,929.1,935.3,935.1,980.5,1132.7,1390.4,1712,1893.3,1932.5,1930.4,1924.7,1978.7,1911.7,1748.5,1753.7,1755.4,1891.2,1961,1936.8,1963.4],["砌磚工","Bricklayer",841.4,836.9,818,820.9,847.8,889.9,852.2,901.4,943.5,1019.9,1261.7,1202.4,1373,1355.9,1219.5,1311.9,1313.3,1353.9,1354.6,1262,1238.7,1202.2,1198.6],["地渠工","Drainlayer",874,860.4,821.2,822.7,871.3,864.6,924.9,1022.9,1156.7,1268,1468.7,1595.7,1625.7,1650.6,1690.4,1703.8,1761.3,1698.6,1654.1,1714.6,1773.6,1743,1724.7],["砌石工","Mason",862,885.4,867.6,773.8,848,801.6,867.4,1098.5,1151,1165.1,1133.8,1135.8,1224.7,1205.5,1307,1206.7,1125.7,1191.7,1288.8,1184,1172.3,1067.2,1050],["鋼筋屈紮工（紮鐵）","Bar bender and fixer",1156.9,1143.3,1111.3,1065.6,1101.1,1128.9,1223.2,1315.4,1528.2,1728.9,1882.9,2053.3,2126,2168.3,2297.4,2260.7,2213.8,2222.3,2222.8,2313.2,2329.3,2329,2353.4],["金屬工","Metal worker",832.6,808.1,813.4,773.4,807.3,814.3,825.9,870.9,947.8,1020.9,1134.6,1159.6,1213.2,1275.1,1250.9,1315.3,1346.2,1371.7,1369.4,1426.5,1496.1,1481,1497.6],["普通焊接工","General welder",788.3,784.4,795.9,788.2,797.4,829.8,873.4,958.4,1123.2,1285.8,1331.9,1347.5,1411.6,1395.3,1373,1386.6,1414.1,1451.9,1492.5,1571.6,1607.5,1610.7,1614.9],["木模板工（釘模）","Carpenter (formwork)",1062.8,1055.6,983.5,979.5,1000.1,994.2,1054.5,1183.2,1457.2,1718.7,1883.6,2025.7,1961.6,1896.8,1997.7,1852.9,1804.2,1874.6,1866.4,1901,1979.9,1945.5,1956],["細木工","Joiner",1018.6,932.1,925.4,861.2,848.9,901.5,882.9,912.4,930.7,986.4,1126.3,1203.8,1242.2,1288.3,1290.5,1312.5,1321.2,1337.6,1317.9,1343.7,1369.7,1360.2,1370.1],["水喉工","Plumber",894.3,829,806.7,784.1,842.4,874,874.5,918.9,948.1,1024,1200.9,1297.6,1417.5,1425.8,1398,1462.5,1505.9,1447.9,1443.6,1488.5,1566.6,1527.7,1531.9],["建造機械技工","Construction plant mechanic",803,803.5,773.7,723.5,741.6,764.7,828.1,909.2,1065,1137,1158.2,1237.2,1289,1302.3,1216.9,1231.6,1182.4,1211.4,1249.9,1309.4,1322.3,1381.6,1402.7],["批盪工","Plasterer",886.2,873.1,855,816.4,836.8,881.1,907.9,977.7,1054,1129.2,1338.7,1377.3,1393,1338.4,1327.4,1418,1402.6,1425.1,1400.5,1423.7,1455.9,1405.4,1380.2],["玻璃工","Glazier",856.2,765.6,800.1,775.6,779.1,845.9,904.9,876.5,1044.4,1113.6,1289.3,1344.1,1500.5,1393.2,1358.5,1361.7,1428,1447.9,1414.1,1400.7,1498.1,1473.5,1501.7],["髹漆及裝飾工","Painter and decorator",830.1,771.1,745.9,730.1,767.1,813.4,781.2,824.9,871.9,908.1,1063.5,1153.2,1252.8,1217.5,1201.5,1261.7,1318.1,1264.5,1271.1,1361.8,1414.5,1345.3,1319.2],["機械設備操作工（負荷物移動機械）","Plant & equipment operator (load shifting)",768.9,767.3,758.5,754.1,740.2,742.6,771.3,820.3,912.2,981.8,1093.8,1171.1,1207.3,1241.8,1221,1222,1237.6,1282.9,1303,1371.9,1409.2,1424.5,1441.2],["重型車輛駕駛員","Truck driver",591.1,613.4,599.3,589.8,588.9,600.9,634.8,685.1,743.1,760.8,799.7,838.5,894.9,902.1,888,910.8,922.9,957.2,941.9,970.5,998.7,990.7,982.5],["鑽破工","Rock-breaking driller",838.3,790.5,768.6,786.3,781,784.5,828.7,935.7,1096.5,1504.7,1468.8,1396.6,1579,1739.3,1669,1697.4,1705.8,1754.4,1907.3,1867.6,1950.7,1822.5,1648.2],["竹棚工","Bamboo scaffolder",1058.2,1088.1,1098.5,1012.8,1030.3,1076.6,1097.7,1163.5,1307.2,1503.5,1697.9,1795.4,1826.4,1864.8,1824.4,1812.6,1787.1,1743.1,1616.6,1647.5,1698.1,1559.2,1570.1],["結構鋼架工","Structural steel erector",893.6,864.2,856,890.7,900.2,1010.4,1009.1,1155.2,1440.9,1479.9,1358.6,1294.9,1480.1,1541.1,1507.6,1503.1,1347.6,1056.9,1450.7,1466.6,1439.6,1387.5,1300],["潛水員","Diver",1682.5,1572.2,1706.2,1607.9,1706.8,1720.7,1760.3,1823.2,2039.5,2241.2,2329.5,2199,2212.6,2343.3,2408.4,2447.9,2368.7,2387.7,2565.1,2832.2,2778.3,2795.5,2748.4],["平水工","Leveller",708,717.2,718.9,694.1,709.3,737.1,799.1,889.7,1080.6,1241.7,1383.9,1388.2,1372.7,1334.9,1336.2,1341.1,1346.2,1355.3,1345.7,1373.7,1451.8,1466.1,1481.7],["雲石工","Marble worker",943.5,843.9,894.6,761.2,875.1,908,890.8,779,1056.8,1098.6,1220,1248.2,1550.5,1272.3,1173.1,1215,1256.2,1312.2,1339.2,1342.7,1330.6,1344.6,1354.4],["結構鋼材焊接工","Structural steel welder",907.1,947.6,949.1,900.4,853.1,915.7,950.4,1047.1,1405.1,1441.8,1490.1,1490.1,1450.9,1452.4,1456.1,1510.2,1511.1,1500.3,1574.5,1609,1606.3,1694.8,1648.1],["索具工（叻㗎）／金屬模板裝嵌工","Rigger/ metal formwork erector",737.6,771.7,812.8,787.5,805.4,823.9,908.5,951.5,1274.7,1488,1560.9,1650.6,1666.3,1645.7,1578,1603.1,1449.7,1407.1,1445.6,1504.4,1511.8,1481.2,1498.8],["瀝青工（道路建造）","Asphalter (road construction)",756.1,743.3,746.5,692.4,686.8,690.3,707.5,745.1,762.9,829.3,901.8,898.2,969.4,1013.5,1020.4,1077.7,1097.3,1062.8,1166.7,1231.9,1231.6,1235.4,1271.7],["電氣裝配工（含電工）","Electrical fitter (incl. electrician)",737.1,726.1,715.8,675.6,696.6,699.6,714,747.3,814.4,881.9,988.4,1078.2,1193.4,1236.6,1207.2,1247.4,1234.9,1255.3,1309.5,1333.6,1402.4,1423.7,1467.4],["機械打磨裝配工","Mechanical fitter",696.5,641.4,678.7,685,662,625.1,616.3,658.1,748.6,778,805.8,853,916.3,958.5,970.7,1063,1058,1052.9,1082,1147.4,1187,1153.4,1149.3],["空調製冷設備技工","Refrigeration/ air-conditioning/ ventilation mechanic",643.3,602.1,628.1,557.3,562.7,637.6,671.8,647.6,676.2,700,810.5,842.9,1001.1,1001.5,996.6,1037.9,1153.2,1158.7,1206.6,1228.2,1253.9,1240.1,1288.7],["消防設備技工","Fire services mechanic",748.2,754.5,757.3,682,730.2,747.3,724.4,712.6,826.3,923.7,1148.1,996.8,1200.3,1220.9,1235.6,1273,1240.3,1250.5,1308,1318,1312.9,1309.9,1319],["升降機及自動梯技工","Lift and escalator mechanic",809.8,831.9,720.2,645.8,747.9,705.3,655.4,595.3,652.9,692.9,743.8,755.1,825.3,883.4,963.6,1007.6,984.5,1017.8,1000.4,1015,1056.1,1056.2,1063.8],["屋宇設備保養技工","Building services maintenance mechanic",811.6,758.9,574.7,694.9,760.6,685.9,659.6,689.4,766.6,704.8,729.4,767.4,869,891.4,888.5,933.5,1013.8,1116.3,1104.4,1106.3,1098.6,1098.1,1105.4],["強電流電纜接駁工","Cable jointer (power)",654.8,637.7,609.2,489.4,686.7,622.3,833.3,1069.7,1294.5,1059.2,1025.8,1007.8,1143.9,1119.4,1393.1,1330.8,1202.3,1327.2,1226.6,1413.2,1430.4,1666.3,1631.9]]},"6B":{"h":["工種（中文）","工種（英文）","2021(4–12月)","2022","2023","2024","2025","2026(1–8月)"],"r":[["窗框工","Aluminum window installer",1323.7,1223.4,1307.4,1395.1,1419,1312.9],["幕牆及玻璃工","Curtain wall and glass installer",1400.4,1379.1,1371.9,1425,1468.1,1460.9],["拆卸工","Demolition worker",1215.1,1291.1,1318.2,1269.4,1458,1463.3],["設備及系統技工","Equipment and system mechanic",1112.5,1087.2,1174.5,1195.8,1191.5,1182.4],["假天花工","False ceiling installer",1360.2,1268.6,1210,1326.5,1400.5,1418.6],["鋪地板工","Flooring worker",1046.3,1188.1,1404,1525.5,1299.7,1183.3],["氣體裝置技工","Gas installer",1003.4,952,996.4,1111.7,1283.6,1205.2],["海面建造機械操作工","Marine construction plant operator",1300.6,1300.3,1336.2,1509.4,1491.1,1410],["地磚鋪砌工","Paving block layer",1213.5,1200.9,1136.8,1199.7,1203.7,1211.5],["打樁工","Piling worker",1411.6,1454.5,1503,1572.2,1560,1604.1],["機械設備操作工（普通）","Plant & equipment operator (general)",1223.9,1261.9,1281.8,1347.3,1385.9,1406.8],["機械設備操作工（重型）","Plant & equipment operator (heavy)",1452.6,1494.7,1551.7,1612.5,1646.4,1672.4],["棚架工","Scaffolder",1335.8,1352.5,1396.5,1459.2,1496.6,1455.9],["鋪瓦工","Tiler",1379.1,1314,1313.7,1358.7,1370.5,1385.3],["防水工","Waterproofing worker",1046,1116.5,1185.6,1223.1,1334.8,1308.4]]},"6C":{"h":["年份","建造業 全部僱員 中位數","建造業 全部僱員 第25百分位","建造業 全部僱員 第75百分位","建造業 全職僱員 中位數","全港各行業 全部僱員 中位數","全港各行業 全職僱員 中位數"],"r":[["2009（第2季）",13000,null,null,13000,11500,12000],["2010（第2季）",13700,null,null,13900,11800,12200],[2011,15200,11700,20000,15600,12800,13200],[2012,16100,12100,21000,16300,13400,14000],[2013,17600,13800,22300,17900,14100,14900],[2014,18300,14500,23300,18600,14800,15400],[2015,20000,15700,24700,20600,15500,16200],[2016,21200,16700,26000,21700,16200,16900],[2017,22100,17300,27000,22400,16800,17600],[2018,22800,18000,28400,22900,17500,18300],[2019,23500,18500,29500,24100,18200,19000],[2020,23000,18400,29800,24300,18400,19300],[2021,23200,18600,30100,24400,18700,19500],[2022,23900,19100,30800,25000,19100,20000],[2023,24600,19700,32000,25500,19800,20700],[2024,25700,20500,33200,26900,20500,21400],[2025,26300,21000,34400,27500,21200,22200]]}};</script>
+<script>(function(){
+'use strict';
+var D=window.__DATA__;
+var NS='http://www.w3.org/2000/svg';
+var PAL=['#2563eb','#16a34a','#f59e0b','#8b5cf6','#dc2626','#0891b2','#db2777','#65a30d','#9a3412','#475569'];
+var DASH=['','7 4','2 3'];
+function fmtN(v,d){return (v===null||v===undefined)?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:d===undefined?2:d});}
+function num(x){return typeof x==='number'&&isFinite(x)?x:null;}
+function col(key,name){var t=D[key];var i=t.h.indexOf(name);if(i<0)throw new Error('missing column '+key+' / '+name);return t.r.map(function(r){return num(r[i]);});}
+function cats(key){return D[key].r.map(function(r){return r[0];});}
+function isPartial(c){return /月|臨時/.test(String(c));}
+function axisLabel(c){if(typeof c==='number')return String(c);var y=String(c).match(/^\d{4}/)[0];return y+(isPartial(c)?'*':'');}
+function tipLabel(c){return String(c);}
+function svgEl(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs){if(attrs[k]!==null&&attrs[k]!==undefined)e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+function niceTicks(lo,hi,zero){
+  if(hi<=lo){hi=lo+1;}
+  var raw=(hi-lo)/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=mag;
+  var m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){step=m[i]*mag;if(step>=raw)break;}
+  var start=zero?0:Math.floor(lo/step)*step,end=Math.ceil(hi/step)*step,t=[];
+  for(var v=start;v<=end+step*1e-6;v+=step)t.push(Math.round(v/step*1000)/1000*step);
+  return {t:t,lo:t[0],hi:t[t.length-1],step:step};
+}
+function ser(name,color,data,o){o=o||{};return {name:name,color:color,data:data,dash:o.dash||'',w:o.w||2.4,derived:!!o.derived,suffix:o.suffix||'（推算）'};}
+
+/* ---------- generic chart ---------- */
+function Chart(host,cfg){
+  var self=this;
+  host.innerHTML='';
+  var legend=document.createElement('div');legend.className='legend';host.appendChild(legend);
+  var plot=document.createElement('div');plot.className='plot';host.appendChild(plot);
+  var svg=svgEl('svg',{role:'img','aria-label':cfg.aria||''},null);plot.appendChild(svg);
+  var tip=document.createElement('div');tip.className='tip';plot.appendChild(tip);
+  var hidden={},geom=null,hoverIdx=-1;
+  function applyDefaults(){
+    hidden={};
+    if(cfg.picker&&cfg.defaultVisible){cfg.series.forEach(function(s){hidden[s.name]=cfg.defaultVisible.indexOf(s.name)<0;});}
+  }
+  applyDefaults();
+  function visible(){return cfg.series.filter(function(s){return !hidden[s.name];});}
+  function styled(){ // returns series with effective colour/dash
+    var vis=visible();
+    return cfg.series.map(function(s){
+      if(!cfg.picker)return s;
+      var k=vis.indexOf(s);
+      if(k<0)return Object.assign({},s,{color:'#b4bcc8'});
+      return Object.assign({},s,{color:PAL[k%PAL.length],dash:DASH[Math.floor(k/PAL.length)%3]});
+    });
+  }
+  function buildLegend(){
+    legend.innerHTML='';
+    var st=styled();
+    st.forEach(function(s){
+      var b=document.createElement('button');b.type='button';
+      if(hidden[s.name])b.className='off'+(cfg.picker?' pick':'');
+      var sw=document.createElement('span');sw.className='sw';sw.style.borderTopColor=s.color;
+      if(s.dash)sw.style.borderTopStyle='dashed';
+      b.appendChild(sw);
+      b.appendChild(document.createTextNode(s.name+(s.derived?s.suffix:'')));
+      b.title=cfg.picker?'按一下顯示／隱藏':'按一下顯示／隱藏此線';
+      b.addEventListener('click',function(){
+        var nv=visible().length;
+        if(!hidden[s.name]&&nv<=1)return;
+        hidden[s.name]=!hidden[s.name];buildLegend();render();
+      });
+      b.addEventListener('mouseenter',function(){highlight(s.name);});
+      b.addEventListener('mouseleave',function(){highlight(null);});
+      legend.appendChild(b);
+    });
+  }
+  function highlight(name){
+    svg.querySelectorAll('[data-s]').forEach(function(e){
+      e.style.opacity=(name===null||e.getAttribute('data-s')===name)?'':'0.18';
+    });
+  }
+  function render(){
+    var w=Math.max(260,Math.floor(plot.clientWidth||plot.parentNode.clientWidth||640));
+    var H=cfg.h||Math.round(Math.max(300,Math.min(500,w*0.5)));
+    if(w<520)H=Math.max(300,Math.round(w*0.82));
+    svg.setAttribute('viewBox','0 0 '+w+' '+H);svg.setAttribute('height',H);svg.setAttribute('width',w);
+    svg.innerHTML='';
+    var st=styled().filter(function(s){return !hidden[s.name];});
+    var n=cfg.cats.length,kind=cfg.kind||'line';
+    var vals=[];st.forEach(function(s){s.data.forEach(function(v){if(v!==null)vals.push(v);});});
+    var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);if(!isFinite(mn)){mn=0;mx=1;}
+    var zero=cfg.zero!==undefined?cfg.zero:(kind==='bar'||(mn>=0&&mn<0.6*mx));
+    var lo=zero?0:mn-(mx-mn)*0.06;
+    var nt=niceTicks(lo,mx,zero);
+    var maxLab=0;nt.t.forEach(function(v){maxLab=Math.max(maxLab,fmtN(v,2).length);});
+    var L=Math.round(maxLab*7.2+14),R=24,T=cfg.yTitle?26:14,B=32,pw=w-L-R,ph=H-T-B;
+    var step=1;
+    function xAt(i){return kind==='bar'?L+(i+0.5)*pw/n:(n===1?L+pw/2:L+10+i*(pw-20)/(n-1));}
+    function yAt(v){return T+ph-(v-nt.lo)/(nt.hi-nt.lo)*ph;}
+    var pxCat=kind==='bar'?pw/n:(pw-20)/Math.max(1,n-1);
+    step=Math.max(1,Math.ceil(46/pxCat));
+    var g=svgEl('g',{},svg);
+    nt.t.forEach(function(v){
+      svgEl('line',{x1:L,x2:L+pw,y1:yAt(v),y2:yAt(v),'class':'grid'},g);
+      var t=svgEl('text',{x:L-7,y:yAt(v)+4,'text-anchor':'end'},g);t.textContent=fmtN(v,2);
+    });
+    svgEl('line',{x1:L,x2:L+pw,y1:yAt(nt.lo),y2:yAt(nt.lo),'class':'axis'},g);
+    for(var i=0;i<n;i++){
+      if((n-1-i)%step!==0)continue;
+      var tx=svgEl('text',{x:xAt(i),y:H-B+18,'text-anchor':'middle'},g);tx.textContent=axisLabel(cfg.cats[i]);
+      svgEl('line',{x1:xAt(i),x2:xAt(i),y1:yAt(nt.lo),y2:yAt(nt.lo)+4,'class':'axis'},g);
+    }
+    if(cfg.yTitle){var yt=svgEl('text',{x:4,y:13,'text-anchor':'start'},g);yt.textContent=cfg.yTitle;yt.style.fontSize='12px';}
+    var data=svgEl('g',{},svg);
+    if(kind==='bar'){
+      var m=st.length,gw=pw/n*0.78,bw=gw/m;
+      st.forEach(function(s,si){
+        s.data.forEach(function(v,i){
+          if(v===null)return;
+          var x=xAt(i)-gw/2+si*bw,y=yAt(v);
+          svgEl('rect',{x:x,y:y,width:Math.max(1,bw-1),height:Math.max(0,yAt(nt.lo)-y),fill:s.color,'data-s':s.name,opacity:isPartial(cfg.cats[i])?0.55:1},data);
+        });
+      });
+    }else{
+      st.forEach(function(s){
+        var d='',pen=false;
+        s.data.forEach(function(v,i){
+          if(v===null){pen=false;return;}
+          d+=(pen?'L':'M')+xAt(i).toFixed(1)+' '+yAt(v).toFixed(1);pen=true;
+        });
+        svgEl('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.w,'stroke-dasharray':s.dash||null,'stroke-linejoin':'round','stroke-linecap':'round','data-s':s.name},data);
+        if(n<=40)s.data.forEach(function(v,i){
+          if(v===null)return;
+          var part=isPartial(cfg.cats[i]);
+          svgEl('circle',{cx:xAt(i),cy:yAt(v),r:part?3.6:2.4,fill:part?'#fff':s.color,stroke:s.color,'stroke-width':part?1.8:0,'data-s':s.name},data);
+        });
+      });
+    }
+    var hov=svgEl('g',{style:'display:none'},svg);
+    var vline=svgEl('line',{y1:T,y2:yAt(nt.lo),stroke:'#6b7686','stroke-width':1,'stroke-dasharray':'3 3'},hov);
+    var dots=svgEl('g',{},hov);
+    geom={w:w,H:H,L:L,R:R,T:T,B:B,pw:pw,xAt:xAt,yAt:yAt,st:st,n:n,hov:hov,vline:vline,dots:dots,kind:kind,pxCat:pxCat};
+    if(hoverIdx>=0&&hoverIdx<n)showAt(hoverIdx);
+  }
+  function nearest(clientX){
+    var r=svg.getBoundingClientRect();var x=(clientX-r.left)*(geom.w/r.width);
+    var best=0,bd=1e9;for(var i=0;i<geom.n;i++){var d=Math.abs(geom.xAt(i)-x);if(d<bd){bd=d;best=i;}}
+    return best;
+  }
+  function showAt(i){
+    hoverIdx=i;var gm=geom;
+    gm.hov.style.display='';
+    var x=gm.xAt(i);
+    gm.vline.setAttribute('x1',x);gm.vline.setAttribute('x2',x);
+    if(gm.kind==='bar'){gm.vline.setAttribute('stroke-opacity','0');}
+    gm.dots.innerHTML='';
+    var rows=[];
+    gm.st.forEach(function(s){
+      var v=s.data[i];
+      if(v!==null&&gm.kind!=='bar')svgEl('circle',{cx:x,cy:gm.yAt(v),r:5,fill:s.color,stroke:'#fff','stroke-width':2},gm.dots);
+      rows.push({s:s,v:v});
+    });
+    if(gm.kind==='bar'){svgEl('rect',{x:x-gm.pxCat/2,y:gm.T,width:gm.pxCat,height:gm.H-gm.T-gm.B,fill:'#1b2430','fill-opacity':0.06},gm.dots);}
+    if(gm.kind!=='bar')rows.sort(function(a,b){return (b.v===null?-1e18:b.v)-(a.v===null?-1e18:a.v);});
+    var h='<div class="th">'+tipLabel(cfg.cats[i])+'</div>';
+    rows.forEach(function(r){
+      h+='<div class="tr"><i style="border-top-color:'+r.s.color+(r.s.dash?';border-top-style:dashed':'')+'"></i><span class="n">'+esc(r.s.name)+(r.s.derived?r.s.suffix:'')+'</span><b>'+(r.v===null?'—（無數字）':fmtN(r.v,cfg.d)+(cfg.unit||''))+'</b></div>';
+    });
+    tip.innerHTML=h;tip.style.display='block';
+    var tw=tip.offsetWidth,th=tip.offsetHeight;
+    var left=x+14;if(left+tw>gm.w-4)left=x-14-tw;if(left<2)left=2;
+    var top=gm.T+4;if(top+th>gm.H)top=Math.max(0,gm.H-th-2);
+    tip.style.left=left+'px';tip.style.top=top+'px';
+  }
+  function hide(){hoverIdx=-1;tip.style.display='none';if(geom)geom.hov.style.display='none';}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  svg.addEventListener('pointermove',function(e){if(!geom)return;showAt(nearest(e.clientX));});
+  svg.addEventListener('pointerdown',function(e){if(!geom)return;showAt(nearest(e.clientX));});
+  svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide();});
+  document.addEventListener('pointerdown',function(e){if(!plot.contains(e.target))hide();},{passive:true});
+  var raf=0,lastW=0;
+  function onResize(){var w=plot.clientWidth;if(w===lastW)return;lastW=w;cancelAnimationFrame(raf);raf=requestAnimationFrame(render);}
+  if(window.ResizeObserver){new ResizeObserver(onResize).observe(plot);}else{window.addEventListener('resize',onResize);}
+  this.set=function(newCfg){Object.assign(cfg,newCfg);applyDefaults();hide();buildLegend();render();};
+  this.setAll=function(){hidden={};buildLegend();render();};
+  this.setDefault=function(){applyDefaults();buildLegend();render();};
+  this.setOnly=function(names){cfg.series.forEach(function(s){hidden[s.name]=names.indexOf(s.name)<0;});buildLegend();render();};
+  buildLegend();render();
+  this.render=render;
+}
+
+/* ---------- chart definitions ---------- */
+var CLS=[['A類','#2563eb'],['B類','#16a34a'],['C類','#f59e0b'],['D類','#8b5cf6'],['E類','#dc2626']];
+function hostOf(id){return document.querySelector('[data-chart="'+id+'"]');}
+function add(id,cfg){var h=hostOf(id);if(!h)return null;return new Chart(h,cfg);}
+
+function indexChart(id,key,label){
+  var s=CLS.map(function(c){return ser(c[0].replace('類','類（'+{A:'<40m²',B:'40–69.9m²',C:'70–99.9m²',D:'100–159.9m²',E:'≥160m²'}[c[0][0]]+'）'),c[1],col(key,c[0]));});
+  s.push(ser('所有類別','#111827',col(key,'所有類別'),{w:3.6}));
+  add(id,{cats:cats(key),series:s,d:1,yTitle:label,aria:label});
+}
+indexChart('idx_price','2A','售價指數（1999=100）');
+indexChart('idx_rent','2B','租金指數（1999=100）');
+
+['港島','九龍','新界'].forEach(function(reg){
+  var p=CLS.map(function(c){return ser(c[0],c[1],col('2C',c[0]+' '+reg));});
+  p.push(ser('全類別平均','#111827',col('2G',reg==='港島'?'平均售價 港島(元/m²)':'平均售價 '+reg),{w:3.6,dash:'8 4',derived:true,suffix:'（五類簡單平均，推算）'}));
+  add('avgp_'+reg,{cats:cats('2C'),series:p,d:2,unit:' 元/m²',yTitle:'元／m²（實用面積）',aria:reg+'平均售價'});
+  var r=CLS.map(function(c){return ser(c[0],c[1],col('2D',c[0]+' '+reg));});
+  r.push(ser('全類別平均','#111827',col('2G',reg==='港島'?'平均月租 港島(元/m²)':'平均月租 '+reg),{w:3.6,dash:'8 4',derived:true,suffix:'（五類簡單平均，推算）'}));
+  add('avgr_'+reg,{cats:cats('2D'),series:r,d:2,unit:' 元/m²/月',yTitle:'元／m²／月',aria:reg+'平均月租'});
+});
+
+/* first-hand / second-hand */
+var C1='#e11d48',C2='#2563eb';
+add('sh_cnt',{kind:'bar',cats:cats('2E'),series:[ser('一手 合約數目',C1,col('2E','一手 合約數目')),ser('二手 合約數目',C2,col('2E','二手 合約數目'))],d:0,unit:' 宗',yTitle:'買賣合約數目（宗）'});
+add('sh_amt',{kind:'bar',cats:cats('2E'),series:[ser('一手 總值',C1,col('2E','一手 總值(百萬元)')),ser('二手 總值',C2,col('2E','二手 總值(百萬元)'))],d:0,unit:' 百萬元',yTitle:'買賣合約總值（百萬元）'});
+add('sh_avg',{cats:cats('2E'),series:[ser('一手 平均每宗成交額',C1,col('2E','一手 平均每宗成交額(百萬元)*'),{derived:true}),ser('二手 平均每宗成交額',C2,col('2E','二手 平均每宗成交額(百萬元)*'),{derived:true})],d:2,unit:' 百萬元',yTitle:'平均每宗成交額（百萬元，總值÷宗數）'});
+add('sh_share',{cats:cats('2E'),series:[ser('一手佔宗數','#7c3aed',col('2E','一手佔宗數%*'),{derived:true})],d:1,unit:'%',yTitle:'一手佔住宅買賣宗數（%）',zero:true});
+
+/* office / factory / shop */
+var G=[['甲級','#2563eb'],['乙級','#16a34a'],['丙級','#f59e0b']];
+add('off_rent',{cats:cats('5A'),series:G.map(function(g){return ser(g[0],g[1],col('5A','租金 '+g[0]));}).concat([ser('所有級別','#111827',col('5A','租金 所有級別'),{w:3.6})]),d:1,yTitle:'寫字樓租金指數（1999=100）'});
+add('off_price',{cats:cats('5A'),series:G.map(function(g){return ser(g[0],g[1],col('5A','售價 '+g[0]));}).concat([ser('所有級別','#111827',col('5A','售價 所有級別'),{w:3.6})]),d:1,yTitle:'寫字樓售價指數（1999=100）'});
+add('off_core',{cats:cats('5A'),series:[ser('租金 上環/中區','#2563eb',col('5A','核心區租金 上環/中區')),ser('租金 灣仔/銅鑼灣','#16a34a',col('5A','核心區租金 灣仔/銅鑼灣')),ser('租金 尖沙咀','#f59e0b',col('5A','核心區租金 尖沙咀')),ser('售價 核心區（上環中區、灣仔銅鑼灣、尖沙咀）','#111827',col('5A','核心區售價(上環中區、灣仔銅鑼灣、尖沙咀)'),{w:3.2})],d:1,yTitle:'核心區指數（1999=100）'});
+var REG7=['中區','上環','灣仔/銅鑼灣','北角/鰂魚涌','尖沙咀','油麻地/旺角','九龍灣/觀塘'];
+function offAvg(id,key,unit,title){
+  var host=hostOf(id);if(!host)return;var ctl=document.createElement('div');ctl.className='ctl';
+  var lab=document.createElement('label');lab.textContent='地區：';var sel=document.createElement('select');
+  REG7.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r;sel.appendChild(o);});
+  lab.appendChild(sel);ctl.appendChild(lab);host.parentNode.insertBefore(ctl,host);
+  function sers(r){return G.map(function(g){return ser(g[0],g[1],col(key,g[0]+' '+r));});}
+  var ch=add(id,{cats:cats(key),series:sers('中區'),d:0,unit:unit,yTitle:title,zero:true});
+  sel.addEventListener('change',function(){ch.set({series:sers(sel.value)});});
+}
+offAvg('off_avgr','5B',' 元/m²/月','平均月租（元／m²／月）');
+offAvg('off_avgp','5C',' 元/m²','平均售價（元／m²）');
+var RC=[['港島','#2563eb'],['九龍','#16a34a'],['新界','#f59e0b']];
+function propBlock(pre,key){
+  add(pre+'_idx',{cats:cats(key),series:[ser('租金指數','#2563eb',col(key,'租金指數(1999=100)')),ser('售價指數','#dc2626',col(key,'售價指數(1999=100)'))],d:1,yTitle:'指數（1999=100）'});
+  add(pre+'_rent',{cats:cats(key),series:RC.map(function(r){return ser(r[0],r[1],col(key,'平均月租 '+r[0]+'(元/m²)'));}),d:0,unit:' 元/m²/月',yTitle:'平均月租（元／m²／月）'});
+  add(pre+'_price',{cats:cats(key),series:RC.map(function(r){return ser(r[0],r[1],col(key,'平均售價 '+r[0]+'(元/m²)'));}),d:0,unit:' 元/m²',yTitle:'平均售價（元／m²）'});
+}
+propBlock('fac','5D');propBlock('shop','5E');
+
+/* employment */
+var K='#111827',SB1='#2563eb',SB2='#f59e0b',ALL='#6b7280';
+var c3=cats('3A');
+add('emp',{cats:c3,series:[ser('建造業 就業人數',K,col('3A','建造業就業人數(千)'),{w:3.4}),ser('地基及上蓋工程',SB1,col('3A','地基及上蓋工程 就業(千)')),ser('樓房裝飾、修葺及保養',SB2,col('3A','樓房裝飾、修葺及保養 就業(千)'))],d:1,unit:' 千人',yTitle:'就業人數（千人）'});
+add('unemp',{cats:c3,series:[ser('建造業 整體',K,col('3A','建造業失業率%'),{w:3.4}),ser('地基及上蓋',SB1,col('3A','地基及上蓋 失業率%')),ser('裝修維修（樓房裝飾、修葺及保養）',SB2,col('3A','裝修維修 失業率%')),ser('全港（所有行業）',ALL,col('3A','全港失業率%'),{dash:'6 4'})],d:1,unit:'%',yTitle:'失業率（%）'});
+add('underemp',{cats:c3,series:[ser('建造業 整體',K,col('3A','建造業就業不足率%'),{w:3.4}),ser('地基及上蓋',SB1,col('3A','地基及上蓋 就業不足率%')),ser('裝修維修（樓房裝飾、修葺及保養）',SB2,col('3A','裝修維修 就業不足率%')),ser('全港（所有行業）',ALL,col('3A','全港就業不足率%'),{dash:'6 4'})],d:1,unit:'%',yTitle:'就業不足率（%）'});
+add('persons',{cats:c3,series:[ser('建造業 失業人數',C1,col('3A','建造業失業人數(千)'),{w:3}),ser('建造業 就業不足人數',K,col('3A','建造業就業不足人數(千)'),{w:3}),ser('地基及上蓋 就業不足人數',SB1,col('3A','地基及上蓋 就業不足人數(千)')),ser('裝修維修 就業不足人數',SB2,col('3A','裝修維修 就業不足人數(千)'))],d:1,unit:' 千人',yTitle:'人數（千人）'});
+
+/* wages */
+function wageTable(key,from,to){
+  var t=D[key];var c=t.h.slice(from,to);
+  var series=t.r.map(function(r){return ser(r[0],PAL[0],r.slice(from,to).map(num));});
+  return {cats:c,series:series};
+}
+function picker(id,key,from,to,def,unitTitle,zero){
+  var w=wageTable(key,from,to);
+  var host=hostOf(id);if(!host)return;var ctl=document.createElement('div');ctl.className='ctl';
+  ctl.innerHTML='<span>揀工種：</span>';
+  var ch=add(id,{cats:w.cats,series:w.series,picker:true,defaultVisible:def,d:1,unit:' 元/日',yTitle:unitTitle,zero:zero!==false});
+  [['預設工種',function(){ch.setDefault();}],['全部顯示',function(){ch.setAll();}]].forEach(function(b){
+    if(!b[1])return;var bt=document.createElement('button');bt.type='button';bt.textContent=b[0];bt.addEventListener('click',b[1]);ctl.appendChild(bt);
+  });
+  var hint=document.createElement('span');hint.style.color='#5d6877';hint.textContent='（按下面工種名稱可顯示／隱藏；最少保留一個）';ctl.appendChild(hint);
+  host.parentNode.insertBefore(ctl,host);
+  return ch;
+}
+picker('w6a','6A',2,D['6A'].h.length-1,['鋼筋屈紮工（紮鐵）','混凝土工','木模板工（釘模）','普通工人及雜工','水喉工','髹漆及裝飾工'],'每日平均工資（元）');
+picker('w6b','6B',2,D['6B'].h.length,['打樁工','棚架工','防水工','拆卸工','機械設備操作工（重型）','鋪地板工'],'每日平均工資（元）',false);
+add('w6c',{cats:cats('6C'),series:[ser('建造業 全部僱員 中位數',K,col('6C','建造業 全部僱員 中位數'),{w:3.6}),ser('建造業 全職僱員 中位數','#16a34a',col('6C','建造業 全職僱員 中位數'),{w:2.8}),ser('建造業 全部僱員 第75百分位','#93c5fd',col('6C','建造業 全部僱員 第75百分位'),{dash:'2 3'}),ser('建造業 全部僱員 第25百分位','#fca5a5',col('6C','建造業 全部僱員 第25百分位'),{dash:'2 3'}),ser('全港各行業 全部僱員 中位數',ALL,col('6C','全港各行業 全部僱員 中位數'),{dash:'7 4'}),ser('全港各行業 全職僱員 中位數','#9ca3af',col('6C','全港各行業 全職僱員 中位數'),{dash:'7 4'})],d:0,unit:' 元/月',yTitle:'月薪中位數（元／月）'});
+
+/* ranking of daily wages (6A) */
+(function(){
+  var host=hostOf('w6a_rank');if(!host)return;
+  var t=D['6A'];var years=t.h.slice(2,t.h.length-1);
+  var ctl=document.createElement('div');ctl.className='ctl';
+  var lab=document.createElement('label');lab.textContent='年份：';var sel=document.createElement('select');
+  years.forEach(function(y,i){var o=document.createElement('option');o.value=i;o.textContent=y.replace('2026年1–8月平均','2026年1–8月平均');sel.appendChild(o);});
+  sel.value=years.indexOf('2025');lab.appendChild(sel);ctl.appendChild(lab);host.parentNode.insertBefore(ctl,host);
+  function draw(){
+    var i=+sel.value+2;var rows=t.r.map(function(r){return {n:r[0],e:r[1],v:num(r[i])};}).filter(function(r){return r.v!==null;}).sort(function(a,b){return b.v-a.v;});
+    var mx=rows[0].v;host.innerHTML='';
+    rows.forEach(function(r){
+      var d=document.createElement('div');d.className='rank-row';
+      d.innerHTML='<div></div><div class="bw"><div class="bar" style="width:'+(r.v/mx*88).toFixed(2)+'%"></div><span class="val">'+fmtN(r.v,1)+'</span></div>';
+      d.firstChild.textContent=r.n;d.firstChild.title=r.e;
+      host.appendChild(d);
+    });
+  }
+  sel.addEventListener('change',draw);draw();
+})();
+
+window.__CHARTS_READY__=true;
+})();
+</script>
+<script>window.__LABOUR__={"periods":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026年8–10月"],"overall":{"勞動人口（千人）":[3903.2,3920.1,3956,3996.8,3987.8,3918.5,3870.4,3776.3,3822.3,3807.4,3811.3,3804.2],"勞動人口參與率（%）":[61.1,61.1,61.1,61.3,60.7,59.7,59.4,58.2,57.3,57,57,56.5],"就業人數（千人）":[3773.8,3787.1,3832.4,3884.6,3871.4,3690.9,3670.2,3613.2,3709.6,3693.6,3672,3653.8],"失業人數（千人）":[129.4,133,123.6,112.1,116.3,227.6,200.3,163.1,112.7,113.8,139.2,150.5],"失業率（%）":[3.3,3.4,3.1,2.8,2.9,5.8,5.2,4.3,2.9,3,3.7,4],"就業不足人數（千人）":[53.3,54.7,45.7,43.2,42,129.9,98.9,88.1,41.6,43.9,55.5,74.4],"就業不足率（%）":[1.4,1.4,1.2,1.1,1.1,3.3,2.6,2.3,1.1,1.2,1.5,2]},"industry":{"總數":{"level":0,"m":{"就業人數（千人）":[3773.8,3787.1,3832.4,3884.6,3871.4,3690.9,3670.2,3613.2,3709.6,3693.6,3672,3653.8],"失業人數（有前職）（千人）":[129.4,133,123.6,112.1,116.3,227.6,200.3,163.1,112.7,113.8,139.2,150.5],"失業率（%）":[3.3,3.4,3.1,2.8,2.9,5.8,5.2,4.3,2.9,3,3.7,4],"就業不足人數（千人）":[53.3,54.7,45.7,43.2,42,129.9,98.9,88.1,41.6,43.9,55.5,74.4],"就業不足率（%）":[1.4,1.4,1.2,1.1,1.1,3.3,2.6,2.3,1.1,1.2,1.5,2]}},"製造業":{"level":0,"m":{"就業人數（千人）":[113.5,117.8,111.7,103.8,104.7,104.5,94.3,91.9,89.5,86.5,88.3,83.7],"失業人數（有前職）（千人）":[4,4.3,3,3.7,3.4,6.9,6.5,4.9,3.5,2.9,3.1,2.9],"失業率（%）":[3.4,3.5,2.6,3.4,3.1,6.2,6.5,5.1,3.8,3.2,3.4,3.4],"就業不足人數（千人）":[1,0.8,0.7,0.5,0.6,3.1,2.5,2.4,0.6,0.8,0.9,0.9],"就業不足率（%）":[0.9,0.7,0.6,0.5,0.5,2.8,2.4,2.5,0.7,0.9,1,1]}},"建造業":{"level":0,"m":{"就業人數（千人）":[316.7,328.4,342.8,352.3,338.6,310.7,325.8,331.6,349,351.6,338.1,325.7],"失業人數（有前職）（千人）":[13.1,13.9,15.8,17.1,18.3,36,28.8,23.5,14.6,15.5,23.5,20],"失業率（%）":[4,4.1,4.4,4.6,5.1,10.4,8.1,6.6,4,4.2,6.5,5.8],"就業不足人數（千人）":[21.1,21.4,18.5,17.7,17.6,27.1,21.8,19.7,13.6,14.6,17.1,19.4],"就業不足率（%）":[6.4,6.2,5.2,4.8,4.9,7.8,6.1,5.6,3.7,4,4.7,5.6]}},"進出口貿易及批發":{"level":0,"m":{"就業人數（千人）":[480.2,465.4,450.6,447.3,391.3,331.3,316.4,318.9,312.1,296.5,282.6,283.8],"失業人數（有前職）（千人）":[13.1,13.7,13.1,10.6,9.4,16.7,16,10.9,9,9.4,9.2,8.5],"失業率（%）":[2.7,2.9,2.8,2.3,2.4,4.8,4.8,3.3,2.8,3.1,3.2,2.9],"就業不足人數（千人）":[1.6,2,1.1,1.2,0.9,6.1,4.2,3.4,1.5,1.5,1.5,2.4],"就業不足率（%）":[0.3,0.4,0.2,0.3,0.2,1.8,1.3,1,0.5,0.5,0.5,0.8]}},"零售、住宿及膳食服務":{"level":0,"m":{"就業人數（千人）":[625.1,619.5,638.9,632.9,611.6,520.3,516.1,511.2,537.1,513.7,493.6,483.2],"失業人數（有前職）（千人）":[31,34,30.3,25.8,27.6,56.1,44.7,37.1,21.8,22.7,27.8,27.5],"失業率（%）":[4.7,5.2,4.5,3.9,4.3,9.7,8,6.8,3.9,4.2,5.3,5.4],"就業不足人數（千人）":[8.9,8.7,6.5,6.9,6.7,32,20.2,19.7,6.1,7.4,10,13.6],"就業不足率（%）":[1.4,1.3,1,1,1,5.6,3.6,3.6,1.1,1.4,1.9,2.7]}},"運輸、倉庫、郵政及速遞、資訊及通訊":{"level":0,"m":{"就業人數（千人）":[454.6,449.8,454.6,453.3,451.8,437.6,430.2,412.4,421.6,421.7,418.5,410.2],"失業人數（有前職）（千人）":[12.8,12.9,13.4,10.6,12,24.8,25.5,20.7,13.4,12.5,14.5,16.3],"失業率（%）":[2.7,2.8,2.9,2.3,2.6,5.4,5.6,4.8,3.1,2.9,3.3,3.8],"就業不足人數（千人）":[7.1,7.2,6.6,5.8,5.3,21.3,16.3,11.1,6.3,5.1,7.3,8.7],"就業不足率（%）":[1.5,1.6,1.4,1.2,1.1,4.6,3.6,2.6,1.4,1.2,1.7,2]}},"金融、保險、地產、專業及商用服務":{"level":0,"m":{"就業人數（千人）":[750.2,762.2,780.5,797.3,839.8,852.6,862.4,830.3,849,849.6,860,878.2],"失業人數（有前職）（千人）":[18.2,21.5,17.5,16.9,18.5,34,34.3,23.1,21,22.5,27.9,30],"失業率（%）":[2.4,2.7,2.2,2.1,2.2,3.8,3.8,2.7,2.4,2.6,3.1,3.3],"就業不足人數（千人）":[4.1,5.4,3.8,4,3.5,14.3,13.4,9.6,5.2,5.5,6.8,11.1],"就業不足率（%）":[0.5,0.7,0.5,0.5,0.4,1.6,1.5,1.1,0.6,0.6,0.8,1.2]}},"公共行政、社會及個人服務":{"level":0,"m":{"就業人數（千人）":[1008.5,1018.1,1032.1,1074.2,1108,1110.6,1102.2,1091.2,1127.7,1149.5,1164.9,1165.2],"失業人數（有前職）（千人）":[17.2,16.2,14.8,12.9,13.2,32.4,27.4,28.4,16.8,15.3,17.4,23.7],"失業率（%）":[1.7,1.6,1.4,1.2,1.2,2.8,2.4,2.5,1.5,1.3,1.5,2],"就業不足人數（千人）":[9.1,9,8.3,7,7.2,25.6,20.5,22,8.1,8.9,11.7,18],"就業不足率（%）":[0.9,0.9,0.8,0.6,0.6,2.2,1.8,2,0.7,0.8,1,1.5]}},"其他行業":{"level":0,"m":{"就業人數（千人）":[25.1,26,21.2,23.6,25.7,23.3,22.9,25.6,23.6,24.6,26.1,23.9],"失業人數（有前職）（千人）":[0.6,0.3,0.4,0.3,0.4,1.1,0.5,1.1,0.7,0.4,0.6,null],"失業率（%）":[2.4,1.3,1.7,1.1,1.7,4.4,2.1,4.1,2.7,1.5,2.1,null],"就業不足人數（千人）":[0.5,null,null,null,null,0.4,null,null,0.3,null,0.3,null],"就業不足率（%）":[1.8,null,null,null,null,1.7,null,null,1.1,null,1,null]}}},"industryNames":["總數","製造業","建造業","進出口貿易及批發","零售、住宿及膳食服務","運輸、倉庫、郵政及速遞、資訊及通訊","金融、保險、地產、專業及商用服務","公共行政、社會及個人服務","其他行業"],"sub":{"總數":{"level":0,"m":{"就業人數（千人）":[3773.8,3787.1,3832.4,3884.6,3871.4,3690.9,3670.2,3613.2,3709.6,3693.6,3672,3653.8],"失業人數（有前職）（千人）":[129.4,133,123.6,112.1,116.3,227.6,200.3,163.1,112.7,113.8,139.2,150.5],"失業率（%）":[3.3,3.4,3.1,2.8,2.9,5.8,5.2,4.3,2.9,3,3.7,4],"就業不足人數（千人）":[53.3,54.7,45.7,43.2,42,129.9,98.9,88.1,41.6,43.9,55.5,74.4],"就業不足率（%）":[1.4,1.4,1.2,1.1,1.1,3.3,2.6,2.3,1.1,1.2,1.5,2]}},"製造業":{"level":0,"m":{"就業人數（千人）":[113.5,117.8,111.7,103.8,104.7,104.5,94.3,91.9,89.5,86.5,88.3,83.7],"失業人數（有前職）（千人）":[4,4.3,3,3.7,3.4,6.9,6.5,4.9,3.5,2.9,3.1,2.9],"失業率（%）":[3.4,3.5,2.6,3.4,3.1,6.2,6.5,5.1,3.8,3.2,3.4,3.4],"就業不足人數（千人）":[1,0.8,0.7,0.5,0.6,3.1,2.5,2.4,0.6,0.8,0.9,0.9],"就業不足率（%）":[0.9,0.7,0.6,0.5,0.5,2.8,2.4,2.5,0.7,0.9,1,1]}},"建造業":{"level":0,"m":{"就業人數（千人）":[316.7,328.4,342.8,352.3,338.6,310.7,325.8,331.6,349,351.6,338.1,325.7],"失業人數（有前職）（千人）":[13.1,13.9,15.8,17.1,18.3,36,28.8,23.5,14.6,15.5,23.5,20],"失業率（%）":[4,4.1,4.4,4.6,5.1,10.4,8.1,6.6,4,4.2,6.5,5.8],"就業不足人數（千人）":[21.1,21.4,18.5,17.7,17.6,27.1,21.8,19.7,13.6,14.6,17.1,19.4],"就業不足率（%）":[6.4,6.2,5.2,4.8,4.9,7.8,6.1,5.6,3.7,4,4.7,5.6]}},"地基及上蓋工程":{"level":1,"m":{"就業人數（千人）":[244.3,255.1,263.4,269.9,264.5,239.8,255,260,271.5,278.8,269.6,265.5],"失業人數（有前職）（千人）":[8.9,9.5,10.9,12.7,13.5,24.1,19.7,14.8,9.9,11.1,17.8,14.9],"失業率（%）":[3.5,3.6,4,4.5,4.9,9.1,7.2,5.4,3.5,3.8,6.2,5.3],"就業不足人數（千人）":[14.3,14.3,12.2,11.2,12.1,15.1,12.9,11.7,8.9,9.1,12,13.3],"就業不足率（%）":[5.6,5.4,4.5,4,4.4,5.7,4.7,4.3,3.2,3.1,4.2,4.7]}},"樓宇裝修、修葺及保養":{"level":1,"m":{"就業人數（千人）":[72.4,73.3,79.4,82.4,74.1,70.9,70.9,71.6,77.5,72.8,68.5,60.2],"失業人數（有前職）（千人）":[4.2,4.4,4.9,4.4,4.7,11.9,9.1,8.7,4.7,4.4,5.7,5.2],"失業率（%）":[5.5,5.7,5.8,5.1,6,14.3,11.4,10.8,5.7,5.7,7.7,7.9],"就業不足人數（千人）":[6.8,7.1,6.3,6.5,5.4,12,8.9,8,4.7,5.4,5.1,6.1],"就業不足率（%）":[8.9,9.1,7.4,7.5,6.9,14.6,11.1,10,5.7,7.1,6.9,9.4]}},"進出口貿易及批發":{"level":0,"m":{"就業人數（千人）":[480.2,465.4,450.6,447.3,391.3,331.3,316.4,318.9,312.1,296.5,282.6,283.8],"失業人數（有前職）（千人）":[13.1,13.7,13.1,10.6,9.4,16.7,16,10.9,9,9.4,9.2,8.5],"失業率（%）":[2.7,2.9,2.8,2.3,2.4,4.8,4.8,3.3,2.8,3.1,3.2,2.9],"就業不足人數（千人）":[1.6,2,1.1,1.2,0.9,6.1,4.2,3.4,1.5,1.5,1.5,2.4],"就業不足率（%）":[0.3,0.4,0.2,0.3,0.2,1.8,1.3,1,0.5,0.5,0.5,0.8]}},"進出口貿易":{"level":1,"m":{"就業人數（千人）":[436.6,421.4,411.3,409.9,360.6,310.7,298.9,298.9,294.6,282.8,269.5,271.2],"失業人數（有前職）（千人）":[11.5,12.4,11.8,9.5,8.9,15.9,15,10.1,8.4,9,8.8,8.3],"失業率（%）":[2.6,2.9,2.8,2.3,2.4,4.9,4.8,3.3,2.8,3.1,3.2,3],"就業不足人數（千人）":[1.3,1.6,0.9,1.1,0.8,5.5,4,2.9,1.4,1.3,1.3,2.2],"就業不足率（%）":[0.3,0.4,0.2,0.3,0.2,1.7,1.3,0.9,0.5,0.5,0.5,0.8]}},"批發":{"level":1,"m":{"就業人數（千人）":[43.6,44.1,39.3,37.4,30.7,20.6,17.5,20,17.5,13.7,13.1,12.6],"失業人數（有前職）（千人）":[1.6,1.3,1.2,1.1,0.6,0.8,1,0.8,0.5,0.4,0.4,null],"失業率（%）":[3.4,2.8,3.1,2.8,1.8,3.7,5.2,3.9,3,3.1,3,null],"就業不足人數（千人）":[0.4,0.4,null,null,null,0.5,null,0.6,null,null,null,null],"就業不足率（%）":[0.8,0.8,null,null,null,2.6,null,2.9,null,null,null,null]}},"零售、住宿及膳食服務":{"level":0,"m":{"就業人數（千人）":[625.1,619.5,638.9,632.9,611.6,520.3,516.1,511.2,537.1,513.7,493.6,483.2],"失業人數（有前職）（千人）":[31,34,30.3,25.8,27.6,56.1,44.7,37.1,21.8,22.7,27.8,27.5],"失業率（%）":[4.7,5.2,4.5,3.9,4.3,9.7,8,6.8,3.9,4.2,5.3,5.4],"就業不足人數（千人）":[8.9,8.7,6.5,6.9,6.7,32,20.2,19.7,6.1,7.4,10,13.6],"就業不足率（%）":[1.4,1.3,1,1,1,5.6,3.6,3.6,1.1,1.4,1.9,2.7]}},"零售":{"level":1,"m":{"就業人數（千人）":[340.2,333.2,344,335.2,316.8,277.5,268.6,260.6,268.1,251.5,236.1,223.6],"失業人數（有前職）（千人）":[16.6,19.2,16.5,13.2,13.7,22,20,16.8,9.7,10.2,12,11.2],"失業率（%）":[4.6,5.5,4.6,3.8,4.2,7.4,6.9,6.1,3.5,3.9,4.8,4.8],"就業不足人數（千人）":[3.9,4,3.3,2.7,2.8,11.3,8.4,7,2.8,3.3,4.4,5.4],"就業不足率（%）":[1.1,1.1,0.9,0.8,0.9,3.8,2.9,2.5,1,1.2,1.8,2.3]}},"住宿及膳食服務":{"level":1,"m":{"就業人數（千人）":[284.9,286.3,294.9,297.7,294.9,242.8,247.5,250.6,269,262.1,257.6,259.6],"失業人數（有前職）（千人）":[14.5,14.7,13.8,12.6,13.9,34.1,24.7,20.3,12.2,12.6,15.8,16.3],"失業率（%）":[4.8,4.9,4.5,4.1,4.5,12.3,9.1,7.5,4.3,4.6,5.8,5.9],"就業不足人數（千人）":[5,4.6,3.1,4.2,3.8,20.7,11.8,12.7,3.2,4.1,5.6,8.3],"就業不足率（%）":[1.7,1.5,1,1.4,1.2,7.5,4.3,4.7,1.2,1.5,2,3]}},"住宿服務":{"level":2,"m":{"就業人數（千人）":[46.1,45.8,45.9,48.4,49.9,37.8,38.2,37.1,41,41.3,41.6,41.2],"失業人數（有前職）（千人）":[2,2.2,2,1.2,1.3,3.2,2.9,1.9,1.2,1.4,1.7,1.3],"失業率（%）":[4.1,4.6,4.1,2.4,2.5,7.9,7,4.9,2.9,3.2,3.9,3],"就業不足人數（千人）":[0.4,null,0.5,0.5,0.4,2.5,1.2,0.9,0.3,null,0.5,0.7],"就業不足率（%）":[0.8,null,1,1,0.8,6.1,2.8,2.3,0.7,null,1.1,1.6]}},"餐飲服務":{"level":2,"m":{"就業人數（千人）":[238.8,240.5,249.1,249.4,244.9,205,209.4,213.6,228,220.8,216,218.4],"失業人數（有前職）（千人）":[12.5,12.5,11.8,11.5,12.6,30.9,21.9,18.4,10.9,11.2,14.1,15],"失業率（%）":[5,5,4.5,4.4,4.9,13.1,9.5,7.9,4.6,4.8,6.1,6.4],"就業不足人數（千人）":[4.6,4.4,2.7,3.7,3.4,18.2,10.6,11.8,2.9,4,5.1,7.6],"就業不足率（%）":[1.8,1.7,1,1.4,1.3,7.7,4.6,5.1,1.2,1.7,2.2,3.2]}},"運輸、倉庫、郵政及速遞、資訊及通訊":{"level":0,"m":{"就業人數（千人）":[454.6,449.8,454.6,453.3,451.8,437.6,430.2,412.4,421.6,421.7,418.5,410.2],"失業人數（有前職）（千人）":[12.8,12.9,13.4,10.6,12,24.8,25.5,20.7,13.4,12.5,14.5,16.3],"失業率（%）":[2.7,2.8,2.9,2.3,2.6,5.4,5.6,4.8,3.1,2.9,3.3,3.8],"就業不足人數（千人）":[7.1,7.2,6.6,5.8,5.3,21.3,16.3,11.1,6.3,5.1,7.3,8.7],"就業不足率（%）":[1.5,1.6,1.4,1.2,1.1,4.6,3.6,2.6,1.4,1.2,1.7,2]}},"運輸及倉庫":{"level":1,"m":{"就業人數（千人）":[303.6,295.6,300.2,299.7,297.8,279.7,274.5,261.2,266.8,268.2,262.5,257.8],"失業人數（有前職）（千人）":[8.6,8.4,8.7,6.8,6.9,16.6,17.6,14.7,7.9,7.4,8,9.3],"失業率（%）":[2.8,2.8,2.8,2.2,2.3,5.6,6,5.3,2.9,2.7,3,3.5],"就業不足人數（千人）":[6.1,6.2,5.9,5.2,4.4,18.6,13.8,8.9,5.1,4.1,5.8,6.6],"就業不足率（%）":[2,2,1.9,1.7,1.4,6.3,4.7,3.2,1.9,1.5,2.2,2.5]}},"運輸":{"level":2,"m":{"就業人數（千人）":[222.6,217.3,220.7,219,219.7,204.3,197.2,188.1,195,193.3,189,188.5],"失業人數（有前職）（千人）":[5.9,5.5,5.6,4.6,4.6,11.3,11.7,9.8,5.1,4.3,5.3,6.4],"失業率（%）":[2.6,2.4,2.5,2.1,2,5.2,5.6,5,2.5,2.2,2.7,3.3],"就業不足人數（千人）":[5.1,5.1,4.5,4.3,3.7,15.7,12.2,7.9,4.4,3.5,4.9,5.7],"就業不足率（%）":[2.2,2.3,2,1.9,1.6,7.3,5.8,4,2.2,1.7,2.5,2.9]}},"倉庫及運輸輔助":{"level":2,"m":{"就業人數（千人）":[81,78.3,79.5,80.7,78,75.4,77.3,73.1,71.8,74.9,73.5,69.3],"失業人數（有前職）（千人）":[2.7,3,3.1,2.2,2.4,5.3,5.9,4.9,2.8,3.1,2.7,2.9],"失業率（%）":[3.2,3.7,3.8,2.7,3,6.6,7.1,6.3,3.8,4,3.6,4],"就業不足人數（千人）":[1,1.1,1.4,1,0.7,2.9,1.6,0.9,0.7,0.6,0.9,0.9],"就業不足率（%）":[1.2,1.4,1.6,1.2,0.9,3.6,2,1.2,1,0.8,1.2,1.2]}},"郵政及速遞":{"level":1,"m":{"就業人數（千人）":[19.9,19,19.2,18.4,18.9,20.7,22.9,22.4,22.6,22.7,25.2,26.3],"失業人數（有前職）（千人）":[0.6,0.7,0.6,0.5,0.5,0.9,1.4,0.6,0.5,0.6,0.8,1.2],"失業率（%）":[2.9,3.7,3,2.6,2.4,4.1,5.6,2.6,2.3,2.5,3,4.2],"就業不足人數（千人）":[null,null,null,null,0.4,0.9,1.1,0.9,0.6,0.3,0.6,0.8],"就業不足率（%）":[null,null,null,null,1.8,4,4.5,3.8,2.4,1.4,2.2,2.9]}},"資訊及通訊":{"level":1,"m":{"就業人數（千人）":[131.1,135.1,135.2,135.2,135.1,137.1,132.8,128.8,132.1,130.9,130.8,126.1],"失業人數（有前職）（千人）":[3.5,3.8,4,3.2,4.6,7.3,6.6,5.4,4.9,4.5,5.7,5.9],"失業率（%）":[2.6,2.7,2.9,2.3,3.3,5.1,4.7,4,3.6,3.3,4.2,4.4],"就業不足人數（千人）":[0.7,0.8,0.5,0.5,0.6,1.8,1.4,1.4,0.6,0.7,0.9,1.3],"就業不足率（%）":[0.6,0.6,0.4,0.4,0.4,1.2,1,1,0.4,0.5,0.7,1]}},"金融、保險、地產、專業及商用服務":{"level":0,"m":{"就業人數（千人）":[750.2,762.2,780.5,797.3,839.8,852.6,862.4,830.3,849,849.6,860,878.2],"失業人數（有前職）（千人）":[18.2,21.5,17.5,16.9,18.5,34,34.3,23.1,21,22.5,27.9,30],"失業率（%）":[2.4,2.7,2.2,2.1,2.2,3.8,3.8,2.7,2.4,2.6,3.1,3.3],"就業不足人數（千人）":[4.1,5.4,3.8,4,3.5,14.3,13.4,9.6,5.2,5.5,6.8,11.1],"就業不足率（%）":[0.5,0.7,0.5,0.5,0.4,1.6,1.5,1.1,0.6,0.6,0.8,1.2]}},"金融及保險":{"level":1,"m":{"就業人數（千人）":[241,245.9,258.2,268.4,282.5,287.4,287.8,267.4,267.3,261,267,270.2],"失業人數（有前職）（千人）":[4.4,5.4,4.6,4.4,5.4,8.1,8.8,6.4,5.6,5.8,7,7.6],"失業率（%）":[1.8,2.1,1.7,1.6,1.9,2.7,3,2.4,2.1,2.2,2.6,2.8],"就業不足人數（千人）":[0.4,0.4,0.3,null,0.3,3.2,2.5,1.8,1,0.9,0.6,1.2],"就業不足率（%）":[0.2,0.2,0.1,null,0.1,1.1,0.8,0.7,0.4,0.4,0.2,0.4]}},"金融":{"level":2,"m":{"就業人數（千人）":[184.5,184.9,190.2,200.1,209.5,217.9,217.8,203.5,203.2,196.1,199.6,204.4],"失業人數（有前職）（千人）":[3,3.9,3.8,3.5,4,6.1,6.9,4.6,3.9,4.8,5.7,5.5],"失業率（%）":[1.6,2.1,2,1.7,1.9,2.7,3.1,2.2,1.9,2.4,2.8,2.6],"就業不足人數（千人）":[null,null,null,null,null,1,0.6,null,null,0.3,null,0.7],"就業不足率（%）":[null,null,null,null,null,0.5,0.3,null,null,0.2,null,0.3]}},"保險":{"level":2,"m":{"就業人數（千人）":[56.4,61.1,68.1,68.3,72.9,69.5,69.9,63.9,64.1,64.8,67.4,65.8],"失業人數（有前職）（千人）":[1.4,1.5,0.7,1,1.3,1.9,2,1.9,1.7,1,1.4,2.2],"失業率（%）":[2.4,2.4,1.1,1.4,1.8,2.7,2.7,2.8,2.6,1.6,2,3.2],"就業不足人數（千人）":[null,null,null,null,null,2.2,1.9,1.6,0.8,0.6,0.3,0.6],"就業不足率（%）":[null,null,null,null,null,3.1,2.7,2.5,1.3,1,0.5,0.8]}},"地產、專業及商用服務":{"level":1,"m":{"就業人數（千人）":[509.3,516.3,522.3,528.9,557.3,565.2,574.6,562.9,581.6,588.6,593,608],"失業人數（有前職）（千人）":[13.8,16.1,12.9,12.4,13.1,25.9,25.4,16.7,15.4,16.6,20.9,22.3],"失業率（%）":[2.6,3,2.4,2.3,2.3,4.4,4.2,2.9,2.6,2.8,3.4,3.5],"就業不足人數（千人）":[3.6,5,3.5,3.8,3.3,11,10.9,7.7,4.2,4.6,6.2,9.9],"就業不足率（%）":[0.7,0.9,0.7,0.7,0.6,1.9,1.8,1.3,0.7,0.8,1,1.6]}},"地產":{"level":2,"m":{"就業人數（千人）":[154.9,150.9,158,160.4,163,158.4,164.8,165.2,164.7,167.7,173.3,175.7],"失業人數（有前職）（千人）":[3.6,3.9,3.6,3.4,3.1,5.5,5,4.4,4,3.3,4.5,5.9],"失業率（%）":[2.3,2.5,2.2,2.1,1.8,3.3,3,2.6,2.4,1.9,2.5,3.2],"就業不足人數（千人）":[0.6,0.6,0.5,0.6,0.5,1.5,1.5,1,0.5,0.5,0.8,1.9],"就業不足率（%）":[0.4,0.4,0.3,0.4,0.3,0.9,0.9,0.6,0.3,0.3,0.4,1]}},"專業及商用服務":{"level":2,"m":{"就業人數（千人）":[354.4,365.4,364.3,368.5,394.3,406.8,409.8,397.6,416.9,420.9,419.7,432.3],"失業人數（有前職）（千人）":[10.2,12.2,9.3,9.1,10.1,20.5,20.4,12.3,11.4,13.3,16.3,16.4],"失業率（%）":[2.8,3.2,2.5,2.4,2.5,4.8,4.7,3,2.7,3.1,3.7,3.7],"就業不足人數（千人）":[3,4.4,3,3.2,2.7,9.6,9.4,6.7,3.7,4.1,5.5,8],"就業不足率（%）":[0.8,1.2,0.8,0.9,0.7,2.2,2.2,1.6,0.9,0.9,1.3,1.8]}},"專業及商用服務（不包括清潔）":{"level":3,"m":{"就業人數（千人）":[284.9,292.5,294.8,299.3,328.3,337.6,339,325.9,344.8,349.4,351.2,360.2],"失業人數（有前職）（千人）":[8.4,10.3,7.5,7.6,8.7,18.3,18.1,11,10.1,11.5,14.6,15],"失業率（%）":[2.9,3.4,2.5,2.5,2.6,5.2,5.1,3.3,2.8,3.2,4,4],"就業不足人數（千人）":[2,3,2.2,2.4,2.1,7.6,7.7,5.8,3.1,3.2,4,6.1],"就業不足率（%）":[0.7,1,0.7,0.8,0.6,2.1,2.2,1.7,0.9,0.9,1.1,1.6]}},"清潔及同類活動":{"level":3,"m":{"就業人數（千人）":[69.5,73,69.4,69.3,66.1,69.2,70.8,71.8,72.1,71.5,68.5,72.1],"失業人數（有前職）（千人）":[1.8,1.9,1.9,1.4,1.4,2.1,2.3,1.3,1.3,1.8,1.8,1.5],"失業率（%）":[2.6,2.5,2.6,2,2.1,3,3.1,1.7,1.8,2.5,2.5,2],"就業不足人數（千人）":[1,1.4,0.9,0.8,0.7,1.9,1.7,0.9,0.6,0.8,1.5,1.9],"就業不足率（%）":[1.5,1.9,1.2,1.2,1,2.7,2.4,1.2,0.9,1.1,2.1,2.6]}},"公共行政、社會及個人服務":{"level":0,"m":{"就業人數（千人）":[1008.5,1018.1,1032.1,1074.2,1108,1110.6,1102.2,1091.2,1127.7,1149.5,1164.9,1165.2],"失業人數（有前職）（千人）":[17.2,16.2,14.8,12.9,13.2,32.4,27.4,28.4,16.8,15.3,17.4,23.7],"失業率（%）":[1.7,1.6,1.4,1.2,1.2,2.8,2.4,2.5,1.5,1.3,1.5,2],"就業不足人數（千人）":[9.1,9,8.3,7,7.2,25.6,20.5,22,8.1,8.9,11.7,18],"就業不足率（%）":[0.9,0.9,0.8,0.6,0.6,2.2,1.8,2,0.7,0.8,1,1.5]}},"公共行政":{"level":1,"m":{"就業人數（千人）":[111.2,114.4,114.9,116.9,120.7,127.2,135.1,133.2,128.9,134.3,131.7,127.8],"失業人數（有前職）（千人）":[0.6,0.4,0.4,0.4,0.7,1.2,1.5,0.7,1.1,1,1,1.6],"失業率（%）":[0.5,0.4,0.4,0.4,0.6,1,1.1,0.5,0.8,0.8,0.7,1.2],"就業不足人數（千人）":[null,null,null,null,null,0.3,null,0.3,null,null,null,0.6],"就業不足率（%）":[null,null,null,null,null,0.2,null,0.2,null,null,null,0.4]}},"教育":{"level":1,"m":{"就業人數（千人）":[217,214.2,216.6,227.9,233.4,226.5,221.2,224.5,239.2,235.5,239.3,231.9],"失業人數（有前職）（千人）":[4.4,4.6,4,3.7,3.8,9.6,8.1,6.8,3.8,4.5,5.5,7.3],"失業率（%）":[2,2.1,1.8,1.6,1.6,4.1,3.5,2.9,1.6,1.9,2.2,3],"就業不足人數（千人）":[3.3,3.2,2.9,2,2.3,9.5,6.2,5.9,2.7,3.6,4.7,6.5],"就業不足率（%）":[1.5,1.5,1.3,0.9,1,4,2.7,2.6,1.1,1.5,1.9,2.7]}},"醫療及社會工作":{"level":1,"m":{"就業人數（千人）":[192.6,195,203.9,213.5,226.1,238.2,234.5,241.9,245.7,259.2,264.2,273.4],"失業人數（有前職）（千人）":[3.1,2.8,3.3,3.3,3.6,5.9,4.6,5.7,5,4.4,5.3,7.6],"失業率（%）":[1.6,1.4,1.6,1.5,1.6,2.4,1.9,2.3,2,1.7,2,2.7],"就業不足人數（千人）":[0.9,0.8,1,0.6,0.6,2,1.6,1.9,0.6,0.6,1.5,3],"就業不足率（%）":[0.4,0.4,0.5,0.3,0.2,0.8,0.7,0.8,0.3,0.2,0.6,1.1]}},"醫療":{"level":2,"m":{"就業人數（千人）":[121,124.6,129.8,136.9,145.8,158,153.8,159.6,158.3,165.9,170.8,176],"失業人數（有前職）（千人）":[1.4,1.3,1.4,1.6,2.1,3.2,2.4,3.2,2.7,2.3,2.7,2.9],"失業率（%）":[1.2,1,1.1,1.2,1.4,2,1.5,1.9,1.7,1.4,1.5,1.6],"就業不足人數（千人）":[null,null,0.5,null,0.3,1,1,1.2,0.3,null,0.7,1],"就業不足率（%）":[null,null,0.4,null,0.2,0.6,0.6,0.7,0.2,null,0.4,0.5]}},"社會工作":{"level":2,"m":{"就業人數（千人）":[71.7,70.4,74.1,76.6,80.3,80.1,80.7,82.3,87.4,93.3,93.4,97.4],"失業人數（有前職）（千人）":[1.7,1.5,1.9,1.6,1.6,2.7,2.2,2.5,2.3,2,2.7,4.8],"失業率（%）":[2.3,2.1,2.5,2.1,1.9,3.3,2.7,3,2.6,2.1,2.8,4.7],"就業不足人數（千人）":[0.6,0.5,0.5,0.4,0.3,1,0.7,0.7,0.3,0.4,0.8,2],"就業不足率（%）":[0.9,0.7,0.6,0.5,0.4,1.2,0.8,0.8,0.3,0.4,0.9,2]}},"藝術、娛樂及康樂":{"level":1,"m":{"就業人數（千人）":[59.3,58.2,58.1,58.2,59.3,53.1,52.6,51.5,57.7,56,55.5,55.2],"失業人數（有前職）（千人）":[2,2.2,2,1.7,1.4,5.2,4.9,4.1,2,1.5,1.4,1.7],"失業率（%）":[3.2,3.6,3.3,2.8,2.4,8.9,8.5,7.5,3.3,2.7,2.5,3],"就業不足人數（千人）":[1.6,1,1.1,1.6,1.3,3.4,3.4,3.4,1.1,1.2,1.3,1.9],"就業不足率（%）":[2.6,1.7,1.9,2.6,2.1,5.8,5.9,6.2,1.9,2.1,2.2,3.3]}},"其他服務":{"level":1,"m":{"就業人數（千人）":[428.4,436.2,438.5,457.7,468.5,465.7,458.7,440.1,456.2,464.5,474.2,476.9],"失業人數（有前職）（千人）":[7.1,6.2,5,3.8,3.6,10.5,8.3,11.2,4.9,3.9,4.3,5.5],"失業率（%）":[1.6,1.4,1.1,0.8,0.8,2.2,1.8,2.5,1.1,0.8,0.9,1.1],"就業不足人數（千人）":[3.4,3.9,3.3,2.7,3,10.4,9,10.5,3.6,3.4,4.1,6],"就業不足率（%）":[0.8,0.9,0.7,0.6,0.6,2.2,1.9,2.3,0.8,0.7,0.9,1.2]}},"其他行業":{"level":0,"m":{"就業人數（千人）":[25.1,26,21.2,23.6,25.7,23.3,22.9,25.6,23.6,24.6,26.1,23.9],"失業人數（有前職）（千人）":[0.6,0.3,0.4,0.3,0.4,1.1,0.5,1.1,0.7,0.4,0.6,null],"失業率（%）":[2.4,1.3,1.7,1.1,1.7,4.4,2.1,4.1,2.7,1.5,2.1,null],"就業不足人數（千人）":[0.5,null,null,null,null,0.4,null,null,0.3,null,0.3,null],"就業不足率（%）":[1.8,null,null,null,null,1.7,null,null,1.1,null,1,null]}},"首次求職及重新加入勞動人口的失業人士":{"level":0,"m":{"失業人數（有前職）（千人）":[19.3,16.1,15.5,14.3,13.5,19.5,16.5,13.2,12.1,12.6,15.2,21.2],"失業率（%）":[null,null,null,null,null,null,null,null,null,null,null,null]}}},"age":{"總數":{"level":0,"m":{"勞動人口（千人）":[3903.2,3920.1,3956,3996.8,3987.8,3918.5,3870.4,3776.3,3822.3,3807.4,3811.3,3804.2],"勞動人口參與率（%）":[61.1,61.1,61.1,61.3,60.7,59.7,59.4,58.2,57.3,57,57,56.5],"失業人數（千人）":[129.4,133,123.6,112.1,116.3,227.6,200.3,163.1,112.7,113.8,139.2,150.5],"失業率（%）":[3.3,3.4,3.1,2.8,2.9,5.8,5.2,4.3,2.9,3,3.7,4],"就業不足人數（千人）":[53.3,54.7,45.7,43.2,42,129.9,98.9,88.1,41.6,43.9,55.5,74.4],"就業不足率（%）":[1.4,1.4,1.2,1.1,1.1,3.3,2.6,2.3,1.1,1.2,1.5,2]}},"15-19歲":{"level":0,"m":{"勞動人口（千人）":[44.2,42.8,33.4,32.7,32.2,19.6,19,19.6,21.7,20,18.4,18.5],"勞動人口參與率（%）":[12.3,12.6,10.7,11.1,11.5,7.3,7.2,7.3,7.5,7,6.7,6.3],"失業人數（千人）":[6.3,5.9,3.7,3.4,3.2,3.7,2.9,3.1,2.1,2.1,2.1,2.5],"失業率（%）":[14.3,13.8,11.1,10.3,10.1,19,15.6,15.7,9.6,10.5,11.3,13.7],"就業不足人數（千人）":[1.3,1,0.6,0.3,0.3,1,0.7,0.5,0.4,0.4,0.4,0.7],"就業不足率（%）":[2.8,2.3,1.8,1,0.9,5.2,3.6,2.4,1.6,1.9,2.2,3.9]}},"20-24歲":{"level":0,"m":{"勞動人口（千人）":[281,275.7,264.4,254,237.6,208.6,186,162.2,164.2,155.1,145.3,132.3],"勞動人口參與率（%）":[62.8,62.2,60.5,60.3,59.9,57.2,57.4,53.8,51.8,50.5,48.6,46.6],"失業人數（千人）":[27.8,25.2,21.8,21.7,19.8,31.8,23.3,17,14.5,14.4,16.3,18.3],"失業率（%）":[9.9,9.1,8.2,8.6,8.3,15.2,12.5,10.5,8.8,9.3,11.2,13.8]}},"15-24歲":{"level":0,"m":{"勞動人口（千人）":[325.3,318.5,297.8,286.7,269.7,228.2,205,181.9,185.9,175.1,163.7,150.8],"勞動人口參與率（%）":[40.2,40.7,39.8,40,39.8,36,34.9,31.9,30.6,29.5,28.4,26.1],"失業人數（千人）":[34.1,31.1,25.5,25.1,23,35.5,26.3,20.1,16.6,16.6,18.3,20.9],"失業率（%）":[10.5,9.8,8.6,8.7,8.5,15.6,12.8,11,8.9,9.5,11.2,13.8]}},"25-29歲":{"level":0,"m":{"勞動人口（千人）":[456.7,453.7,449.6,444.8,435.9,425.8,409.5,381.3,372.1,350.3,337.4,322.1],"勞動人口參與率（%）":[89.2,89.2,89.3,89.6,89.2,89,89.8,87.9,86.5,85.8,86.4,86],"失業人數（千人）":[15.6,18.1,18.8,16.5,16.3,30.5,25.2,21.9,16.7,15.9,17.5,21.1],"失業率（%）":[3.4,4,4.2,3.7,3.7,7.2,6.1,5.7,4.5,4.5,5.2,6.5]}},"30-34歲":{"level":0,"m":{"勞動人口（千人）":[503.7,498.7,496.3,489.2,481.7,474.7,459.3,444,441.8,444,441.7,434.8],"勞動人口參與率（%）":[87.3,86.7,87.6,88,86.9,87.2,87.5,87,86.6,87.7,88.3,88.4],"失業人數（千人）":[10.6,11.9,11.4,10.3,12.4,21.8,20,15.6,11.3,10.9,13.6,14.6],"失業率（%）":[2.1,2.4,2.3,2.1,2.6,4.6,4.3,3.5,2.6,2.5,3.1,3.4]}},"35-39歲":{"level":0,"m":{"勞動人口（千人）":[468.3,477.7,493.5,507.6,516.7,507,493.7,467.1,476.9,479,484.8,482],"勞動人口參與率（%）":[84.1,84,84.7,84.7,85.1,84.2,84.4,83.6,84.8,85.3,86.4,86.4],"失業人數（千人）":[9.7,10.5,10.2,8.9,8.7,19.8,17.7,14.5,9.5,9.8,12.8,15.2],"失業率（%）":[2.1,2.2,2.1,1.8,1.7,3.9,3.6,3.1,2,2.1,2.6,3.1]}},"40-44歲":{"level":0,"m":{"勞動人口（千人）":[478.5,469.5,477.1,476.5,473.9,476.2,484.2,480.4,496.7,498.9,511.3,514.6],"勞動人口參與率（%）":[83,82.8,83.6,83.9,83.1,82.5,82.9,82.5,83.1,83.2,84.7,84.9],"失業人數（千人）":[13,11.8,10.8,9.5,9.8,19.3,19.4,14.5,10.9,11.6,12.9,12.6],"失業率（%）":[2.7,2.5,2.3,2,2.1,4.1,4,3,2.2,2.3,2.5,2.5]}},"45-49歲":{"level":0,"m":{"勞動人口（千人）":[468,463.2,469.2,476.2,478,477.3,471.9,457.9,459.2,458.8,470.4,488.4],"勞動人口參與率（%）":[82.4,82.1,81.9,81.8,80.9,81.1,81.3,81.2,81.4,82.2,82.8,83.3],"失業人數（千人）":[13.4,14.5,12.7,11.5,11.6,25.2,21.9,18.2,11.5,11.4,13.8,16.4],"失業率（%）":[2.9,3.1,2.7,2.4,2.4,5.3,4.6,4,2.5,2.5,2.9,3.4]}},"50-54歲":{"level":0,"m":{"勞動人口（千人）":[504.5,499.8,484.8,472.4,457.6,446.4,446.5,451.7,453.9,456.7,459.5,461.7],"勞動人口參與率（%）":[77.3,78.1,77.9,79,78,77.9,78.1,78.7,77.7,77.8,78.9,79.2],"失業人數（千人）":[14.2,15.4,12.7,12.1,12.4,27,22.8,19.2,12.8,13.4,16.7,15.9],"失業率（%）":[2.8,3.1,2.6,2.6,2.7,6,5.1,4.3,2.8,2.9,3.6,3.5]}},"55-59歲":{"level":0,"m":{"勞動人口（千人）":[399.7,409,423.8,437,440.5,436.1,433.5,412.5,406.2,400,396.8,403.4],"勞動人口參與率（%）":[65.8,66,67.5,67.9,67.9,68,69.1,68.6,69.1,70.1,70.4,71.2],"失業人數（千人）":[11.3,12.4,13.4,10.2,11.9,25.7,25.7,19.5,11.5,11.3,17.1,16.6],"失業率（%）":[2.8,3,3.2,2.3,2.7,5.9,5.9,4.7,2.8,2.8,4.3,4.1]}},"60-64歲":{"level":0,"m":{"勞動人口（千人）":[199.3,220.8,237.7,263,275.1,284.8,292.8,303.8,314.8,317.4,313.5,307.7],"勞動人口參與率（%）":[42.3,44.9,45.5,47.2,47.3,47.4,48,48.7,49,49.5,49.9,50],"失業人數（千人）":[5.8,5.2,5.8,5.8,7.8,17,15.7,14.4,8.3,8,10.8,11.5],"失業率（%）":[2.9,2.4,2.5,2.2,2.8,6,5.4,4.7,2.6,2.5,3.4,3.7]}},"≥60歲":{"level":0,"m":{"勞動人口（千人）":[298.5,330.1,363.9,406.4,433.7,446.7,466.8,499.5,529.5,544.6,545.6,546.4],"勞動人口參與率（%）":[19.6,20.7,21.7,23,23.5,23.2,23.3,23.9,23.8,23.7,23.3,22.9],"失業人數（千人）":[7.5,7.3,8.2,7.9,10.1,22.8,21.5,19.6,11.9,12.9,16.5,17.1],"失業率（%）":[2.5,2.2,2.3,1.9,2.3,5.1,4.6,3.9,2.2,2.4,3,3.1],"就業不足人數（千人）":[4.9,5.1,5,5.2,5.1,17.3,13,13.7,6.3,6.9,9.4,14],"就業不足率（%）":[1.6,1.5,1.4,1.3,1.2,3.9,2.8,2.7,1.2,1.3,1.7,2.6]}},"≥65歲":{"level":0,"m":{"勞動人口（千人）":[99.2,109.2,126.2,143.4,158.6,161.9,174,195.7,214.7,227.2,232.1,238.6],"勞動人口參與率（%）":[9.4,9.9,10.9,11.9,12.5,12.3,12.5,13.3,13.6,13.7,13.5,13.5],"失業人數（千人）":[1.8,2.1,2.4,2.1,2.4,5.8,5.8,5.2,3.6,4.9,5.7,5.7],"失業率（%）":[1.8,1.9,1.9,1.4,1.5,3.6,3.3,2.7,1.7,2.2,2.4,2.4]}},"20-29歲":{"level":0,"m":{"就業不足人數（千人）":[9.1,10.9,10.2,9.5,8.1,22.6,16.3,12.6,6.6,6.8,8,12.6],"就業不足率（%）":[1.2,1.5,1.4,1.4,1.2,3.6,2.7,2.3,1.2,1.3,1.7,2.8]}},"30-39歲":{"level":0,"m":{"就業不足人數（千人）":[7.8,8,7.1,7.1,5.9,25.2,18.9,16.5,6.8,7.7,9.7,14.1],"就業不足率（%）":[0.8,0.8,0.7,0.7,0.6,2.6,2,1.8,0.7,0.8,1.1,1.5]}},"40-49歲":{"level":0,"m":{"就業不足人數（千人）":[11.8,11.8,9.7,8.3,9.5,29.1,21.2,19,9.9,9.3,12,13.1],"就業不足率（%）":[1.2,1.3,1,0.9,1,3.1,2.2,2,1,1,1.2,1.3]}},"50-59歲":{"level":0,"m":{"就業不足人數（千人）":[18.5,17.9,13.1,12.8,13.1,34.6,28.8,25.9,11.7,12.8,16,19.8],"就業不足率（%）":[2,2,1.4,1.4,1.5,3.9,3.3,3,1.4,1.5,1.9,2.3]}}},"income":{"總數":[14500,15000,15500,16600,17100,17800,18000,19000,20000,20000,20400,21000],"製造業":[15000,15000,15600,17000,18000,18000,18000,19000,19800,20000,21500,19900],"建造業":[15000,17000,18000,19000,19300,20000,20000,20000,21000,22000,23000,23400],"進出口貿易及批發":[17000,18200,20000,20000,20000,20000,20000,21000,23000,24000,24700,25000],"零售、住宿及膳食服務":[11400,12000,13000,13500,14000,13500,14200,15000,15800,16000,16500,17000],"運輸、倉庫、郵政及速遞、資訊及通訊":[15000,16000,17000,18000,18500,18000,19000,20000,20000,21000,22000,23000],"金融、保險、地產、專業及商用服務":[17000,18000,19500,20000,20000,20000,20500,21000,23500,25000,25000,25000],"公共行政、社會及個人服務":[12000,12000,13000,14000,14700,15000,15500,16000,17300,18000,18000,18000],"金融及保險":[25000,26300,30000,30000,30000,30000,31000,35000,35000,38100,40000,40000],"地產、專業及商用服務":[14000,15000,15200,16000,17000,18000,18000,18000,20000,20000,20800,21000],"零售":[11800,12000,13000,13600,14000,13500,14000,15000,15000,15200,16000,16000],"住宿及膳食服務":[11000,12000,13000,13400,14000,13500,14500,15000,16000,16700,17100,17700],"其他行業":[18000,18000,20000,20500,21000,22000,23000,22000,22000,24000,25000,27000]},"overallNotes":["註：2026年8–10月為三個月移動平均（未經季節性調整），經季節性調整失業率為3.8%。","註：包括外籍家庭傭工。"],"overallSource":"來源：https://www.censtatd.gov.hk/api/get.php?id=210-06101&lang=en&full_series=1","industryNotes":["註：失業人數按「上一份工作」的行業分類，不包括首次求職及重新加入勞動人口的失業人士。","註：統計處沒有直接公布「按行業劃分的勞動人口」；勞動人口約等於就業人數加該行業有前職的失業人數，此工作表未作推算。","註：空白表示統計處因抽樣誤差較大而不公布（[*7]）。"],"industrySource":"來源：就業 https://www.censtatd.gov.hk/api/get.php?id=210-06305&lang=en&full_series=1；失業 https://www.censtatd.gov.hk/api/get.php?id=210-06405&lang=en&full_series=1；就業不足 https://www.censtatd.gov.hk/api/get.php?id=210-06503&lang=en&full_series=1","subNames":["總數","製造業","建造業","地基及上蓋工程","樓宇裝修、修葺及保養","進出口貿易及批發","進出口貿易","批發","零售、住宿及膳食服務","零售","住宿及膳食服務","住宿服務","餐飲服務","運輸、倉庫、郵政及速遞、資訊及通訊","運輸及倉庫","運輸","倉庫及運輸輔助","郵政及速遞","資訊及通訊","金融、保險、地產、專業及商用服務","金融及保險","金融","保險","地產、專業及商用服務","地產","專業及商用服務","專業及商用服務（不包括清潔）","清潔及同類活動","公共行政、社會及個人服務","公共行政","教育","醫療及社會工作","醫療","社會工作","藝術、娛樂及康樂","其他服務","其他行業","首次求職及重新加入勞動人口的失業人士"],"subNotes":["註：空白表示統計處因抽樣誤差較大而不公布。","註：年度估計少於1,000人、季度估計少於3,000人的數字，抽樣誤差較大，須小心詮釋。"],"ageNames":["總數","15-19歲","20-24歲","15-24歲","25-29歲","30-34歲","35-39歲","40-44歲","45-49歲","50-54歲","55-59歲","60-64歲","≥60歲","≥65歲","20-29歲","30-39歲","40-49歲","50-59歲"],"ageNotes":["註：就業不足只按較粗的年齡組別公布（15–19、20–29……≥60）。"],"ageSource":"來源：勞動人口 https://www.censtatd.gov.hk/api/get.php?id=210-06201&lang=en&full_series=1；失業 https://www.censtatd.gov.hk/api/get.php?id=210-06401&lang=en&full_series=1；就業不足 https://www.censtatd.gov.hk/api/get.php?id=210-06501&lang=en&full_series=1","incomeNotes":["註：綜合住戶統計調查數字，包括所有就業人士（全職及兼職）；不是工資及薪金總額按年統計調查（AEHS）的工資中位數。"],"incomePeriods":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026年7–9月"],"incomeNames":["總數","製造業","建造業","進出口貿易及批發","零售、住宿及膳食服務","運輸、倉庫、郵政及速遞、資訊及通訊","金融、保險、地產、專業及商用服務","公共行政、社會及個人服務","金融及保險","地產、專業及商用服務","零售","住宿及膳食服務","其他行業"],"incomeSource":"來源：https://www.censtatd.gov.hk/api/get.php?id=210-06316&lang=en&full_series=1","readme":["香港勞動市場10年分析（初稿／DRAFT）— 說明及來源","","整理日期：2026年11月28日（香港時間）","時期：2015–2025年全年數字；最新為2026年8–10月（三個月移動平均）。教資會數字按學年（2015/16–2024/25）。","所有數字來自政府統計處、教資會、入境處、勞工處、發展局、勞福局及立法會文件；沒有自行估算，計算值（百分比、合計）已在註明。","AI影響：香港沒有官方的「AI導致失業」統計。本檔用職業結構（例如文書支援人員）作代理指標，並引用勞福局報告的AI影響評分及推算；代理指標不能證明因果。"]};</script>
+<script>(function(){
+'use strict';
+var L=window.__LABOUR__;
+var NS='http://www.w3.org/2000/svg';
+var PAL=['#2563eb','#16a34a','#f59e0b','#8b5cf6','#dc2626','#0891b2','#db2777','#65a30d','#9a3412','#475569','#0ea5e9','#a16207'];
+var DASH=['','7 4','2 3'];
+var CON='#c2410c';
+function fmtN(v,d){return (v===null||v===undefined)?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:d===undefined?1:d,minimumFractionDigits:0});}
+function svgEl(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs){if(attrs[k]!==null&&attrs[k]!==undefined)e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function isPartial(c){return /月/.test(String(c));}
+function axisLabel(c){var s=String(c);return /^\d{4}$/.test(s)?s:s.slice(0,4)+'*';}
+function niceTicks(lo,hi,zero){
+  if(hi<=lo){hi=lo+1;}
+  var raw=(hi-lo)/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),step=mag;
+  var m=[1,2,2.5,5,10];for(var i=0;i<m.length;i++){step=m[i]*mag;if(step>=raw)break;}
+  var start=zero?0:Math.floor(lo/step)*step,end=Math.ceil(hi/step)*step,t=[];
+  for(var v=start;v<=end+step*1e-6;v+=step)t.push(Math.round(v*1e6)/1e6);
+  return {t:t,lo:t[0],hi:t[t.length-1]};
+}
+var charts=[];
+function LChart(host,cfg){
+  var self=this;charts.push(self);
+  host.innerHTML='';host.classList.add('lchart');
+  var legend=document.createElement('div');legend.className='legend';host.appendChild(legend);
+  var plot=document.createElement('div');plot.className='plot';host.appendChild(plot);
+  var svg=svgEl('svg',{role:'img','aria-label':cfg.aria||''},plot);
+  var tip=document.createElement('div');tip.className='tip';plot.appendChild(tip);
+  var hidden={},geom=null,hoverIdx=-1;
+  cfg.series.forEach(function(s,i){if(s.hidden)hidden[s.name]=true;});
+  function visible(){return cfg.series.filter(function(s){return !hidden[s.name];});}
+  function buildLegend(){
+    legend.innerHTML='';
+    cfg.series.forEach(function(s){
+      var b=document.createElement('button');b.type='button';
+      if(hidden[s.name])b.className='off';
+      var sw=document.createElement('span');sw.className='sw';sw.style.borderTopColor=s.color;
+      if(s.dash)sw.style.borderTopStyle='dashed';
+      b.appendChild(sw);b.appendChild(document.createTextNode(s.name));
+      b.title='按一下顯示／隱藏';
+      b.addEventListener('click',function(){
+        if(!hidden[s.name]&&visible().length<=1)return;
+        hidden[s.name]=!hidden[s.name];buildLegend();render();
+      });
+      b.addEventListener('mouseenter',function(){highlight(s.name);});
+      b.addEventListener('mouseleave',function(){highlight(null);});
+      legend.appendChild(b);
+    });
+  }
+  function highlight(name){
+    svg.querySelectorAll('[data-s]').forEach(function(e){e.style.opacity=(name===null||e.getAttribute('data-s')===name)?'':'0.15';});
+  }
+  function render(){
+    var w=Math.max(240,Math.floor(plot.clientWidth||host.clientWidth||600));
+    var H=w<480?Math.max(280,Math.round(w*0.8)):Math.round(Math.max(300,Math.min(420,w*0.62)));
+    svg.setAttribute('viewBox','0 0 '+w+' '+H);svg.setAttribute('height',H);svg.setAttribute('width',w);
+    svg.innerHTML='';
+    var st=visible(),cats=cfg.cats,n=cats.length;
+    var vals=[];st.forEach(function(s){s.data.forEach(function(v){if(v!==null)vals.push(v);});});
+    var mn=vals.length?Math.min.apply(null,vals):0,mx=vals.length?Math.max.apply(null,vals):1;
+    var zero=cfg.zero!==undefined?cfg.zero:(mn>=0&&mn<0.6*mx);
+    var nt=niceTicks(zero?0:mn-(mx-mn)*0.08,mx,zero);
+    var maxLab=0;nt.t.forEach(function(v){maxLab=Math.max(maxLab,fmtN(v,2).length);});
+    var L0=Math.round(maxLab*7.2+14),R=18,T=cfg.yTitle?26:14,B=32,pw=w-L0-R,ph=H-T-B;
+    function xAt(i){return n===1?L0+pw/2:L0+10+i*(pw-20)/(n-1);}
+    function yAt(v){return T+ph-(v-nt.lo)/(nt.hi-nt.lo)*ph;}
+    var px=(pw-20)/Math.max(1,n-1),step=Math.max(1,Math.ceil((w<480?44:50)/px));
+    var g=svgEl('g',{},svg);
+    nt.t.forEach(function(v){
+      svgEl('line',{x1:L0,x2:L0+pw,y1:yAt(v),y2:yAt(v),'class':'grid'},g);
+      var t=svgEl('text',{x:L0-7,y:yAt(v)+4,'text-anchor':'end'},g);t.textContent=fmtN(v,2);
+    });
+    svgEl('line',{x1:L0,x2:L0+pw,y1:yAt(nt.lo),y2:yAt(nt.lo),'class':'axis'},g);
+    for(var i=0;i<n;i++){
+      if((n-1-i)%step!==0)continue;
+      var tx=svgEl('text',{x:xAt(i),y:H-B+18,'text-anchor':'middle'},g);tx.textContent=axisLabel(cats[i]);
+    }
+    if(cfg.yTitle){var yt=svgEl('text',{x:4,y:14,'text-anchor':'start'},g);yt.textContent=cfg.yTitle;yt.style.fontSize='12px';}
+    var data=svgEl('g',{},svg);
+    st.forEach(function(s){
+      var d='',pen=false;
+      s.data.forEach(function(v,i){if(v===null){pen=false;return;}d+=(pen?'L':'M')+xAt(i).toFixed(1)+' '+yAt(v).toFixed(1);pen=true;});
+      svgEl('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.w||2.2,'stroke-dasharray':s.dash||null,'stroke-linejoin':'round','stroke-linecap':'round','data-s':s.name},data);
+      s.data.forEach(function(v,i){
+        if(v===null)return;var part=isPartial(cats[i]);
+        svgEl('circle',{cx:xAt(i),cy:yAt(v),r:part?3.8:2.4,fill:part?'#fff':s.color,stroke:s.color,'stroke-width':part?1.8:0,'data-s':s.name},data);
+      });
+    });
+    var hov=svgEl('g',{style:'display:none'},svg);
+    var vline=svgEl('line',{y1:T,y2:yAt(nt.lo),stroke:'#6b7686','stroke-width':1,'stroke-dasharray':'3 3'},hov);
+    var dots=svgEl('g',{},hov);
+    geom={w:w,H:H,xAt:xAt,yAt:yAt,st:st,n:n,hov:hov,vline:vline,dots:dots};
+    if(hoverIdx>=0&&hoverIdx<n)showAt(hoverIdx);
+  }
+  function nearest(cx){var r=svg.getBoundingClientRect();var x=(cx-r.left)*(geom.w/r.width);var best=0,bd=1e9;for(var i=0;i<geom.n;i++){var d=Math.abs(geom.xAt(i)-x);if(d<bd){bd=d;best=i;}}return best;}
+  function showAt(i){
+    hoverIdx=i;var gm=geom;gm.hov.style.display='';var x=gm.xAt(i);
+    gm.vline.setAttribute('x1',x);gm.vline.setAttribute('x2',x);gm.dots.innerHTML='';
+    var html='<div class="th">'+esc(cfg.cats[i])+(/8–10月/.test(String(cfg.cats[i]))?'（三個月移動平均）':'')+'</div>';
+    gm.st.forEach(function(s){
+      var v=s.data[i];
+      if(v!==null)svgEl('circle',{cx:x,cy:gm.yAt(v),r:4,fill:'#fff',stroke:s.color,'stroke-width':2},gm.dots);
+      html+='<div class="tr"><i style="border-top-color:'+s.color+'"></i><span class="n">'+esc(s.name)+'</span><b>'+fmtN(v,1)+(v===null?'':esc(cfg.unit||''))+'</b></div>';
+    });
+    tip.innerHTML=html;tip.style.display='block';
+    var pw=plot.clientWidth,tw=tip.offsetWidth,th=tip.offsetHeight;
+    var left=x+14;if(left+tw>pw)left=x-tw-14;if(left<0)left=0;
+    tip.style.left=left+'px';tip.style.top=Math.max(0,Math.min(gm.H-th,8))+'px';
+  }
+  function hide(){hoverIdx=-1;tip.style.display='none';if(geom)geom.hov.style.display='none';}
+  svg.addEventListener('pointermove',function(e){if(geom)showAt(nearest(e.clientX));});
+  svg.addEventListener('pointerdown',function(e){if(geom)showAt(nearest(e.clientX));});
+  svg.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide();});
+  var lastW=0,raf=0;
+  function onResize(){var w=plot.clientWidth;if(w===lastW)return;lastW=w;cancelAnimationFrame(raf);raf=requestAnimationFrame(render);}
+  if(window.ResizeObserver){new ResizeObserver(onResize).observe(plot);}else{window.addEventListener('resize',onResize);}
+  self.setAll=function(){hidden={};buildLegend();render();};
+  self.setDefault=function(){hidden={};cfg.series.forEach(function(s){if(s.hidden)hidden[s.name]=true;});buildLegend();render();};
+  self.render=render;
+  buildLegend();render();
+}
+
+/* horizontal bar comparison with period selector */
+function Bars(host,cfg){
+  host.innerHTML='';
+  var ctl=document.createElement('div');ctl.className='ctl';
+  var lab=document.createElement('label');lab.textContent='時期：';var sel=document.createElement('select');
+  cfg.cats.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c;sel.appendChild(o);});
+  sel.value=cfg.cats.length-1;lab.appendChild(sel);ctl.appendChild(lab);
+  var msel=null;
+  if(cfg.metrics){
+    var ml=document.createElement('label');ml.textContent='指標：';msel=document.createElement('select');
+    cfg.metrics.forEach(function(m,i){var o=document.createElement('option');o.value=i;o.textContent=m.label;msel.appendChild(o);});
+    ml.appendChild(msel);ctl.appendChild(ml);
+  }
+  host.appendChild(ctl);
+  var box=document.createElement('div');box.className='lbars';host.appendChild(box);
+  function draw(){
+    var i=+sel.value;var m=cfg.metrics?cfg.metrics[+msel.value]:cfg;
+    var rows=m.rows.map(function(r){return {n:r.name,v:r.data[i],c:r.color};}).filter(function(r){return r.v!==null;}).sort(function(a,b){return b.v-a.v;});
+    var mx=Math.max.apply(null,rows.map(function(r){return r.v;}));
+    box.innerHTML='';
+    rows.forEach(function(r){
+      var d=document.createElement('div');d.className='rank-row'+(r.n==='建造業'?' hl':'');
+      d.innerHTML='<div></div><div class="bw"><div class="bar" style="width:'+(r.v/mx*82).toFixed(2)+'%;background:'+r.c+'"></div><span class="val">'+fmtN(r.v,1)+esc(m.unit||'')+'</span></div>';
+      d.firstChild.textContent=r.n;box.appendChild(d);
+    });
+    if(!rows.length)box.textContent='此時期沒有公布數字。';
+  }
+  sel.addEventListener('change',draw);if(msel)msel.addEventListener('change',draw);draw();
+}
+
+function host(id){return document.querySelector('[data-lchart="'+id+'"]');}
+function S(name,color,data,o){o=o||{};return {name:name,color:color,data:data,w:o.w,dash:o.dash,hidden:o.hidden};}
+var P=L.periods;
+function ov(k){return L.overall[k];}
+function ind(n,m){return L.industry[n].m[m];}
+function sub(n,m){return L.sub[n].m[m];}
+function age(n,m){var a=L.age[n];return a&&a.m[m]?a.m[m]:null;}
+
+/* overall */
+new LChart(host('lm_lf'),{cats:P,unit:' 千人',yTitle:'千人',series:[
+  S('勞動人口','#2563eb',ov('勞動人口（千人）'),{w:3}),
+  S('就業人數','#16a34a',ov('就業人數（千人）'),{w:3})]});
+new LChart(host('lm_un'),{cats:P,unit:' 千人',yTitle:'千人',zero:true,series:[
+  S('失業人數','#dc2626',ov('失業人數（千人）'),{w:3}),
+  S('就業不足人數','#f59e0b',ov('就業不足人數（千人）'),{w:3})]});
+new LChart(host('lm_rate'),{cats:P,unit:'%',yTitle:'%',zero:true,series:[
+  S('失業率','#dc2626',ov('失業率（%）'),{w:3}),
+  S('就業不足率','#f59e0b',ov('就業不足率（%）'),{w:3})]});
+new LChart(host('lm_part'),{cats:P,unit:'%',yTitle:'%',series:[
+  S('勞動人口參與率','#2563eb',ov('勞動人口參與率（%）'),{w:3})]});
+
+/* industry */
+var IND=L.industryNames.filter(function(n){return n!=='總數';});
+function indSeries(metric,total){
+  var arr=[];
+  if(total)arr.push(S('總數','#111827',ind('總數',metric),{w:3.2,dash:'6 4'}));
+  var k=0;
+  IND.forEach(function(n){
+    var c=n==='建造業'?CON:PAL[k%PAL.length];if(n!=='建造業')k++;
+    arr.push(S(n,c,ind(n,metric),{w:n==='建造業'?4:2}));
+  });
+  return arr;
+}
+new LChart(host('lm_ind_emp'),{cats:P,unit:' 千人',yTitle:'就業人數（千人）',zero:true,series:indSeries('就業人數（千人）',false)});
+new LChart(host('lm_ind_ur'),{cats:P,unit:'%',yTitle:'失業率（%）',zero:true,series:indSeries('失業率（%）',true)});
+new LChart(host('lm_ind_uer'),{cats:P,unit:'%',yTitle:'就業不足率（%）',zero:true,series:indSeries('就業不足率（%）',true)});
+new LChart(host('lm_ind_un'),{cats:P,unit:' 千人',yTitle:'失業人數（千人）',zero:true,series:indSeries('失業人數（有前職）（千人）',false)});
+new LChart(host('lm_ind_uen'),{cats:P,unit:' 千人',yTitle:'就業不足人數（千人）',zero:true,series:indSeries('就業不足人數（千人）',false)});
+
+function indRows(metric){return IND.map(function(n,i){return {name:n,data:ind(n,metric),color:n==='建造業'?CON:'#2563eb'};});}
+new Bars(host('lm_ind_bar'),{cats:P,metrics:[
+  {label:'就業人數（千人）',unit:' 千人',rows:indRows('就業人數（千人）')},
+  {label:'失業率（%）',unit:'%',rows:indRows('失業率（%）')},
+  {label:'失業人數（有前職）（千人）',unit:' 千人',rows:indRows('失業人數（有前職）（千人）')},
+  {label:'就業不足率（%）',unit:'%',rows:indRows('就業不足率（%）')},
+  {label:'就業不足人數（千人）',unit:' 千人',rows:indRows('就業不足人數（千人）')}
+]});
+
+/* construction sub-industries (sheet 3) */
+var SUBS=[['建造業','#c2410c',3.6],['地基及上蓋工程','#2563eb',2.2],['樓宇裝修、修葺及保養','#16a34a',2.2]];
+function subSeries(metric,totalMetric){
+  var a=SUBS.map(function(s){return S(s[0],s[1],sub(s[0],metric),{w:s[2]});});
+  if(totalMetric)a.push(S('全港（所有行業）','#6b7280',sub('總數',metric),{dash:'6 4'}));
+  return a;
+}
+new LChart(host('lm_sub_emp'),{cats:P,unit:' 千人',yTitle:'就業人數（千人）',series:subSeries('就業人數（千人）',false)});
+new LChart(host('lm_sub_ur'),{cats:P,unit:'%',yTitle:'失業率（%）',zero:true,series:subSeries('失業率（%）',true)});
+new LChart(host('lm_sub_uer'),{cats:P,unit:'%',yTitle:'就業不足率（%）',zero:true,series:subSeries('就業不足率（%）',true)});
+
+/* age */
+var AGES=['15-19歲','20-24歲','25-29歲','30-34歲','35-39歲','40-44歲','45-49歲','50-54歲','55-59歲','60-64歲','≥65歲'];
+var AGG=['15-24歲','≥60歲'];
+function ageSeries(metric,withTotal){
+  var a=[],k=0;
+  if(withTotal)a.push(S('總數','#111827',age('總數',metric),{w:3.2,dash:'6 4'}));
+  AGES.concat(AGG).forEach(function(n){
+    var d=age(n,metric);if(!d)return;
+    var isAgg=AGG.indexOf(n)>=0;
+    a.push(S(n+(isAgg?'（合計）':''),isAgg?'#94a3b8':PAL[k%PAL.length],d,{hidden:isAgg,dash:isAgg?'2 3':''}));
+    if(!isAgg)k++;
+  });
+  return a;
+}
+var ageCharts=[];
+ageCharts.push(new LChart(host('lm_age_lf'),{cats:P,unit:' 千人',yTitle:'勞動人口（千人）',zero:true,series:ageSeries('勞動人口（千人）',false)}));
+ageCharts.push(new LChart(host('lm_age_pr'),{cats:P,unit:'%',yTitle:'勞動人口參與率（%）',zero:true,series:ageSeries('勞動人口參與率（%）',true)}));
+ageCharts.push(new LChart(host('lm_age_ur'),{cats:P,unit:'%',yTitle:'失業率（%）',zero:true,series:ageSeries('失業率（%）',true)}));
+var U=['15-19歲','20-29歲','30-39歲','40-49歲','50-59歲','≥60歲'];
+ageCharts.push(new LChart(host('lm_age_uer'),{cats:P,unit:'%',yTitle:'就業不足率（%）',zero:true,series:[S('總數','#111827',age('總數','就業不足率（%）'),{w:3.2,dash:'6 4'})].concat(U.map(function(n,i){return S(n,PAL[i%PAL.length],age(n,'就業不足率（%）'));}))}));
+document.querySelectorAll('[data-lage]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var mode=b.getAttribute('data-lage');
+    ageCharts.slice(0,3).forEach(function(c){mode==='all'?c.setAll():c.setDefault();});
+  });
+});
+
+/* income median by industry (sheet 6) */
+var IP=L.incomePeriods;
+var inc=[];var kk=0;
+['總數'].concat(L.industryNames.filter(function(n){return n!=='總數';})).forEach(function(n){
+  if(!L.income[n])return;
+  var c=n==='總數'?'#111827':(n==='建造業'?CON:PAL[kk%PAL.length]);if(n!=='總數'&&n!=='建造業')kk++;
+  inc.push(S(n,c,L.income[n],{w:(n==='建造業'||n==='總數')?3.6:2,dash:n==='總數'?'6 4':''}));
+});
+new LChart(host('lm_income'),{cats:IP,unit:' 元',yTitle:'每月就業收入中位數（港元）',series:inc});
+
+window.__LABOUR_READY__=true;
+})();
+</script>
+
+<script>window.__CONSTR_SUPP__ = {"annual": [{"name": "建造業輸入勞工計劃", "vals": [6349, 3614, 3769]}], "sector": [{"name": "建造業輸入勞工計劃", "vals": [25433, 13732, 10391, null], "raw": [25433, 13732, 10391, "不適用（滾動式分配）"]}], "trades": {"cols": ["有效配額（截至2026年3月）", "已抵港工作的輸入勞工（截至2026年3月）", "有效配額（截至2026年9月底）"], "items": [{"cat": "熟練／半熟練工人", "name": "空調製冷設備技工（包括水系統及送風系統）", "vals": [1344, 391, 1378]}, {"cat": "熟練／半熟練工人", "name": "電工", "vals": [633, 366, 592]}, {"cat": "熟練／半熟練工人", "name": "消防設備技工", "vals": [498, 184, 562]}, {"cat": "熟練／半熟練工人", "name": "機械設備技工（建造工作）", "vals": [431, 215, 459]}, {"cat": "熟練／半熟練工人", "name": "金屬鋼鐵工", "vals": [425, 301, 382]}, {"cat": "熟練／半熟練工人", "name": "金屬棚架工", "vals": [349, 207, 400]}, {"cat": "熟練／半熟練工人", "name": "地磚鋪砌工", "vals": [344, 205, 372]}, {"cat": "熟練／半熟練工人", "name": "泥水工（包括批盪、砌磚及鋪瓦）", "vals": [311, 260, 277]}, {"cat": "熟練／半熟練工人", "name": "升降機及自動梯技工", "vals": [285, 116, 258]}, {"cat": "熟練／半熟練工人", "name": "焊接工", "vals": [243, 182, 146]}, {"cat": "熟練／半熟練工人", "name": "地渠及喉管工", "vals": [209, 107, 203]}, {"cat": "熟練／半熟練工人", "name": "幕牆及玻璃工", "vals": [208, 140, 178]}, {"cat": "熟練／半熟練工人", "name": "平水工", "vals": [141, 85, 116]}, {"cat": "熟練／半熟練工人", "name": "架空高壓電線技工", "vals": [122, 102, 259]}, {"cat": "熟練／半熟練工人", "name": "髹漆及裝飾工", "vals": [117, 107, 74]}, {"cat": "熟練／半熟練工人", "name": "索具工（叻㗎）／金屬模板裝嵌工", "vals": [116, 91, 109]}, {"cat": "熟練／半熟練工人", "name": "混凝土及灌漿工", "vals": [87, 85, 56]}, {"cat": "熟練／半熟練工人", "name": "假天花工", "vals": [74, 19, 111]}, {"cat": "熟練／半熟練工人", "name": "拆卸工", "vals": [65, 36, 56]}, {"cat": "熟練／半熟練工人", "name": "機械設備操作工", "vals": [34, 24, 33]}, {"cat": "熟練／半熟練工人", "name": "建造貨運車輛駕駛員", "vals": [33, 30, 71]}, {"cat": "熟練／半熟練工人", "name": "爆破工", "vals": [23, 10, 23]}, {"cat": "熟練／半熟練工人", "name": "高強鋼結構焊接工", "vals": [20, 19, null]}, {"cat": "熟練／半熟練工人", "name": "木工", "vals": [5, 4, null]}, {"cat": "熟練／半熟練工人", "name": "鋼筋屈紮工", "vals": [4, 3, null]}, {"cat": "熟練／半熟練工人", "name": "打樁工", "vals": [2, 2, 2]}, {"cat": "熟練／半熟練工人", "name": "繩鋸操作工", "vals": [null, null, 19]}, {"cat": "熟練／半熟練工人", "name": "礦山鋸工", "vals": [null, null, 13]}, {"cat": "熟練／半熟練工人", "name": "總計", "vals": [6123, 3291, 6149]}, {"cat": "技術人員和工地監督人員", "name": "地盤管工及助理地盤管工", "vals": [358, 224, 421]}, {"cat": "技術人員和工地監督人員", "name": "電機及機械工程技術員（機械）", "vals": [60, 50, 10]}, {"cat": "技術人員和工地監督人員", "name": "項目統籌員及助理項目統籌員", "vals": [8, 2, 8]}, {"cat": "技術人員和工地監督人員", "name": "繪圖員", "vals": [6, 5, 6]}, {"cat": "技術人員和工地監督人員", "name": "地盤督導員", "vals": [5, 3, 5]}, {"cat": "技術人員和工地監督人員", "name": "建築信息模擬建模員", "vals": [1, 1, 1]}, {"cat": "技術人員和工地監督人員", "name": "電機及機械工程技術員（電機）", "vals": [null, null, 8]}, {"cat": "技術人員和工地監督人員", "name": "總計", "vals": [438, 285, 459]}, {"cat": "全部", "name": "計劃下有效配額（不包括補充勞工計劃先前批准）", "vals": [6561, 3576, 6608]}, {"cat": "全部", "name": "補充勞工計劃之前已批准並計入本計劃的有效配額", "vals": [376, null, 185]}, {"cat": "全部", "name": "連同補充勞工計劃計入的有效配額總數", "vals": [6937, null, 6793]}]}, "ltu_periods": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026年第3季"], "ltu": {"失業人數（有前職，千人）": [13.1, 13.9, 15.8, 17.1, 18.3, 36, 28.8, 23.5, 14.6, 15.5, 23.5, 20.3], "失業6個月或以上（千人）": [1.7, 1.9, 1.7, 2.2, 2.3, 7.8, 8.6, 4.6, 3.2, 2.6, 5, 6.1], "失業6個月或以上佔該行業失業人士比例（%，計算）": [13, 13.7, 10.8, 12.9, 12.6, 21.7, 29.9, 19.6, 21.9, 16.8, 21.3, 30]}, "ind_new": {"建造業": [325.5, 20.3, 5.9, 19.4, 5.6], "地基及上蓋工程": [265.6, 14.7, 5.2, 13.1, 4.7], "樓房裝飾、修葺及保養": [59.9, 5.6, 8.6, 6.3, 9.6], "總數": [3653.6, 145.9, 3.8, 72.4, 1.9]}, "esls_constr_work": [{"name": "建造業", "vals": [1803, 1653, 998]}]};</script>
+<script>
+(function(){
+'use strict';
+var C = window.__CONSTR_SUPP__;
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,t){var e=document.createElementNS(NS,n); if(a) for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; return e;}
+function fmt(v){ if(v==null) return "—"; return typeof v==="number" ? v.toLocaleString("en-US",{maximumFractionDigits:1}) : String(v); }
+function niceMax(v){ if(!(v>0)) return 1; var p=Math.pow(10,Math.floor(Math.log10(v))); var n=v/p; var m=n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10; return m*p; }
+function shortLabel(t,max){ t=String(t); return t.length>max? t.slice(0,max-1)+"…" : t; }
+function mount(box,title,sub,foot){
+  var h=document.createElement("h4"); h.textContent=title; box.appendChild(h);
+  if(sub){var p=document.createElement("p"); p.className="sub"; p.textContent=sub; box.appendChild(p);}
+  var lg=document.createElement("div"); lg.className="kb-legend"; box.appendChild(lg);
+  var plot=document.createElement("div"); plot.className="kb-plot"; box.appendChild(plot);
+  if(foot){var f=document.createElement("p"); f.className="foot"; f.textContent=foot; box.appendChild(f);}
+  return {lg:lg, plot:plot};
+}
+function hbar(id,opt){
+  var box=document.getElementById(id); var ui=mount(box,opt.title,opt.sub,opt.foot);
+  var hidden={};
+  function draw(){
+    ui.lg.innerHTML="";
+    opt.series.forEach(function(sr){
+      var b=document.createElement("button"); b.type="button";
+      b.innerHTML='<i style="background:'+sr.color+'"></i>'+sr.name;
+      if(hidden[sr.name]) b.classList.add("off");
+      b.onclick=function(){ hidden[sr.name]=!hidden[sr.name]; draw(); };
+      ui.lg.appendChild(b);
+    });
+    var cats=opt.cats, vis=opt.series.filter(function(sr){return !hidden[sr.name];});
+    var W=Math.max(280, ui.plot.clientWidth||600);
+    var longest=Math.max.apply(null,cats.map(function(c){return String(c).length;}));
+    var narrow = W<620 || longest*13+90 > W*0.55;
+    var labelW = narrow?0:Math.min(Math.max(140,longest*13+12), W*0.48);
+    var rowH = narrow ? (22+vis.length*16) : Math.max(26, vis.length*16+8);
+    var mt=8, mb=28, mr=58, ml=narrow?8:labelW;
+    var H=mt+mb+cats.length*rowH, iw=W-ml-mr;
+    var max=0; vis.forEach(function(sr){ sr.values.forEach(function(v){ if(typeof v==="number" && v>max) max=v; }); });
+    var xmax=niceMax(max*1.08)||1;
+    var svg=el("svg",{viewBox:"0 0 "+W+" "+H, width:W, height:H, role:"img"});
+    for(var t=0;t<=4;t++){ var val=xmax*t/4, xx=ml+val/xmax*iw;
+      svg.appendChild(el("line",{x1:xx,x2:xx,y1:mt,y2:H-mb,stroke:"#e6eaf0"}));
+      svg.appendChild(el("text",{x:xx,y:H-mb+16,"text-anchor":"middle"}, fmt(Math.round(val*10)/10)));
+    }
+    cats.forEach(function(c,i){
+      var y0=mt+i*rowH;
+      if(narrow) svg.appendChild(el("text",{x:8,y:y0+14,fill:"#1b2430"}, shortLabel(c, Math.floor(W/12))));
+      else { var tx=el("text",{x:ml-8,y:y0+rowH/2+4,"text-anchor":"end",fill:"#1b2430"}, shortLabel(c, Math.floor(labelW/13))); var ti=el("title"); ti.textContent=c; tx.appendChild(ti); svg.appendChild(tx); }
+      var barTop=narrow? y0+18 : y0+4;
+      var bh=narrow?13:Math.min(14,(rowH-8)/Math.max(1,vis.length)-2);
+      vis.forEach(function(sr,si){
+        var v=sr.values[i], yy=barTop+si*(bh+2);
+        if(typeof v!=="number"){ svg.appendChild(el("text",{x:ml+4,y:yy+bh-2,fill:"#94a3b8"}, sr.missing && sr.missing[i] ? sr.missing[i] : "未公布")); return; }
+        var bw=Math.max(1, v/xmax*iw);
+        svg.appendChild(el("rect",{x:ml,y:yy,width:bw,height:bh,rx:2,fill:sr.color}));
+        svg.appendChild(el("text",{x:ml+bw+4,y:yy+bh-2}, fmt(v)+(opt.unit||"")));
+      });
+    });
+    ui.plot.innerHTML=""; ui.plot.appendChild(svg);
+  }
+  draw(); new ResizeObserver(draw).observe(ui.plot);
+}
+function line(id,opt){
+  var box=document.getElementById(id); var ui=mount(box,opt.title,opt.sub,opt.foot);
+  var hidden={};
+  function draw(){
+    ui.lg.innerHTML="";
+    opt.series.forEach(function(sr){
+      var b=document.createElement("button"); b.type="button";
+      b.innerHTML='<i style="background:'+sr.color+'"></i>'+sr.name;
+      if(hidden[sr.name]) b.classList.add("off");
+      b.onclick=function(){ hidden[sr.name]=!hidden[sr.name]; draw(); };
+      ui.lg.appendChild(b);
+    });
+    var labels=opt.labels, vis=opt.series.filter(function(sr){return !hidden[sr.name];});
+    var W=Math.max(280, ui.plot.clientWidth||600), narrow=W<520;
+    var H=narrow?280:320, ml=narrow?52:60, mr=24, mt=12, mb=narrow?56:42;
+    var iw=W-ml-mr, ih=H-mt-mb, max=0;
+    vis.forEach(function(sr){ sr.values.forEach(function(v){ if(typeof v==="number" && v>max) max=v; }); });
+    var ymax=niceMax(max*1.05);
+    var svg=el("svg",{viewBox:"0 0 "+W+" "+H, width:W, height:H, role:"img"});
+    function y(v){ return mt+ih - v/ymax*ih; }
+    function x(i){ return labels.length===1? ml+iw/2 : ml + i/(labels.length-1)*iw; }
+    for(var t=0;t<=4;t++){ var val=ymax*t/4, yy=y(val);
+      svg.appendChild(el("line",{x1:ml,x2:ml+iw,y1:yy,y2:yy,stroke:"#e6eaf0"}));
+      svg.appendChild(el("text",{x:ml-6,y:yy+4,"text-anchor":"end"}, fmt(Math.round(val*10)/10)));
+    }
+    var step=narrow? Math.ceil(labels.length/4) : Math.ceil(labels.length/8);
+    labels.forEach(function(lb,i){
+      if(i%step!==0 && i!==labels.length-1) return;
+      var tx=el("text",{x:x(i), y:mt+ih+16, "text-anchor": (narrow||i===labels.length-1)?"end":"middle"}, lb);
+      if(narrow) tx.setAttribute("transform","rotate(-40 "+x(i)+" "+(mt+ih+16)+")");
+      svg.appendChild(tx);
+    });
+    vis.forEach(function(sr){
+      var d="", started=false;
+      sr.values.forEach(function(v,i){ if(typeof v!=="number"){started=false; return;} d+=(started?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)+" "; started=true; });
+      svg.appendChild(el("path",{d:d, fill:"none", stroke:sr.color, "stroke-width": sr.wide?3:2.2}));
+      sr.values.forEach(function(v,i){ if(typeof v==="number") svg.appendChild(el("circle",{cx:x(i), cy:y(v), r:2.8, fill:sr.color})); });
+    });
+    ui.plot.innerHTML=""; ui.plot.appendChild(svg);
+  }
+  draw(); new ResizeObserver(draw).observe(ui.plot);
+}
+
+var a=C.annual[0];
+hbar("k_annual",{title:"建造業輸入勞工計劃：每年獲批配額", sub:"單位：獲批配額數目。", cats:["2023年","2024年","2025年全年"],
+  series:[{name:"獲批配額", values:a.vals, color:"#b45309"}],
+  foot:"工作表「外勞_各計劃全年獲批」。獲批配額不等於抵港人數，亦不等於在港工作人數。"});
+var f=C.sector[0];
+hbar("k_sector",{title:"建造業輸入勞工計劃：申請、獲批及已抵港", sub:"截至2026年2月28日。", cats:["申請輸入勞工的配額數目","獲批輸入勞工的配額數目","已抵港的輸入勞工人數"],
+  series:[{name:"數目", values:f.vals.slice(0,3), color:"#0b5cad"}],
+  foot:"工作表「外勞_行業計劃_2026年2月」。續約配額不適用（滾動式分配）。截至2026年2月，共有5,737個獲批而仍然有效的配額，其中已抵港3,547人。累計已抵港10,391人包括已完成工程或離港者。"});
+var tr=C.trades.items.filter(function(x){ return x.cat!=="全部" && x.name!=="總計"; });
+hbar("k_trades",{title:"建造業輸入勞工計劃：按工種的有效配額及已抵港人數", sub:"有效配額截至2026年3月及2026年9月底；已抵港工作截至2026年3月。",
+  cats:tr.map(function(x){return x.name;}),
+  series:[
+    {name:"有效配額（2026年3月）", values:tr.map(function(x){return x.vals[0];}), color:"#b45309"},
+    {name:"已抵港工作（2026年3月）", values:tr.map(function(x){return x.vals[1];}), color:"#059669"},
+    {name:"有效配額（2026年9月底）", values:tr.map(function(x){return x.vals[2];}), color:"#0b5cad"}
+  ],
+  foot:"工作表「建造業_工種配額及抵港」。2026年3月：熟練／半熟練工人有效配額6,123個、已抵港3,291人；技術人員和工地監督人員有效配額438個、已抵港285人。有效配額不等於在港工作人數。"});
+
+var n=C.ind_new;
+var rows=[["建造業",n["建造業"]],["地基及上蓋工程",n["地基及上蓋工程"]],["樓房裝飾、修葺及保養",n["樓房裝飾、修葺及保養"]],["全港總數",n["總數"]]];
+(function(){
+  var t=document.getElementById("k_ind_tbl");
+  var hd=["行業","就業人數（千人）","失業人數（有前職，千人）","失業率（%）","就業不足人數（千人）","就業不足率（%）"];
+  var html="<thead><tr>"+hd.map(function(h){return "<th>"+h+"</th>";}).join("")+"</tr></thead><tbody>";
+  rows.forEach(function(r){ html+="<tr><td>"+r[0]+"</td>"+r[1].map(function(v){return "<td>"+(v==null?"—":fmt(v))+"</td>";}).join("")+"</tr>"; });
+  t.innerHTML=html+"</tbody>";
+})();
+var L=C.ltu;
+var kL=Object.keys(L).filter(function(k){return k.indexOf("失業6個月")===0 && k.indexOf("比例")<0;})[0];
+var kS=Object.keys(L).filter(function(k){return k.indexOf("比例")>=0;})[0];
+var kU=Object.keys(L).filter(function(k){return k.indexOf("失業人數")===0;})[0];
+line("k_ltu",{title:"建造業長期失業", sub:"按上一份工作行業。單位：千人。最新為2026年第3季。",
+  labels:C.ltu_periods,
+  series:[
+    {name:"失業人數（有前職，千人）", values:L[kU], color:"#dc2626"},
+    {name:"失業6個月或以上（千人）", values:L[kL], color:"#7c3aed"}
+  ],
+  foot:"工作表「長期失業_按行業」。比例為補充統計的計算值。長期失業上升可由多種因素造成。"});
+})();
+</script>
+</body>
+</html>
